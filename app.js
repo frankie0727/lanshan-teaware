@@ -127,7 +127,8 @@ const GUIDE_DATA = {
       { label: '保養要訣', val: '每次使用後以清水沖淨晾乾，避免使用洗碗精' }
     ],
     filterCat: '蓋碗',
-    img: './images/p1.jpg'
+    img: './images/p1.jpg',
+    imgCompare: './images/tea_01.jpg'
   },
   zhuni: {
     tag: '高密度原礦 · 收縮比高',
@@ -140,7 +141,8 @@ const GUIDE_DATA = {
       { label: '保養要訣', val: '建議一壺專泡一類茶，溫壺後再注入沸水避免驚裂' }
     ],
     filterCat: '茶壺',
-    img: './images/p2.jpg'
+    img: './images/p2.jpg',
+    imgCompare: './images/tea_02.jpg'
   },
   rock: {
     tag: '台灣天然岩礦 · 多重氣孔',
@@ -153,7 +155,8 @@ const GUIDE_DATA = {
       { label: '保養要訣', val: '首次開壺以沸水煮 5 分鐘即可，日常清水洗淨陰乾' }
     ],
     filterCat: '茶壺',
-    img: './images/p3.jpg'
+    img: './images/p3.jpg',
+    imgCompare: './images/tea_03.jpg'
   },
   glass: {
     tag: '零氣孔 · 視覺與分茶核心',
@@ -166,7 +169,8 @@ const GUIDE_DATA = {
       { label: '保養要訣', val: '若久用產生茶漬，以少量小蘇打溫水浸泡即潔白如新' }
     ],
     filterCat: '杯皿',
-    img: './images/p4.jpg'
+    img: './images/p4.jpg',
+    imgCompare: './images/tea_04.jpg'
   }
 };
 
@@ -219,7 +223,8 @@ function formatCurrency(n) {
 
 function observeScrollAnimations() {
   const els = document.querySelectorAll('.reveal-fade, .reveal-curtain');
-  if (!('IntersectionObserver' in window)) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
     els.forEach(el => el.classList.add('is-visible'));
     return;
   }
@@ -231,6 +236,35 @@ function observeScrollAnimations() {
       }
     });
   };
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    els.forEach(el => {
+      if (el.dataset.stBound) return;
+      el.dataset.stBound = '1';
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 95%',
+        once: true,
+        onEnter: () => el.classList.add('is-visible'),
+        onEnterBack: () => el.classList.add('is-visible')
+      });
+    });
+    document.querySelectorAll('[data-parallax]').forEach(img => {
+      if (img.dataset.parallaxBound) return;
+      img.dataset.parallaxBound = '1';
+      gsap.fromTo(img, { yPercent: -5 }, {
+        yPercent: 5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: img.parentElement || img,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+    revealAboveOrInView();
+    return;
+  }
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
@@ -478,9 +512,12 @@ function openProductModal(id) {
   const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
   const isInquiry = p.status === 'inquiry';
   const isWished = state.wishlist.has(p.id);
+  const mediaHtml = p.videoUrl
+    ? `<video src="${p.videoUrl}" poster="${p.img}" autoplay loop muted playsinline class="w-full h-full object-cover aspect-square"></video>`
+    : `<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />`;
   document.getElementById('productModalBody').innerHTML = `
     <div class="bg-plasterDeep">
-      <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />
+      ${mediaHtml}
     </div>
     <div class="p-8 sm:p-10 flex flex-col justify-between space-y-6">
       <div class="space-y-4">
@@ -517,30 +554,35 @@ function openProductModal(id) {
       </div>
     </div>
   `;
+  pauseSmoothScroll();
   document.getElementById('productModal').classList.remove('hidden');
   document.getElementById('closeProductModalBtn').focus();
 }
 
 function closeProductModal() {
   document.getElementById('productModal').classList.add('hidden');
+  resumeSmoothScroll();
   if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
 }
 
 function openInquiryModal(subject) {
   state.lastOpener = document.activeElement;
   document.getElementById('inquirySubject').textContent = subject || '展品預約洽詢';
+  pauseSmoothScroll();
   document.getElementById('inquiryModal').classList.remove('hidden');
   document.getElementById('inqName').focus();
 }
 
 function closeInquiryModal() {
   document.getElementById('inquiryModal').classList.add('hidden');
+  resumeSmoothScroll();
   if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
 }
 
 function openCart() {
   state.lastOpener = document.activeElement;
   renderCart();
+  pauseSmoothScroll();
   const overlay = document.getElementById('cartDrawerOverlay');
   const panel = document.getElementById('cartDrawerPanel');
   overlay.classList.remove('hidden');
@@ -552,7 +594,10 @@ function closeCart() {
   const overlay = document.getElementById('cartDrawerOverlay');
   const panel = document.getElementById('cartDrawerPanel');
   panel.classList.add('translate-x-full');
-  setTimeout(() => overlay.classList.add('hidden'), 450);
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    resumeSmoothScroll();
+  }, 450);
   if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
 }
 
@@ -568,8 +613,22 @@ function renderGuide(key, animate = false) {
   panel.setAttribute('aria-labelledby', `tab-${key}`);
   const applyContent = () => {
     panel.innerHTML = `
-      <div class="lg:col-span-6 overflow-hidden bg-plaster">
-        <img src="${data.img}" alt="${data.title}" class="w-full h-auto aspect-[4/3] object-cover" />
+      <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-3">
+        <div id="materialCompareWrap" class="compare-wrap aspect-[4/3] bg-plaster border border-hairline">
+          <img src="${data.img}" alt="${data.title} 原胎素景" class="w-full h-full object-cover" />
+          <div id="materialCompareAfter" class="compare-after">
+            <img src="${data.imgCompare || data.img}" alt="${data.title} 茶湯養壺對比" class="w-full h-full object-cover" />
+          </div>
+          <div id="materialCompareDivider" class="compare-divider">
+            <div class="compare-knob" aria-hidden="true">⇆</div>
+          </div>
+          <input id="materialCompareRange" type="range" min="0" max="100" value="50" aria-label="拖曳比較原胎與茶湯浸潤光澤" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10" />
+        </div>
+        <div class="flex justify-between text-xs tracking-[0.14em] text-stoneLight">
+          <span>原胎器韻</span>
+          <span>拖曳滑桿對比茶湯包漿</span>
+          <span>養壺光澤</span>
+        </div>
       </div>
       <div class="lg:col-span-6 space-y-6">
         <div>
@@ -587,11 +646,12 @@ function renderGuide(key, animate = false) {
         </div>
         <div class="pt-2">
           <a href="collection.html?cat=${encodeURIComponent(data.filterCat)}" class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
-            查看對應器型選品 →
+            查看對應器型選品
           </a>
         </div>
       </div>
     `;
+    bindMaterialCompareSlider();
   };
   if (!animate) { applyContent(); return; }
   panel.classList.add('is-swapping');
@@ -660,12 +720,14 @@ function openAdminModal() {
   loadAdminConfig();
   renderAdminProductList();
   resetAdminForm();
+  pauseSmoothScroll();
   document.getElementById('adminModal').classList.remove('hidden');
   document.getElementById('closeAdminModalBtn').focus();
 }
 
 function closeAdminModal() {
   document.getElementById('adminModal').classList.add('hidden');
+  resumeSmoothScroll();
   if (location.hash === '#admin' && history.replaceState) {
     history.replaceState(null, '', location.pathname + location.search);
   }
@@ -1180,6 +1242,9 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
   });
 
+  initLenisAndGSAP();
+  initHorizontalShowcase();
+  initVesselSequenceCanvas();
   initCustomCursor();
   initFloatingFilterPill();
 });
@@ -1234,6 +1299,192 @@ function initCustomCursor() {
     }
     cursor.classList.remove('is-view', 'is-link');
   });
+}
+
+let lenisInstance = null;
+
+function pauseSmoothScroll() {
+  if (lenisInstance) lenisInstance.stop();
+}
+
+function resumeSmoothScroll() {
+  if (lenisInstance) lenisInstance.start();
+}
+
+function initLenisAndGSAP() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  if (typeof Lenis !== 'undefined') {
+    lenisInstance = new Lenis({
+      duration: 1.15,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      lenisInstance.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(time => {
+        lenisInstance.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = time => {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  }
+}
+
+function initHorizontalShowcase() {
+  const section = document.getElementById('horizontalShowcase');
+  const track = document.getElementById('horizontalTrack');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!section || !track || reduced || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 768px)', () => {
+    const getScrollDistance = () => Math.max(0, track.scrollWidth - (section.querySelector('.max-w-\\[1400px\\]')?.clientWidth || window.innerWidth) + 48);
+    gsap.to(track, {
+      x: () => -getScrollDistance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        pin: true,
+        scrub: 1,
+        end: () => `+=${Math.max(400, getScrollDistance())}`,
+        invalidateOnRefresh: true
+      }
+    });
+  });
+}
+
+function initVesselSequenceCanvas() {
+  const canvas = document.getElementById('vesselSequenceCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const fallbackSrc = canvas.dataset.fallback || './images/p1.jpg';
+  const secondarySrc = canvas.dataset.secondary || './images/tea_01.jpg';
+  let frames = [];
+  if (canvas.dataset.frames) {
+    try { frames = JSON.parse(canvas.dataset.frames); } catch (e) {}
+  }
+
+  const images = [];
+  const sources = frames.length ? frames : [fallbackSrc, secondarySrc];
+  let progress = 0;
+  let loadedCount = 0;
+
+  const drawCover = (img, alpha = 1) => {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    const ir = img.naturalWidth / img.naturalHeight;
+    const cr = w / h;
+    let dw = w, dh = h, dx = 0, dy = 0;
+    if (ir > cr) {
+      dh = h;
+      dw = h * ir;
+      dx = (w - dw) / 2;
+    } else {
+      dw = w;
+      dh = w / ir;
+      dy = (h - dh) / 2;
+    }
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+  };
+
+  const render = () => {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.max(300, Math.round(rect.width * dpr));
+    const targetH = Math.max(225, Math.round(rect.height * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (frames.length > 1) {
+      const idx = Math.min(images.length - 1, Math.max(0, Math.round(progress * (images.length - 1))));
+      drawCover(images[idx] || images[0], 1);
+    } else {
+      drawCover(images[0], 1);
+      if (images[1]) drawCover(images[1], Math.min(1, Math.max(0, progress)));
+    }
+  };
+
+  sources.forEach((src, i) => {
+    const img = new Image();
+    img.onload = () => {
+      loadedCount++;
+      if (i === 0 || loadedCount === sources.length) render();
+    };
+    img.src = src;
+    images[i] = img;
+  });
+
+  window.addEventListener('resize', render, { passive: true });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.create({
+      trigger: canvas,
+      start: 'top 80%',
+      end: 'bottom 20%',
+      scrub: 0.5,
+      onUpdate: self => {
+        progress = self.progress;
+        render();
+      }
+    });
+  }
+
+  let dragging = false;
+  let startX = 0;
+  let startProgress = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true;
+    startX = e.clientX;
+    startProgress = progress;
+    canvas.setPointerCapture?.(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const delta = (e.clientX - startX) / Math.max(200, canvas.clientWidth * 0.7);
+    progress = Math.min(1, Math.max(0, startProgress + delta));
+    render();
+  });
+  const stopDrag = () => { dragging = false; };
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+}
+
+function bindMaterialCompareSlider() {
+  const range = document.getElementById('materialCompareRange');
+  const after = document.getElementById('materialCompareAfter');
+  const divider = document.getElementById('materialCompareDivider');
+  if (!range || !after || !divider) return;
+
+  const update = val => {
+    const pct = Math.min(100, Math.max(0, Number(val)));
+    after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    divider.style.left = `${pct}%`;
+  };
+  range.addEventListener('input', e => update(e.target.value));
+  range.addEventListener('change', e => update(e.target.value));
+  update(range.value);
 }
 
 function initFloatingFilterPill() {
