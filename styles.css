@@ -1,6 +1,14 @@
 :root {
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --rgb-plaster: 244 241 234;
+  --rgb-plaster-deep: 234 229 220;
+  --rgb-obsidian: 24 24 22;
+  --rgb-ink: 28 28 26;
+  --rgb-stone: 79 77 71;
+  --rgb-stone-light: 94 91 84;
+  --rgb-celadon: 61 79 69;
+  --rgb-clay: 140 88 67;
   --color-plaster: #F4F1EA;
   --color-plaster-deep: #EAE5DC;
   --color-obsidian: #181816;
@@ -9,11 +17,43 @@
   --color-stone-light: #5E5B54;
   --color-celadon: #3D4F45;
   --color-clay: #8C5843;
+  --color-hairline: rgba(28, 28, 26, 0.14);
+}
+
+html.theme-dark {
+  color-scheme: dark;
+  --rgb-plaster: 22 22 20;
+  --rgb-plaster-deep: 31 30 28;
+  --rgb-obsidian: 14 14 12;
+  --rgb-ink: 240 236 227;
+  --rgb-stone: 184 178 168;
+  --rgb-stone-light: 152 146 137;
+  --rgb-celadon: 125 155 138;
+  --rgb-clay: 201 138 112;
+  --color-plaster: #161614;
+  --color-plaster-deep: #1F1E1C;
+  --color-obsidian: #0E0E0C;
+  --color-ink: #F0ECE3;
+  --color-stone: #B8B2A8;
+  --color-stone-light: #989289;
+  --color-celadon: #7D9B8A;
+  --color-clay: #C98A70;
+  --color-hairline: rgba(240, 236, 227, 0.14);
+}
+
+html.theme-dark .always-dark-section {
+  --rgb-plaster: 244 241 234;
+  --rgb-obsidian: 24 24 22;
+  --rgb-ink: 28 28 26;
+  --color-plaster: #F4F1EA;
+  --color-obsidian: #181816;
+  --color-ink: #1C1C1A;
 }
 
 html {
   background-color: var(--color-plaster);
   color: var(--color-ink);
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 body {
@@ -177,14 +217,14 @@ body.is-loaded .delay-3 { transition-delay: 0.5s; }
 }
 
 header.is-scrolled {
-  background-color: rgba(244, 241, 234, 0.95);
+  background-color: rgb(var(--rgb-plaster) / 0.95);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
+  border-bottom: 1px solid var(--color-hairline);
   color: var(--color-ink);
 }
 
 header:not(.is-scrolled) {
-  color: var(--color-plaster);
+  color: #F4F1EA;
   border-bottom: 1px solid rgba(244, 241, 234, 0.18);
 }
 
@@ -260,6 +300,13 @@ header:not(.is-scrolled) {
     margin-top: -14px;
     background-color: transparent;
     border: 1px solid rgba(28, 28, 26, 0.55);
+  }
+  html.theme-dark #customCursor {
+    background-color: rgba(240, 236, 227, 0.65);
+  }
+  html.theme-dark #customCursor.is-link {
+    background-color: transparent;
+    border-color: rgba(240, 236, 227, 0.65);
   }
   #customCursor.is-view {
     width: 64px;

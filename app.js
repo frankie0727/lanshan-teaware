@@ -1277,6 +1277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
   });
 
+  initThemeToggle();
   initLenisAndGSAP();
   initHorizontalShowcase();
   initVesselSequenceCanvas();
@@ -1284,6 +1285,24 @@ document.addEventListener('DOMContentLoaded', () => {
   initCustomCursor();
   initFloatingFilterPill();
 });
+
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggleBtn');
+  const root = document.documentElement;
+  const syncUI = () => {
+    const isDark = root.classList.contains('theme-dark');
+    if (btn) {
+      btn.textContent = isDark ? '日光' : '夜室';
+      btn.setAttribute('aria-pressed', String(isDark));
+    }
+  };
+  syncUI();
+  btn?.addEventListener('click', () => {
+    const isDark = root.classList.toggle('theme-dark');
+    try { localStorage.setItem('lanshan_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    syncUI();
+  });
+}
 
 function initCustomCursor() {
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
