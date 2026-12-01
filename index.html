@@ -545,7 +545,10 @@
     </div>
     <div class="max-w-[1400px] mx-auto px-6 md:px-12 mt-16 pt-6 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-xs tracking-[0.16em] text-stoneLight">
       <span>© 2026 LANSHAN ATELIER. ALL RIGHTS RESERVED.</span>
-      <span>TAIPEI · KYOTO</span>
+      <div class="flex items-center gap-6">
+        <span>TAIPEI · KYOTO</span>
+        <button type="button" onclick="openAdminModal()" class="hover:text-ink transition-colors cursor-pointer underline underline-offset-4">商品管理</button>
+      </div>
     </div>
   </footer>
 
@@ -621,11 +624,194 @@
     </div>
   </div>
 
+
+  <!-- GitHub API Admin Modal -->
+  <div id="adminModal" role="dialog" aria-modal="true" aria-label="商品上架與 GitHub 管理後台" class="hidden fixed inset-0 z-[70] bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-panel bg-plaster max-w-5xl w-full max-h-[92dvh] flex flex-col border border-hairline shadow-2xl relative">
+      <div class="px-6 sm:px-8 py-5 border-b border-hairline flex items-center justify-between bg-plasterDeep/60 shrink-0">
+        <div>
+          <div class="text-[11px] tracking-[0.22em] text-celadon uppercase">Atelier Catalog Admin · GitHub API</div>
+          <h3 class="font-editorial text-xl sm:text-2xl font-normal text-ink mt-0.5">嵐山器室・商品上架管理後台</h3>
+        </div>
+        <button id="closeAdminModalBtn" type="button" aria-label="關閉管理後台" class="w-11 h-11 flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
+        <!-- GitHub Connection Config -->
+        <section class="border border-hairline bg-plasterDeep/40 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-editorial text-base text-ink">01 / GitHub 倉庫連線設定</h4>
+              <p class="text-xs text-stone mt-0.5">Token 僅儲存在您本機瀏覽器的 localStorage，不會寫入網站原始碼。</p>
+            </div>
+            <span id="ghConnStatus" class="text-xs px-3 py-1 bg-plaster border border-hairline text-stone">尚未測試連線</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 text-xs">
+            <div class="sm:col-span-4">
+              <label for="ghRepoInput" class="block text-stone mb-1">倉庫路徑 (owner/repo)</label>
+              <input id="ghRepoInput" type="text" value="frankie0727/lanshan-teaware" class="w-full bg-plaster border border-hairline px-3 py-2 text-ink focus:outline-none focus:border-ink" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="ghBranchInput" class="block text-stone mb-1">分支 (Branch)</label>
+              <input id="ghBranchInput" type="text" value="main" class="w-full bg-plaster border border-hairline px-3 py-2 text-ink focus:outline-none focus:border-ink" />
+            </div>
+            <div class="sm:col-span-6">
+              <label for="ghTokenInput" class="block text-stone mb-1">GitHub Personal Access Token (需具備 repo 權限)</label>
+              <input id="ghTokenInput" type="password" placeholder="ghp_... 或 github_pat_..." class="w-full bg-plaster border border-hairline px-3 py-2 text-ink focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-stone cursor-pointer">
+              <input id="ghRememberToken" type="checkbox" checked class="w-4 h-4 accent-celadon" />
+              <span>記住 Token 於此瀏覽器</span>
+            </label>
+            <div class="flex items-center gap-3">
+              <button id="ghClearConfigBtn" type="button" class="px-3 py-2 text-xs text-stone hover:text-ink border border-hairline cursor-pointer">清除設定</button>
+              <button id="ghTestConnBtn" type="button" class="px-4 py-2 text-xs bg-ink text-plaster hover:bg-celadon transition-colors cursor-pointer">測試連線並同步線上商品</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product List + Add/Edit Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Existing Catalog -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-editorial text-base text-ink">02 / 目前器物清單 (<span id="adminProdCount">0</span>)</h4>
+              <button id="adminNewProdBtn" type="button" class="text-xs text-celadon hover:text-ink underline underline-offset-4 cursor-pointer">+ 新增商品</button>
+            </div>
+            <div id="adminProductList" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Right: Editor Form -->
+          <form id="adminProductForm" class="lg:col-span-7 border border-hairline p-5 sm:p-6 bg-plaster space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-hairline pb-3">
+              <h4 id="adminFormTitle" class="font-editorial text-base text-ink">03 / 新增上架商品</h4>
+              <span id="adminEditingIdBadge" class="text-[11px] text-stoneLight"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="admName" class="block text-stone mb-1">器物名稱 *</label>
+                <input id="admName" type="text" required placeholder="例：雨過天青蓮瓣杯" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admSubtitle" class="block text-stone mb-1">工藝與產地副標</label>
+                <input id="admSubtitle" type="text" placeholder="例：景德鎮手拉坯・天然草木灰釉" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admCategory" class="block text-stone mb-1">器型分類 *</label>
+                <select id="admCategory" class="w-full bg-plaster border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink">
+                  <option value="蓋碗">蓋碗</option>
+                  <option value="茶壺">茶壺</option>
+                  <option value="杯皿">公道與品茗杯（杯皿）</option>
+                  <option value="茶盤">乾泡茶盤（茶盤）</option>
+                </select>
+              </div>
+              <div>
+                <label for="admMaterial" class="block text-stone mb-1">泥料材質 *</label>
+                <input id="admMaterial" type="text" required placeholder="例：懷汝天青 / 宜興朱泥" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admArtisan" class="block text-stone mb-1">作家／工作室</label>
+                <input id="admArtisan" type="text" placeholder="例：蘇晴工作室" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admCraft" class="block text-stone mb-1">製作工藝</label>
+                <input id="admCraft" type="text" placeholder="例：全手工 / 半手工拉坯" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admPrice" class="block text-stone mb-1">售價 (NT$) *</label>
+                <input id="admPrice" type="number" min="0" required placeholder="1680" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="admMl" class="block text-stone mb-1">容量 (ml，盤填 0)</label>
+                  <input id="admMl" type="number" min="0" value="140" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label for="admStatus" class="block text-stone mb-1">銷售模式</label>
+                  <select id="admStatus" class="w-full bg-plaster border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink">
+                    <option value="in_stock">現貨直購</option>
+                    <option value="inquiry">預約賞器（孤品）</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-stone mb-2">空間情境標籤</span>
+              <div class="flex flex-wrap gap-4">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="beginner" class="accent-celadon" /><span>01 輕鬆入門</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="gongfu" class="accent-celadon" /><span>02 工夫茶席</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="solo" class="accent-celadon" /><span>03 獨樂書桌</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="gift" class="accent-celadon" /><span>04 節氣贈禮</span></label>
+              </div>
+            </div>
+
+            <!-- Image Upload & Preview -->
+            <div class="border border-hairline p-4 bg-plasterDeep/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="admImgFile" class="text-stone font-medium">商品攝影圖（自動壓縮並上傳至倉庫 images/）</label>
+                <input id="admImgFile" type="file" accept="image/*" class="text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:border file:border-hairline file:bg-plaster file:text-ink file:cursor-pointer" />
+              </div>
+              <div class="flex items-center gap-4">
+                <img id="admImgPreview" src="" alt="商品預覽" class="hidden w-20 h-20 object-cover border border-hairline bg-plasterDeep shrink-0" />
+                <div class="flex-1">
+                  <label for="admImgUrl" class="block text-stoneLight mb-1">或貼上圖片網址／路徑</label>
+                  <input id="admImgUrl" type="text" placeholder="images/sample.jpg 或 https://..." class="w-full bg-transparent border-b border-ink/25 py-1.5 text-xs text-ink focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Brew Specs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="admDose" class="block text-stone mb-1">投茶／規格</label>
+                <input id="admDose" type="text" placeholder="5g" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admTemp" class="block text-stone mb-1">建議水溫</label>
+                <input id="admTemp" type="text" placeholder="92°C" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label for="admTime" class="block text-stone mb-1">沖泡節奏</label>
+                <input id="admTime" type="text" placeholder="首泡 45 秒" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" />
+              </div>
+            </div>
+
+            <div>
+              <label for="admPairing" class="block text-stone mb-1">適配茶種</label>
+              <input id="admPairing" type="text" placeholder="高山烏龍、白茶" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label for="admDesc" class="block text-stone mb-1">器物介紹文案</label>
+              <textarea id="admDesc" rows="2" placeholder="描述器型手感、泥料特色與試水表現..." class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink"></textarea>
+            </div>
+
+            <div>
+              <label for="admTeaCard" class="block text-stone mb-1">隨器茶卡備註</label>
+              <input id="admTeaCard" type="text" placeholder="出水斷水特性或保養要訣..." class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <button type="submit" class="px-5 py-3 bg-ink text-plaster tracking-[0.16em] hover:bg-celadon transition-colors cursor-pointer">暫存至清單</button>
+              <button id="ghPublishBtn" type="button" class="flex-1 px-5 py-3 bg-celadon text-plaster tracking-[0.16em] hover:bg-ink transition-colors cursor-pointer">一鍵發佈至 GitHub 線上版</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] bg-obsidian text-plaster px-6 py-3 text-xs tracking-[0.18em] shadow-xl"></div>
 
   <script>
-    const PRODUCTS = [
+    let PRODUCTS = [
       {
         id: 'p1',
         name: '懷汝天青開片蓋碗',
@@ -986,6 +1172,85 @@
       saveWishlist();
       updateFilterUI();
       renderProducts();
+      loadRemoteCatalog();
+      if (location.hash === '#admin') openAdminModal();
+
+      document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminModal);
+      document.getElementById('adminModal').addEventListener('click', e => {
+        if (e.target.id === 'adminModal') closeAdminModal();
+      });
+      document.getElementById('ghTestConnBtn').addEventListener('click', testGitHubAndSync);
+      document.getElementById('ghClearConfigBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem('lanshan_gh_token');
+          localStorage.removeItem('lanshan_gh_repo');
+          localStorage.removeItem('lanshan_gh_branch');
+        } catch (e) {}
+        document.getElementById('ghTokenInput').value = '';
+        document.getElementById('ghConnStatus').textContent = '已清除本機憑證';
+        showToast('已清除本機儲存的 GitHub 設定');
+      });
+      document.getElementById('adminNewProdBtn').addEventListener('click', resetAdminForm);
+      document.getElementById('admImgFile').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 1000);
+          adminState.pendingImageBase64 = dataUrl;
+          const prev = document.getElementById('admImgPreview');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+          showToast('圖片已壓縮就緒');
+        } catch (err) {
+          showToast('圖片讀取失敗');
+        }
+      });
+      document.getElementById('adminProductForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('admName').value.trim();
+        const existing = adminState.editingId ? PRODUCTS.find(x => x.id === adminState.editingId) : null;
+        const urlInput = document.getElementById('admImgUrl').value.trim();
+        const imgVal = adminState.pendingImageBase64 || urlInput || (existing ? existing.img : '');
+        if (!imgVal) {
+          showToast('請上傳商品圖片或填寫圖片網址');
+          return;
+        }
+        const scenarios = Array.from(document.querySelectorAll('input[name="admScenario"]:checked')).map(cb => cb.value);
+        const item = {
+          id: existing ? existing.id : 'p' + Date.now().toString(36),
+          name,
+          subtitle: document.getElementById('admSubtitle').value.trim() || '嵐山選品・當代茶器',
+          category: document.getElementById('admCategory').value,
+          material: document.getElementById('admMaterial').value.trim(),
+          craft: document.getElementById('admCraft').value.trim() || '手工製作',
+          artisan: document.getElementById('admArtisan').value.trim() || '嵐山選品',
+          ml: Number(document.getElementById('admMl').value) || 0,
+          price: Number(document.getElementById('admPrice').value) || 0,
+          status: document.getElementById('admStatus').value,
+          scenarios: scenarios.length ? scenarios : ['beginner'],
+          img: imgVal,
+          teaPairing: document.getElementById('admPairing').value.trim() || '全茶類適用',
+          brewSpecs: {
+            dose: document.getElementById('admDose').value.trim() || '5g',
+            temp: document.getElementById('admTemp').value.trim() || '92°C',
+            time: document.getElementById('admTime').value.trim() || '45 秒'
+          },
+          teaCard: document.getElementById('admTeaCard').value.trim() || '隨器附贈專屬沖泡茶卡。',
+          desc: document.getElementById('admDesc').value.trim() || '經試水斷水檢驗之當代茶席器物。'
+        };
+        if (existing) {
+          const idx = PRODUCTS.findIndex(x => x.id === existing.id);
+          PRODUCTS[idx] = item;
+          showToast(`已更新「${item.name}」（請點擊發佈同步至 GitHub）`);
+        } else {
+          PRODUCTS.unshift(item);
+          showToast(`已暫存新商品「${item.name}」（請點擊發佈同步至 GitHub）`);
+        }
+        renderAdminProductList();
+        renderProducts();
+        resetAdminForm();
+      });
+      document.getElementById('ghPublishBtn').addEventListener('click', publishCatalogToGitHub);
     }
 
     function addToCart(id, qty = 1) {
@@ -1213,6 +1478,320 @@
       document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
     }
 
+
+    // ==========================================
+    // GitHub API Direct Admin & Dynamic Catalog
+    // ==========================================
+    const adminState = {
+      editingId: null,
+      pendingImageBase64: null,
+      pendingDeleteId: null
+    };
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function loadRemoteCatalog() {
+      if (location.protocol === 'file:') return;
+      try {
+        const res = await fetch('./products.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          PRODUCTS = data;
+          renderProducts();
+          renderCart();
+        }
+      } catch (e) {}
+    }
+
+    function loadAdminConfig() {
+      try {
+        const repo = localStorage.getItem('lanshan_gh_repo');
+        const branch = localStorage.getItem('lanshan_gh_branch');
+        const token = localStorage.getItem('lanshan_gh_token');
+        if (repo) document.getElementById('ghRepoInput').value = repo;
+        if (branch) document.getElementById('ghBranchInput').value = branch;
+        if (token) document.getElementById('ghTokenInput').value = token;
+      } catch (e) {}
+    }
+
+    function saveAdminConfig() {
+      try {
+        const repo = document.getElementById('ghRepoInput').value.trim();
+        const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+        const token = document.getElementById('ghTokenInput').value.trim();
+        const remember = document.getElementById('ghRememberToken').checked;
+        localStorage.setItem('lanshan_gh_repo', repo);
+        localStorage.setItem('lanshan_gh_branch', branch);
+        if (remember && token) localStorage.setItem('lanshan_gh_token', token);
+        else localStorage.removeItem('lanshan_gh_token');
+      } catch (e) {}
+    }
+
+    function openAdminModal() {
+      state.lastOpener = document.activeElement;
+      loadAdminConfig();
+      renderAdminProductList();
+      resetAdminForm();
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('closeAdminModalBtn').focus();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+      if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+    }
+
+    function renderAdminProductList() {
+      const listEl = document.getElementById('adminProductList');
+      document.getElementById('adminProdCount').textContent = PRODUCTS.length;
+      listEl.innerHTML = PRODUCTS.map(p => {
+        const isConfirmDel = adminState.pendingDeleteId === p.id;
+        return `
+          <div class="flex items-center gap-3 p-3 border border-hairline bg-plaster">
+            <img src="${p.img}" alt="${p.name}" class="w-12 h-12 object-cover bg-plasterDeep shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="font-editorial text-sm text-ink truncate">${p.name}</div>
+              <div class="text-[11px] text-stoneLight tabular-nums">${p.category} · ${formatCurrency(p.price)} · ${p.status === 'inquiry' ? '預約孤品' : '現貨'}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 text-xs">
+              <button type="button" onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1.5 border border-hairline hover:border-ink text-ink cursor-pointer">編輯</button>
+              <button type="button" onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 border ${isConfirmDel ? 'border-clay bg-clay text-plaster' : 'border-hairline text-clay hover:border-clay'} cursor-pointer">
+                ${isConfirmDel ? '確認刪除' : '刪除'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetAdminForm() {
+      adminState.editingId = null;
+      adminState.pendingImageBase64 = null;
+      adminState.pendingDeleteId = null;
+      document.getElementById('adminProductForm').reset();
+      document.getElementById('adminFormTitle').textContent = '03 / 新增上架商品';
+      document.getElementById('adminEditingIdBadge').textContent = '';
+      const prev = document.getElementById('admImgPreview');
+      prev.src = '';
+      prev.classList.add('hidden');
+      document.querySelectorAll('input[name="admScenario"]').forEach(cb => cb.checked = false);
+    }
+
+    function editAdminProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      adminState.editingId = id;
+      adminState.pendingImageBase64 = null;
+      adminState.pendingDeleteId = null;
+      document.getElementById('adminFormTitle').textContent = '03 / 編輯商品資料';
+      document.getElementById('adminEditingIdBadge').textContent = `ID: ${p.id}`;
+      document.getElementById('admName').value = p.name || '';
+      document.getElementById('admSubtitle').value = p.subtitle || '';
+      document.getElementById('admCategory').value = p.category || '蓋碗';
+      document.getElementById('admMaterial').value = p.material || '';
+      document.getElementById('admArtisan').value = p.artisan || '';
+      document.getElementById('admCraft').value = p.craft || '';
+      document.getElementById('admPrice').value = p.price || 0;
+      document.getElementById('admMl').value = p.ml ?? 0;
+      document.getElementById('admStatus').value = p.status || 'in_stock';
+      document.getElementById('admDose').value = p.brewSpecs?.dose || '';
+      document.getElementById('admTemp').value = p.brewSpecs?.temp || '';
+      document.getElementById('admTime').value = p.brewSpecs?.time || '';
+      document.getElementById('admPairing').value = p.teaPairing || '';
+      document.getElementById('admDesc').value = p.desc || '';
+      document.getElementById('admTeaCard').value = p.teaCard || '';
+      document.getElementById('admImgUrl').value = p.img && !p.img.startsWith('data:') ? p.img : '';
+
+      const prev = document.getElementById('admImgPreview');
+      if (p.img) {
+        prev.src = p.img;
+        prev.classList.remove('hidden');
+      } else {
+        prev.classList.add('hidden');
+      }
+
+      document.querySelectorAll('input[name="admScenario"]').forEach(cb => {
+        cb.checked = Array.isArray(p.scenarios) && p.scenarios.includes(cb.value);
+      });
+    }
+
+    function deleteAdminProduct(id) {
+      if (adminState.pendingDeleteId !== id) {
+        adminState.pendingDeleteId = id;
+        renderAdminProductList();
+        showToast('再點擊一次「確認刪除」即可移除，記得按發佈同步至 GitHub');
+        return;
+      }
+      PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+      adminState.pendingDeleteId = null;
+      if (adminState.editingId === id) resetAdminForm();
+      renderAdminProductList();
+      renderProducts();
+      showToast('已從清單移除（請點擊「一鍵發佈至 GitHub」生效）');
+    }
+
+    async function compressImageFile(file, maxW = 1000) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > maxW) {
+              h = Math.round(h * maxW / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function ghRequest(path, token, options = {}) {
+      const res = await fetch(`https://api.github.com${path}`, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub API 錯誤 (${res.status})`);
+      }
+      return res.json();
+    }
+
+    async function testGitHubAndSync() {
+      const repo = document.getElementById('ghRepoInput').value.trim();
+      const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const badge = document.getElementById('ghConnStatus');
+
+      if (!repo || !token) {
+        badge.textContent = '請填寫倉庫路徑與 Token';
+        badge.className = 'text-xs px-3 py-1 bg-plaster border border-clay text-clay';
+        return;
+      }
+
+      saveAdminConfig();
+      badge.textContent = '連線驗證中...';
+      try {
+        const info = await ghRequest(`/repos/${repo}`, token);
+        badge.textContent = `已連線：${info.full_name}`;
+        badge.className = 'text-xs px-3 py-1 bg-celadon text-plaster';
+
+        try {
+          const file = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
+          const remoteList = JSON.parse(base64ToUtf8(file.content));
+          if (Array.isArray(remoteList) && remoteList.length > 0) {
+            PRODUCTS = remoteList;
+            renderAdminProductList();
+            renderProducts();
+            showToast('連線成功，已同步線上最新商品清單');
+            return;
+          }
+        } catch (e) {}
+        showToast('GitHub 倉庫連線成功（尚未建立 products.json，發佈時將自動建立）');
+      } catch (err) {
+        badge.textContent = `連線失敗：${err.message}`;
+        badge.className = 'text-xs px-3 py-1 bg-plaster border border-clay text-clay';
+      }
+    }
+
+    async function publishCatalogToGitHub() {
+      const repo = document.getElementById('ghRepoInput').value.trim();
+      const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const btn = document.getElementById('ghPublishBtn');
+
+      if (!repo || !token) {
+        showToast('請先於上方填寫 GitHub 倉庫路徑與 Token');
+        return;
+      }
+
+      saveAdminConfig();
+      btn.disabled = true;
+      btn.textContent = '正在上傳圖片與商品資料至 GitHub...';
+
+      try {
+        // 1. Upload any base64 images that aren't yet uploaded files? Or only newly added/large ones
+        for (let i = 0; i < PRODUCTS.length; i++) {
+          const p = PRODUCTS[i];
+          if (p.img && p.img.startsWith('data:image/')) {
+            const rawB64 = p.img.split(',')[1];
+            const imgPath = `images/${p.id}.jpg`;
+            let existingSha = undefined;
+            try {
+              const ex = await ghRequest(`/repos/${repo}/contents/${imgPath}?ref=${encodeURIComponent(branch)}`, token);
+              existingSha = ex.sha;
+            } catch (e) {}
+            await ghRequest(`/repos/${repo}/contents/${imgPath}`, token, {
+              method: 'PUT',
+              body: JSON.stringify({
+                message: `chore: upload product image ${p.id}`,
+                content: rawB64,
+                branch,
+                ...(existingSha ? { sha: existingSha } : {})
+              })
+            });
+            p.img = `./${imgPath}`;
+          }
+        }
+
+        // 2. Commit products.json
+        let jsonSha = undefined;
+        try {
+          const exJson = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
+          jsonSha = exJson.sha;
+        } catch (e) {}
+
+        await ghRequest(`/repos/${repo}/contents/products.json`, token, {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: 'chore: update products catalog via lanshan admin',
+            content: utf8ToBase64(JSON.stringify(PRODUCTS, null, 2)),
+            branch,
+            ...(jsonSha ? { sha: jsonSha } : {})
+          })
+        });
+
+        renderAdminProductList();
+        renderProducts();
+        document.getElementById('ghConnStatus').textContent = '已發佈同步至 GitHub';
+        document.getElementById('ghConnStatus').className = 'text-xs px-3 py-1 bg-celadon text-plaster';
+        showToast('發佈成功！GitHub Pages 約 1–2 分鐘後更新生效');
+      } catch (err) {
+        showToast('發佈失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '一鍵發佈至 GitHub 線上版';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       // Intro curtain reveal
       setTimeout(() => {
@@ -1400,7 +1979,8 @@
 
       document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
-        if (!document.getElementById('productModal').classList.contains('hidden')) closeProductModal();
+        if (!document.getElementById('adminModal').classList.contains('hidden')) closeAdminModal();
+        else if (!document.getElementById('productModal').classList.contains('hidden')) closeProductModal();
         else if (!document.getElementById('inquiryModal').classList.contains('hidden')) closeInquiryModal();
         else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
       });
