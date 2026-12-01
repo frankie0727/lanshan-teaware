@@ -1,0 +1,213 @@
+:root {
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --color-plaster: #F4F1EA;
+  --color-plaster-deep: #EAE5DC;
+  --color-obsidian: #181816;
+  --color-ink: #1C1C1A;
+  --color-stone: #4F4D47;
+  --color-stone-light: #5E5B54;
+  --color-celadon: #3D4F45;
+  --color-clay: #8C5843;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-plaster);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-editorial {
+  font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+  text-wrap: balance;
+}
+
+.font-cormorant {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.32em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-celadon);
+  outline-offset: 3px;
+}
+
+#introCurtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.9s var(--ease-curtain);
+}
+
+#introCurtain.is-done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+@keyframes heroZoom {
+  0% { transform: scale(1.06); }
+  100% { transform: scale(1.0); }
+}
+
+.hero-img-zoom {
+  animation: heroZoom 9s var(--ease-arch) forwards;
+}
+
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.line-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1.05s var(--ease-arch);
+}
+
+body.is-loaded .line-inner {
+  transform: translateY(0);
+}
+
+body.is-loaded .delay-1 { transition-delay: 0.2s; }
+body.is-loaded .delay-2 { transition-delay: 0.35s; }
+body.is-loaded .delay-3 { transition-delay: 0.5s; }
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s var(--ease-arch), transform 0.8s var(--ease-arch);
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-curtain {
+  clip-path: inset(8% 0 0 0);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: clip-path 0.95s var(--ease-curtain), opacity 0.75s ease, transform 0.95s var(--ease-arch);
+}
+
+.reveal-curtain.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-curtain img {
+  transform: scale(1.04);
+  transition: transform 1.05s var(--ease-arch);
+}
+
+.reveal-curtain.is-visible img {
+  transform: scale(1);
+}
+
+.arch-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.arch-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-arch);
+}
+
+.arch-link:hover::after,
+.arch-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mat-fade {
+  transition: opacity 0.35s var(--ease-arch), transform 0.35s var(--ease-arch);
+}
+
+.mat-fade.is-swapping {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+header.is-scrolled {
+  background-color: rgba(244, 241, 234, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
+  color: var(--color-ink);
+}
+
+header:not(.is-scrolled) {
+  color: var(--color-plaster);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.18);
+}
+
+.modal-panel {
+  transition: opacity 0.3s var(--ease-arch), transform 0.35s var(--ease-arch);
+}
+
+.drawer-panel {
+  transition: transform 0.45s var(--ease-arch);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #introCurtain { display: none; }
+  .hero-img-zoom,
+  .reveal-fade,
+  .reveal-curtain,
+  .line-inner {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}

@@ -217,15 +217,24 @@ function observeScrollAnimations() {
     els.forEach(el => el.classList.add('is-visible'));
     return;
   }
+  const revealAboveOrInView = () => {
+    const threshold = window.innerHeight * 0.96;
+    els.forEach(el => {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= threshold) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
         entry.target.classList.add('is-visible');
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.05 });
   els.forEach(el => io.observe(el));
+  revealAboveOrInView();
 }
 
 function getFilteredProducts() {
@@ -276,7 +285,7 @@ function renderProducts() {
     const isWished = state.wishlist.has(p.id);
     const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
     const isInquiry = p.status === 'inquiry';
-    const wishBtnVisibility = isWished ? 'opacity-100' : 'opacity-90 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100';
+    const wishBtnVisibility = isWished ? 'opacity-100' : 'opacity-85 hover:opacity-100 focus:opacity-100';
     return `
       <article class="${pat.span} ${pat.offset} group">
         <div class="reveal-curtain relative ${pat.aspect} bg-plasterDeep overflow-hidden">
@@ -292,7 +301,7 @@ function renderProducts() {
 
         <div class="pt-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-hairline pb-4">
           <div>
-            <div class="text-xs tracking-[0.14em] text-stoneLight tabular-nums">${p.material} · ${mlBadge} · ${p.artisan}</div>
+            <div class="text-xs tracking-[0.14em] text-stoneLight tabular-nums">${p.material}・${mlBadge}・${p.artisan}</div>
             <h3 class="font-editorial text-xl font-normal text-ink mt-1">
               <button type="button" onclick="openProductModal('${p.id}')" class="text-left hover:text-celadon transition-colors cursor-pointer">${p.name}</button>
             </h3>
@@ -301,8 +310,8 @@ function renderProducts() {
           <div class="flex items-center gap-6 shrink-0">
             <span class="font-cormorant text-lg text-ink tabular-nums">${formatCurrency(p.price)}</span>
             ${isInquiry
-              ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="arch-link text-xs tracking-[0.14em] text-clay cursor-pointer py-1">預約賞器 →</button>`
-              : `<button type="button" onclick="addToCart('${p.id}')" class="arch-link text-xs tracking-[0.14em] text-ink hover:text-celadon cursor-pointer py-1">收入茶袋 +</button>`
+              ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="arch-link text-xs tracking-[0.14em] text-clay cursor-pointer py-1">預約賞器</button>`
+              : `<button type="button" onclick="addToCart('${p.id}')" class="arch-link text-xs tracking-[0.14em] text-ink hover:text-celadon cursor-pointer py-1">收入茶袋</button>`
             }
           </div>
         </div>
@@ -316,10 +325,12 @@ function renderProducts() {
 function updateFilterUI() {
   document.querySelectorAll('.cat-pill').forEach(btn => {
     const active = btn.dataset.cat === state.category;
+    btn.setAttribute('aria-pressed', String(active));
     btn.className = `cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
   });
   document.querySelectorAll('.scenario-btn').forEach(btn => {
     const active = btn.dataset.scenario === state.scenario;
+    btn.setAttribute('aria-pressed', String(active));
     btn.className = `scenario-btn transition-colors cursor-pointer py-2 min-h-[44px] border-b ${active ? 'border-celadon text-ink font-medium' : 'border-transparent text-stone hover:text-ink'}`;
   });
 
@@ -867,10 +878,18 @@ async function publishCatalogToGitHub() {
 document.addEventListener('DOMContentLoaded', () => {
   const curtain = document.getElementById('introCurtain');
   if (curtain) {
-    setTimeout(() => {
-      curtain.classList.add('is-done');
+    let seenIntro = false;
+    try { seenIntro = sessionStorage.getItem('lanshan_intro_seen') === '1'; } catch {}
+    if (seenIntro) {
+      curtain.style.display = 'none';
       document.body.classList.add('is-loaded');
-    }, 450);
+    } else {
+      try { sessionStorage.setItem('lanshan_intro_seen', '1'); } catch {}
+      setTimeout(() => {
+        curtain.classList.add('is-done');
+        document.body.classList.add('is-loaded');
+      }, 420);
+    }
   } else {
     document.body.classList.add('is-loaded');
   }
