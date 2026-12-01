@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>器物選集｜嵐山器室 LANSHAN ATELIER</title>
+  <meta name="description" content="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181816'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='34'%3E嵐%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plaster: '#F4F1EA',
+            plasterDeep: '#EAE5DC',
+            obsidian: '#181816',
+            ink: '#1C1C1A',
+            stone: '#52504A',
+            stoneLight: '#6B6860',
+            celadon: '#3D4F45',
+            clay: '#8C5843',
+            hairline: 'rgba(28, 28, 26, 0.14)'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    html { scroll-behavior: smooth; background-color: #F4F1EA; color: #1C1C1A; }
+    body { font-family: "Inter", "Noto Sans TC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; position: relative; min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .font-editorial { font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif; text-wrap: balance; }
+    .font-cormorant { font-family: "Cormorant Garamond", Georgia, serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .vertical-jp { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.32em; }
+    :focus-visible { outline: 2px solid #3D4F45; outline-offset: 3px; }
+    #introCurtain { position: fixed; inset: 0; z-index: 100; background: #181816; display: flex; align-items: center; justify-content: center; transition: transform 0.9s var(--ease-curtain); }
+    #introCurtain.is-done { transform: translateY(-100%); pointer-events: none; }
+    @keyframes heroZoom { 0% { transform: scale(1.08); } 100% { transform: scale(1.0); } }
+    .hero-img-zoom { animation: heroZoom 9s var(--ease-arch) forwards; }
+    .line-mask { overflow: hidden; display: block; }
+    .line-inner { display: block; transform: translateY(110%); transition: transform 1.05s var(--ease-arch); }
+    body.is-loaded .line-inner { transform: translateY(0); }
+    body.is-loaded .delay-1 { transition-delay: 0.25s; }
+    body.is-loaded .delay-2 { transition-delay: 0.4s; }
+    body.is-loaded .delay-3 { transition-delay: 0.55s; }
+    .reveal-fade { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease-arch), transform 0.8s var(--ease-arch); }
+    .reveal-fade.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-curtain { clip-path: inset(10% 0 0 0); opacity: 0; transform: translateY(16px); transition: clip-path 1s var(--ease-curtain), opacity 0.8s ease, transform 1s var(--ease-arch); }
+    .reveal-curtain.is-visible { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+    .reveal-curtain img { transform: scale(1.05); transition: transform 1.1s var(--ease-arch); }
+    .reveal-curtain.is-visible img { transform: scale(1); }
+    .arch-link { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .arch-link::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease-arch); }
+    .arch-link:hover::after, .arch-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+    .mat-fade { transition: opacity 0.35s var(--ease-arch), transform 0.35s var(--ease-arch); }
+    .mat-fade.is-swapping { opacity: 0; transform: translateY(8px); }
+    header.is-scrolled { background-color: rgba(244, 241, 234, 0.95); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(28, 28, 26, 0.12); color: #1C1C1A; }
+    header:not(.is-scrolled) { color: #F4F1EA; border-bottom: 1px solid rgba(244, 241, 234, 0.18); }
+    .modal-panel { transition: opacity 0.3s var(--ease-arch), transform 0.35s var(--ease-arch); }
+    .drawer-panel { transition: transform 0.45s var(--ease-arch); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #introCurtain { display: none; }
+      .hero-img-zoom, .reveal-fade, .reveal-curtain, .line-inner { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-plaster text-ink selection:bg-celadon selection:text-plaster" data-page="collection">
+
+  <header id="siteHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 is-scrolled is-solid-header">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-baseline gap-3 group py-2">
+        <span class="font-editorial text-lg tracking-[0.28em] font-medium">嵐山器室</span>
+        <span class="hidden sm:inline font-cormorant italic text-sm tracking-[0.18em] opacity-80">Lanshan</span>
+      </a>
+
+      <nav aria-label="主導覽" class="hidden md:flex items-center gap-10 text-xs tracking-[0.2em]">
+        <a href="philosophy.html" class="nav-link arch-link py-2 ">空間哲學</a>
+        <a href="collection.html" class="nav-link arch-link py-2 is-active font-medium">器物選集</a>
+        <a href="materials.html" class="nav-link arch-link py-2 ">泥料圖鑑</a>
+        <a href="exhibition.html" class="nav-link arch-link py-2 ">冬日窯展</a>
+      </nav>
+
+      <div class="flex items-center gap-4 sm:gap-5 text-xs tracking-[0.16em]">
+        <button id="toggleSearchBtn" type="button" class="arch-link py-2 px-1 cursor-pointer min-h-[44px]" aria-expanded="false" aria-controls="searchBarWrap">搜尋</button>
+        <button id="wishlistFilterBtn" type="button" aria-pressed="false" class="hidden sm:inline-flex items-center gap-1.5 py-2 px-1 cursor-pointer min-h-[44px] border-b border-transparent transition-colors">
+          <span>收藏</span>
+          <span id="wishlistCount" class="tabular-nums opacity-80">(0)</span>
+        </button>
+        <button id="openCartBtn" type="button" class="arch-link py-2 px-1 cursor-pointer font-medium min-h-[44px]">
+          <span>茶袋</span>
+          <span id="cartCount" class="tabular-nums">(0)</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden py-2 px-2 cursor-pointer min-h-[44px]">選單</button>
+      </div>
+    </div>
+
+    <div id="searchBarWrap" class="hidden bg-plaster text-ink border-b border-hairline px-6 md:px-12 py-4">
+      <form id="globalSearchForm" class="max-w-2xl mx-auto flex items-center gap-4">
+        <label for="globalSearchInput" class="sr-only">搜尋器物</label>
+        <input id="globalSearchInput" type="text" placeholder="輸入器型、泥料、作家或容量（如：蓋碗、朱泥、145ml）..." class="w-full bg-transparent border-b border-ink/30 py-2.5 text-sm text-ink placeholder:text-stoneLight focus:outline-none focus:border-ink" />
+        <button id="clearSearchBtn" type="button" class="text-xs tracking-widest text-stone hover:text-ink shrink-0 cursor-pointer py-2 px-2 min-h-[44px]">清除</button>
+      </form>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-plaster text-ink border-b border-hairline px-6 py-6 space-y-2 text-sm tracking-[0.18em]">
+      <a href="philosophy.html" class="block py-2.5 mobile-nav-link ">01 — 空間哲學</a>
+      <a href="collection.html" class="block py-2.5 mobile-nav-link font-medium text-celadon">02 — 器物選集</a>
+      <a href="materials.html" class="block py-2.5 mobile-nav-link ">03 — 泥料圖鑑</a>
+      <a href="exhibition.html" class="block py-2.5 mobile-nav-link ">04 — 冬日窯展</a>
+      <button id="mobileWishlistBtn" type="button" class="block w-full text-left py-2.5 text-celadon cursor-pointer border-t border-hairline mt-2 pt-3">查看收藏器物 <span id="mobileWishlistCount" class="tabular-nums">(0)</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="collection" class="max-w-[1400px] mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
+      <div class="pb-10 mb-10 border-b border-hairline flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal-fade">
+        <div>
+          <div class="text-xs tracking-[0.26em] text-stoneLight uppercase">02 / Selected Objects</div>
+          <h1 class="font-editorial text-3xl sm:text-5xl font-normal mt-3 text-ink">器物選集</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.16em]">
+          <button type="button" data-cat="all" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">全部器物</button>
+          <button type="button" data-cat="蓋碗" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">蓋碗</button>
+          <button type="button" data-cat="茶壺" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">茶壺</button>
+          <button type="button" data-cat="杯皿" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">公道與品茗杯</button>
+          <button type="button" data-cat="茶盤" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">乾泡茶盤</button>
+          <span class="text-hairline hidden sm:inline">|</span>
+          <select id="sortSelect" aria-label="排序方式" class="bg-transparent border-b border-ink/25 py-2 pr-4 text-xs text-stone focus:outline-none focus:border-ink cursor-pointer min-h-[44px]">
+            <option value="featured">策展排序</option>
+            <option value="price-asc">價格：由低到高</option>
+            <option value="price-desc">價格：由高到低</option>
+            <option value="ml-asc">容量：由小到大</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-12 text-xs text-stone reveal-fade">
+        <span class="tracking-[0.16em] text-stoneLight">依空間情境：</span>
+        <button type="button" data-scenario="beginner" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">01 輕鬆入門</button>
+        <button type="button" data-scenario="gongfu" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">02 工夫茶席</button>
+        <button type="button" data-scenario="solo" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">03 獨樂書桌</button>
+        <button type="button" data-scenario="gift" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">04 節氣贈禮</button>
+        <span id="resultCountLabel" class="ml-auto text-stoneLight tabular-nums">共 6 件</span>
+      </div>
+
+      <div id="activeScenarioBanner" class="hidden mb-10 border-l-2 border-celadon pl-4 py-1.5 flex items-center justify-between gap-4 text-xs">
+        <div>
+          <span id="activeScenarioTitle" class="font-medium text-ink"></span>
+          <span id="activeScenarioDesc" class="text-stone ml-2"></span>
+        </div>
+        <button id="resetAllFiltersBtn" type="button" class="underline underline-offset-4 text-celadon hover:text-ink cursor-pointer py-1 shrink-0">顯示全部</button>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16 items-start"></div>
+
+      <div id="emptyShopState" class="hidden py-24 text-center border-y border-hairline">
+        <p class="font-editorial text-xl text-ink">未尋得符合條件之器物</p>
+        <button id="emptyResetBtn" type="button" class="mt-6 arch-link text-xs tracking-[0.2em] text-celadon cursor-pointer py-2">重設篩選條件 →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-plaster text-ink py-16 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 text-xs">
+      <div class="md:col-span-5 space-y-4">
+        <a href="index.html" class="font-editorial text-lg tracking-[0.28em] inline-block">嵐山器室 LANSHAN</a>
+        <p class="text-stone leading-loose max-w-sm">
+          當代東方茶席與空間器物選品。每一件茶器皆經試水檢驗，並附專屬泥料履歷與沖泡茶卡。
+        </p>
+      </div>
+      <div class="md:col-span-3 space-y-3 tracking-[0.14em] text-stone">
+        <div class="text-ink font-medium mb-4">INDEX</div>
+        <div><a href="philosophy.html" class="arch-link py-1">空間哲學</a></div>
+        <div><a href="collection.html" class="arch-link py-1">器物選集</a></div>
+        <div><a href="materials.html" class="arch-link py-1">泥料圖鑑</a></div>
+        <div><a href="exhibition.html" class="arch-link py-1">冬日窯展</a></div>
+      </div>
+      <div class="md:col-span-4 space-y-3 text-stone">
+        <div class="text-ink font-medium tracking-[0.14em] mb-4">ATELIER SERVICE</div>
+        <div>單筆滿 NT$ 3,000 台灣本島免運宅配</div>
+        <div>全系列茶壺享一次破損換新保固</div>
+        <div class="pt-2">
+          <button type="button" onclick="openInquiryModal('空間設計師／企業禮盒採購洽詢')" class="arch-link text-ink cursor-pointer py-1">
+            空間軟裝搭配與企業採購洽詢 →
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-xs tracking-[0.16em] text-stoneLight">
+      <span>© 2026 LANSHAN ATELIER. ALL RIGHTS RESERVED.</span>
+      <span>TAIPEI · KYOTO</span>
+    </div>
+  </footer>
+
+  <!-- Product Detail & Tea Card Modal -->
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" class="hidden fixed inset-0 z-50 bg-obsidian/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel bg-plaster max-w-4xl w-full max-h-[90dvh] overflow-y-auto border border-hairline shadow-2xl relative">
+      <button id="closeProductModalBtn" type="button" onclick="closeProductModal()" aria-label="關閉器物詳情" class="absolute top-4 right-4 z-10 w-11 h-11 bg-plaster/90 border border-hairline flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div id="productModalBody" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- Inquiry Modal -->
+  <div id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquirySubject" class="hidden fixed inset-0 z-50 bg-obsidian/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel bg-plaster max-w-md w-full border border-hairline shadow-2xl p-8 relative">
+      <button id="closeInquiryModalBtn" type="button" onclick="closeInquiryModal()" aria-label="關閉預約視窗" class="absolute top-4 right-4 w-11 h-11 flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="text-xs tracking-[0.22em] text-celadon uppercase">Appointment</div>
+      <h3 id="inquirySubject" class="font-editorial text-2xl font-normal mt-1.5 text-ink pr-8">展品預約洽詢</h3>
+      <p class="text-xs text-stone mt-2 leading-relaxed">孤品與空間軟裝採購需確認即時庫存，留下聯絡方式後將於 24 小時內回覆實拍影片。</p>
+      <form id="inquiryForm" class="mt-6 space-y-5">
+        <div>
+          <label for="inqName" class="block text-xs text-stone mb-1">您的稱呼 *</label>
+          <input id="inqName" type="text" required placeholder="陳先生 / 林小姐" class="w-full bg-transparent border-b border-ink/30 py-2.5 text-sm text-ink placeholder:text-stoneLight focus:outline-none focus:border-ink" />
+        </div>
+        <div>
+          <label for="inqContact" class="block text-xs text-stone mb-1">電子信箱或 LINE ID *</label>
+          <input id="inqContact" type="text" required placeholder="name@example.com" class="w-full bg-transparent border-b border-ink/30 py-2.5 text-sm text-ink placeholder:text-stoneLight focus:outline-none focus:border-ink" />
+        </div>
+        <div>
+          <label for="inqNote" class="block text-xs text-stone mb-1">想詢問的細節</label>
+          <textarea id="inqNote" rows="2" placeholder="出水影片、空間搭配建議或禮盒數量..." class="w-full bg-transparent border-b border-ink/30 py-2.5 text-sm text-ink placeholder:text-stoneLight focus:outline-none focus:border-ink"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 bg-ink text-plaster text-xs tracking-[0.2em] hover:bg-celadon transition-colors cursor-pointer min-h-[44px]">送出預約洽詢</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Architectural Cart Drawer -->
+  <div id="cartDrawerOverlay" role="dialog" aria-modal="true" aria-label="購物茶袋" class="hidden fixed inset-0 z-50 bg-obsidian/50 backdrop-blur-sm flex justify-end">
+    <div id="cartDrawerPanel" class="drawer-panel bg-plaster w-full max-w-md h-full flex flex-col border-l border-hairline shadow-2xl translate-x-full">
+      <div class="px-8 py-6 border-b border-hairline flex items-center justify-between">
+        <div>
+          <div class="font-editorial text-xl text-ink">茶袋</div>
+          <div id="freeShippingText" class="text-xs text-celadon mt-1 tabular-nums">再選購 NT$ 3,000 即享免運</div>
+        </div>
+        <button id="closeCartBtn" type="button" onclick="closeCart()" aria-label="關閉茶袋" class="w-11 h-11 flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="h-0.5 bg-plasterDeep w-full">
+        <div id="freeShippingBar" class="h-full bg-celadon transition-all duration-500" style="width: 0%"></div>
+      </div>
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-8 py-6 space-y-6"></div>
+      <div id="cartFooter" class="border-t border-hairline p-8 bg-plasterDeep/50 space-y-5">
+        <div class="flex items-baseline justify-between">
+          <span class="text-xs tracking-[0.16em] text-stone">SUBTOTAL</span>
+          <span id="cartSubtotal" class="font-editorial text-xl text-ink tabular-nums">NT$ 0</span>
+        </div>
+        <label class="flex items-center gap-2.5 text-xs text-stone cursor-pointer py-1">
+          <input id="giftCardCheckbox" type="checkbox" class="w-4 h-4 accent-celadon" />
+          <span>附贈「冬至節氣・手寫感祝福茶卡」</span>
+        </label>
+        <button id="checkoutBtn" type="button" class="w-full py-3.5 bg-ink text-plaster text-xs tracking-[0.2em] hover:bg-celadon transition-colors disabled:opacity-40 cursor-pointer min-h-[44px]">前往模擬結帳</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden GitHub API Admin Modal (#admin or Ctrl+Shift+A) -->
+  <div id="adminModal" role="dialog" aria-modal="true" aria-label="商品上架與 GitHub 管理後台" class="hidden fixed inset-0 z-[70] bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-panel bg-plaster max-w-5xl w-full max-h-[92dvh] flex flex-col border border-hairline shadow-2xl relative">
+      <div class="px-6 sm:px-8 py-5 border-b border-hairline flex items-center justify-between bg-plasterDeep/60 shrink-0">
+        <div>
+          <div class="text-[11px] tracking-[0.22em] text-celadon uppercase">Atelier Catalog Admin · GitHub API</div>
+          <h3 class="font-editorial text-xl sm:text-2xl font-normal text-ink mt-0.5">嵐山器室・商品上架管理後台</h3>
+        </div>
+        <button id="closeAdminModalBtn" type="button" onclick="closeAdminModal()" aria-label="關閉管理後台" class="w-11 h-11 flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
+        <section class="border border-hairline bg-plasterDeep/40 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-editorial text-base text-ink">01 / GitHub 倉庫連線設定</h4>
+              <p class="text-xs text-stone mt-0.5">Token 僅儲存在您本機瀏覽器的 localStorage，不會寫入網站原始碼。</p>
+            </div>
+            <span id="ghConnStatus" class="text-xs px-3 py-1 bg-plaster border border-hairline text-stone">尚未測試連線</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 text-xs">
+            <div class="sm:col-span-4">
+              <label for="ghRepoInput" class="block text-stone mb-1">倉庫路徑 (owner/repo)</label>
+              <input id="ghRepoInput" type="text" value="frankie0727/lanshan-teaware" class="w-full bg-plaster border border-hairline px-3 py-2 text-ink focus:outline-none focus:border-ink" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="ghBranchInput" class="block text-stone mb-1">分支 (Branch)</label>
+              <input id="ghBranchInput" type="text" value="main" class="w-full bg-plaster border border-hairline px-3 py-2 text-ink focus:outline-none focus:border-ink" />
+            </div>
+            <div class="sm:col-span-6">
+              <label for="ghTokenInput" class="block text-stone mb-1">GitHub Personal Access Token</label>
+              <input id="ghTokenInput" type="password" placeholder="ghp_... 或 github_pat_..." class="w-full bg-plaster border border-hairline px-3 py-2 text-ink focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-stone cursor-pointer">
+              <input id="ghRememberToken" type="checkbox" checked class="w-4 h-4 accent-celadon" />
+              <span>記住 Token 於此瀏覽器</span>
+            </label>
+            <div class="flex items-center gap-3">
+              <button id="ghClearConfigBtn" type="button" class="px-3 py-2 text-xs text-stone hover:text-ink border border-hairline cursor-pointer">清除設定</button>
+              <button id="ghTestConnBtn" type="button" class="px-4 py-2 text-xs bg-ink text-plaster hover:bg-celadon transition-colors cursor-pointer">測試連線並同步線上商品</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-editorial text-base text-ink">02 / 目前器物清單 (<span id="adminProdCount">0</span>)</h4>
+              <button id="adminNewProdBtn" type="button" class="text-xs text-celadon hover:text-ink underline underline-offset-4 cursor-pointer">+ 新增商品</button>
+            </div>
+            <div id="adminProductList" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <form id="adminProductForm" class="lg:col-span-7 border border-hairline p-5 sm:p-6 bg-plaster space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-hairline pb-3">
+              <h4 id="adminFormTitle" class="font-editorial text-base text-ink">03 / 新增上架商品</h4>
+              <span id="adminEditingIdBadge" class="text-[11px] text-stoneLight"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label for="admName" class="block text-stone mb-1">器物名稱 *</label><input id="admName" type="text" required placeholder="例：雨過天青蓮瓣杯" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admSubtitle" class="block text-stone mb-1">工藝與產地副標</label><input id="admSubtitle" type="text" placeholder="例：景德鎮手拉坯・天然草木灰釉" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admCategory" class="block text-stone mb-1">器型分類 *</label><select id="admCategory" class="w-full bg-plaster border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink"><option value="蓋碗">蓋碗</option><option value="茶壺">茶壺</option><option value="杯皿">公道與品茗杯（杯皿）</option><option value="茶盤">乾泡茶盤（茶盤）</option></select></div>
+              <div><label for="admMaterial" class="block text-stone mb-1">泥料材質 *</label><input id="admMaterial" type="text" required placeholder="例：懷汝天青 / 宜興朱泥" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admArtisan" class="block text-stone mb-1">作家／工作室</label><input id="admArtisan" type="text" placeholder="例：蘇晴工作室" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admCraft" class="block text-stone mb-1">製作工藝</label><input id="admCraft" type="text" placeholder="例：全手工 / 半手工拉坯" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admPrice" class="block text-stone mb-1">售價 (NT$) *</label><input id="admPrice" type="number" min="0" required placeholder="1680" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label for="admMl" class="block text-stone mb-1">容量 (ml)</label><input id="admMl" type="number" min="0" value="140" class="w-full bg-transparent border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink" /></div>
+                <div><label for="admStatus" class="block text-stone mb-1">銷售模式</label><select id="admStatus" class="w-full bg-plaster border-b border-ink/30 py-2 text-sm text-ink focus:outline-none focus:border-ink"><option value="in_stock">現貨直購</option><option value="inquiry">預約賞器（孤品）</option></select></div>
+              </div>
+            </div>
+            <div>
+              <span class="block text-stone mb-2">空間情境標籤</span>
+              <div class="flex flex-wrap gap-4">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="beginner" class="accent-celadon" /><span>01 輕鬆入門</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="gongfu" class="accent-celadon" /><span>02 工夫茶席</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="solo" class="accent-celadon" /><span>03 獨樂書桌</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="admScenario" value="gift" class="accent-celadon" /><span>04 節氣贈禮</span></label>
+              </div>
+            </div>
+            <div class="border border-hairline p-4 bg-plasterDeep/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="admImgFile" class="text-stone font-medium">商品攝影圖（自動壓縮並上傳至倉庫 images/）</label>
+                <input id="admImgFile" type="file" accept="image/*" class="text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:border file:border-hairline file:bg-plaster file:text-ink file:cursor-pointer" />
+              </div>
+              <div class="flex items-center gap-4">
+                <img id="admImgPreview" src="" alt="商品預覽" class="hidden w-20 h-20 object-cover border border-hairline bg-plasterDeep shrink-0" />
+                <div class="flex-1">
+                  <label for="admImgUrl" class="block text-stoneLight mb-1">或貼上圖片網址／路徑</label>
+                  <input id="admImgUrl" type="text" placeholder="images/sample.jpg 或 https://..." class="w-full bg-transparent border-b border-ink/25 py-1.5 text-xs text-ink focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label for="admDose" class="block text-stone mb-1">投茶／規格</label><input id="admDose" type="text" placeholder="5g" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admTemp" class="block text-stone mb-1">建議水溫</label><input id="admTemp" type="text" placeholder="92°C" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" /></div>
+              <div><label for="admTime" class="block text-stone mb-1">沖泡節奏</label><input id="admTime" type="text" placeholder="首泡 45 秒" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" /></div>
+            </div>
+            <div><label for="admPairing" class="block text-stone mb-1">適配茶種</label><input id="admPairing" type="text" placeholder="高山烏龍、白茶" class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" /></div>
+            <div><label for="admDesc" class="block text-stone mb-1">器物介紹文案</label><textarea id="admDesc" rows="2" placeholder="描述器型手感、泥料特色與試水表現..." class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink"></textarea></div>
+            <div><label for="admTeaCard" class="block text-stone mb-1">隨器茶卡備註</label><input id="admTeaCard" type="text" placeholder="出水斷水特性或保養要訣..." class="w-full bg-transparent border-b border-ink/25 py-1.5 text-ink focus:outline-none focus:border-ink" /></div>
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <button type="submit" class="px-5 py-3 bg-ink text-plaster tracking-[0.16em] hover:bg-celadon transition-colors cursor-pointer">暫存至清單</button>
+              <button id="ghPublishBtn" type="button" class="flex-1 px-5 py-3 bg-celadon text-plaster tracking-[0.16em] hover:bg-ink transition-colors cursor-pointer">一鍵發佈至 GitHub 線上版</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-[80] bg-obsidian text-plaster px-6 py-3 text-xs tracking-[0.18em] shadow-xl"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

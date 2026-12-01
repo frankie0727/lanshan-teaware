@@ -1,0 +1,1151 @@
+let PRODUCTS = [
+  {
+    id: 'p1',
+    name: '懷汝天青開片蓋碗',
+    subtitle: '景德鎮手拉坯・宋式汝窯釉',
+    category: '蓋碗',
+    material: '懷汝天青',
+    craft: '半手工拉坯',
+    artisan: '蘇晴工作室',
+    ml: 145,
+    price: 1680,
+    status: 'in_stock',
+    scenarios: ['beginner', 'solo', 'gift'],
+    img: './images/p1.jpg',
+    teaPairing: '高山烏龍、文山包種、白茶',
+    brewSpecs: { dose: '5g', temp: '92°C', time: '首泡 45 秒' },
+    teaCard: '蓋碗口徑微撇不燙手，釉面細密開片隨茶湯浸潤呈現金絲質感。',
+    desc: '以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，最能真實反映清香型烏龍與白茶的高揚花果氣。'
+  },
+  {
+    id: 'p2',
+    name: '小品圓潤朱泥水平壺',
+    subtitle: '宜興黃龍山原礦・全手工拍打',
+    category: '茶壺',
+    material: '宜興朱泥',
+    craft: '全手工',
+    artisan: '許仲明',
+    ml: 120,
+    price: 4200,
+    status: 'in_stock',
+    scenarios: ['gongfu', 'solo'],
+    img: './images/p2.jpg',
+    teaPairing: '鐵觀音、凍頂烏龍、鳳凰單叢',
+    brewSpecs: { dose: '6g', temp: '95°C', time: '7 秒斷水' },
+    teaCard: '高收縮率朱泥結晶度高，聚熱逼香效果極佳，適合快沖節奏。',
+    desc: '120ml 精巧容量專為 1–2 人工夫茶席設計。壺嘴與壺把平衡順手，出貨前均完成實際試水，確保出水圓潤不流口水。'
+  },
+  {
+    id: 'p3',
+    name: '山霧老岩泥側把壺',
+    subtitle: '台灣天然岩礦・三次燒（焱）',
+    category: '茶壺',
+    material: '老岩泥',
+    craft: '全手工孤品',
+    artisan: '林知遠',
+    ml: 130,
+    price: 3850,
+    status: 'inquiry',
+    scenarios: ['gongfu', 'gift'],
+    img: './images/p3.jpg',
+    teaPairing: '熟普洱、陳年老茶、炭焙烏龍',
+    brewSpecs: { dose: '7g', temp: '98°C', time: '首泡 50 秒' },
+    teaCard: '富含天然岩礦氣孔，能柔化水質、吸附雜味，使茶湯轉為醇厚甘甜。',
+    desc: '《望氣》冬季聯展孤品。經三次還原燒成，表面呈現如山岩般深邃斑點肌理；側把重心符合人體工學，久握不痠。'
+  },
+  {
+    id: 'p4',
+    name: '直紋高硼矽公道杯組（附二白瓷杯）',
+    subtitle: '手工吹製耐熱玻璃・薄胎甜白瓷',
+    category: '杯皿',
+    material: '玻璃白瓷',
+    craft: '口吹手工',
+    artisan: '嵐山選品',
+    ml: 220,
+    price: 1280,
+    status: 'in_stock',
+    scenarios: ['beginner', 'gift'],
+    img: './images/p4.jpg',
+    teaPairing: '全茶類適用・觀湯色首選',
+    brewSpecs: { dose: '公道 220ml', temp: '耐熱 150°C', time: '雙杯 50ml×2' },
+    teaCard: '鷹嘴設計斷水乾脆，直紋光影能清晰欣賞琥珀與金黃茶湯。',
+    desc: '分茶均勻、避免茶葉久浸苦澀的茶席核心配件。搭配兩只景德鎮薄胎白瓷杯，唇感貼合溫潤，聚香效果優異。'
+  },
+  {
+    id: 'p5',
+    name: '烏金石乾泡茶盤・竹則組',
+    subtitle: '啞光天然板岩・手工孟宗竹茶則',
+    category: '茶盤',
+    material: '烏金石竹',
+    craft: '天然石材研磨',
+    artisan: '嵐山選品',
+    ml: 0,
+    price: 1560,
+    status: 'in_stock',
+    scenarios: ['beginner', 'solo', 'gift'],
+    img: './images/p5.jpg',
+    teaPairing: '適用各式 100–200ml 茶壺與蓋碗',
+    brewSpecs: { dose: '28×16cm', temp: '免接排水', time: '附壺承＋茶則' },
+    teaCard: '免接排水管，一條茶巾即可完成簡潔乾泡茶席。',
+    desc: '摒棄傳統厚重木雕茶盤，以輕薄俐落的天然啞光板岩取代，無論放在客廳矮几或書房工作桌，都能瞬間營造靜謐茶氣場。'
+  },
+  {
+    id: 'p6',
+    name: '冬季圍爐・入門完整四件套',
+    subtitle: '天青蓋碗＋玻璃公道杯＋雙白瓷杯＋乾泡盤',
+    category: '蓋碗',
+    material: '懷汝天青',
+    craft: '精選成套禮盒',
+    artisan: '嵐山器室企劃',
+    ml: 145,
+    price: 3680,
+    status: 'in_stock',
+    scenarios: ['beginner', 'gift'],
+    img: './images/p6.jpg',
+    teaPairing: '全茶類通用・送禮與自用首選',
+    brewSpecs: { dose: '4件完整組', temp: '90–95°C', time: '附贈茶卡手冊' },
+    teaCard: '附贈冬季〈茶卡手冊〉與防撞松木禮盒，開箱即可擺出完整中式工夫茶席。',
+    desc: '為想開始泡茶卻不知如何搭配的你所設計。成套選購較單買省下 NT$ 840，並附有詳細水溫與秒數入門指南。'
+  }
+];
+
+const GUIDE_DATA = {
+  celadon: {
+    tag: '高溫還原釉 · 瓷質細密',
+    title: '懷汝天青瓷｜忠實呈現高香茶種的清雅本味',
+    summary: '瓷器氣孔極少、不吸收茶香，能讓每一泡的蘭花香、蜜桃香毫無保留地釋放。釉面微開片會隨使用時間養出溫潤金絲紋理。',
+    specs: [
+      { label: '適配茶類', val: '清香烏龍、包種、白茶、綠茶' },
+      { label: '導熱與散熱', val: '升溫快、散熱適中，不易悶熟嫩芽' },
+      { label: '建議容量', val: '130–160ml（日常 1–3 人共飲）' },
+      { label: '保養要訣', val: '每次使用後以清水沖淨晾乾，避免使用洗碗精' }
+    ],
+    filterCat: '蓋碗',
+    img: './images/p1.jpg'
+  },
+  zhuni: {
+    tag: '高密度原礦 · 收縮比高',
+    title: '宜興原礦朱泥｜高頻逼香，專攻高山與單叢韻味',
+    summary: '朱泥結晶度高、叩之聲脆，聚熱與逼香能力在紫砂泥料中名列前茅。小容量搭配高溫快沖，能把茶湯的甜度與穿透力推到極致。',
+    specs: [
+      { label: '適配茶類', val: '凍頂烏龍、鐵觀音、鳳凰單叢、岩茶' },
+      { label: '導熱與散熱', val: '聚熱極強，適合 95°C 以上高溫沖泡' },
+      { label: '建議容量', val: '100–140ml（工夫茶短沖節奏）' },
+      { label: '保養要訣', val: '建議一壺專泡一類茶，溫壺後再注入沸水避免驚裂' }
+    ],
+    filterCat: '茶壺',
+    img: './images/p2.jpg'
+  },
+  rock: {
+    tag: '台灣天然岩礦 · 多重氣孔',
+    title: '台灣老岩泥｜以礦物微孔柔化水質，老茶良伴',
+    summary: '採台灣天然岩礦與陶土調配，經多次高溫燒製形成雙重氣孔結構，能吸附茶湯雜味與燥感，讓陳年老茶與重焙火茶喝起來更加滑順回甘。',
+    specs: [
+      { label: '適配茶類', val: '熟普洱、老白茶、炭焙烏龍、紅烏龍' },
+      { label: '導熱與散熱', val: '保溫性極佳，適合悶泡與厚實茶韻' },
+      { label: '建議容量', val: '120–160ml' },
+      { label: '保養要訣', val: '首次開壺以沸水煮 5 分鐘即可，日常清水洗淨陰乾' }
+    ],
+    filterCat: '茶壺',
+    img: './images/p3.jpg'
+  },
+  glass: {
+    tag: '零氣孔 · 視覺與分茶核心',
+    title: '高硼矽與白瓷｜觀湯色、均濃淡的茶席基礎',
+    summary: '高硼矽耐熱玻璃能承受瞬間溫差，方便觀察茶葉舒展與湯色深淺；薄胎甜白瓷口緣細膩，能讓茶湯滑過舌尖時更顯清甜。',
+    specs: [
+      { label: '適配茶類', val: '所有茶類通用，特別適合綠茶與紅茶' },
+      { label: '導熱與散熱', val: '散熱快，幫助降溫適口並防止茶湯過萃' },
+      { label: '建議容量', val: '公道杯 200–250ml / 品茗杯 45–60ml' },
+      { label: '保養要訣', val: '若久用產生茶漬，以少量小蘇打溫水浸泡即潔白如新' }
+    ],
+    filterCat: '杯皿',
+    img: './images/p4.jpg'
+  }
+};
+
+const SCENARIO_META = {
+  beginner: { title: '01 輕鬆入門', desc: '不吸味且好控制的瓷器、玻璃與乾泡組合。' },
+  gongfu: { title: '02 工夫茶席', desc: '原礦朱泥與老岩泥小壺，追求茶湯厚度與喉韻。' },
+  solo: { title: '03 獨樂書桌', desc: '120–145ml 精巧容量搭配輕巧乾泡盤。' },
+  gift: { title: '04 節氣贈禮', desc: '成套禮盒與高質感單品，附贈冬至茶卡。' }
+};
+
+const state = {
+  category: 'all',
+  scenario: null,
+  wishlistOnly: false,
+  search: '',
+  sort: 'featured',
+  wishlist: new Set(),
+  cart: [],
+  modalQty: 1,
+  lastOpener: null
+};
+
+try {
+  const savedCart = localStorage.getItem('lanshan_atelier_cart');
+  if (savedCart) state.cart = JSON.parse(savedCart);
+  const savedWish = localStorage.getItem('lanshan_atelier_wishlist');
+  if (savedWish) state.wishlist = new Set(JSON.parse(savedWish));
+} catch (e) {}
+
+function saveCart() {
+  try { localStorage.setItem('lanshan_atelier_cart', JSON.stringify(state.cart)); } catch (e) {}
+}
+
+function saveWishlist() {
+  try { localStorage.setItem('lanshan_atelier_wishlist', JSON.stringify(Array.from(state.wishlist))); } catch (e) {}
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.remove('hidden');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+}
+
+function formatCurrency(n) {
+  return 'NT$ ' + Number(n || 0).toLocaleString('zh-TW');
+}
+
+function observeScrollAnimations() {
+  const els = document.querySelectorAll('.reveal-fade, .reveal-curtain');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+}
+
+function getFilteredProducts() {
+  let list = PRODUCTS.filter(p => {
+    if (state.category !== 'all' && p.category !== state.category) return false;
+    if (state.scenario && (!Array.isArray(p.scenarios) || !p.scenarios.includes(state.scenario))) return false;
+    if (state.wishlistOnly && !state.wishlist.has(p.id)) return false;
+    if (state.search.trim()) {
+      const q = state.search.trim().toLowerCase();
+      const hay = `${p.name} ${p.subtitle} ${p.category} ${p.material} ${p.artisan} ${p.ml}ml ${p.teaPairing}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+  else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+  else if (state.sort === 'ml-asc') list.sort((a, b) => (a.ml || 999) - (b.ml || 999));
+  return list;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  if (!grid) return;
+  const empty = document.getElementById('emptyShopState');
+  const countLabel = document.getElementById('resultCountLabel');
+  const list = getFilteredProducts();
+
+  if (countLabel) countLabel.textContent = `共 ${list.length} 件`;
+
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+
+  if (empty) empty.classList.add('hidden');
+  const layoutPatterns = [
+    { span: 'md:col-span-7', aspect: 'aspect-[16/11]', offset: '' },
+    { span: 'md:col-span-5', aspect: 'aspect-[4/5]', offset: 'md:mt-16' },
+    { span: 'md:col-span-5', aspect: 'aspect-[4/5]', offset: '' },
+    { span: 'md:col-span-7', aspect: 'aspect-[16/11]', offset: 'md:mt-12' },
+    { span: 'md:col-span-6', aspect: 'aspect-[4/3]', offset: '' },
+    { span: 'md:col-span-6', aspect: 'aspect-[4/3]', offset: 'md:mt-10' }
+  ];
+
+  grid.innerHTML = list.map((p, idx) => {
+    const pat = layoutPatterns[idx % layoutPatterns.length];
+    const isWished = state.wishlist.has(p.id);
+    const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
+    const isInquiry = p.status === 'inquiry';
+    const wishBtnVisibility = isWished ? 'opacity-100' : 'opacity-90 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100';
+    return `
+      <article class="${pat.span} ${pat.offset} group">
+        <div class="reveal-curtain relative ${pat.aspect} bg-plasterDeep overflow-hidden">
+          <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
+          </button>
+          <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-11 h-11 bg-plaster/90 backdrop-blur-sm flex items-center justify-center ${wishBtnVisibility} transition-opacity duration-300 cursor-pointer">
+            <svg class="w-4 h-4 ${isWished ? 'text-clay fill-current' : 'text-ink'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pt-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-hairline pb-4">
+          <div>
+            <div class="text-xs tracking-[0.14em] text-stoneLight tabular-nums">${p.material} · ${mlBadge} · ${p.artisan}</div>
+            <h3 class="font-editorial text-xl font-normal text-ink mt-1">
+              <button type="button" onclick="openProductModal('${p.id}')" class="text-left hover:text-celadon transition-colors cursor-pointer">${p.name}</button>
+            </h3>
+          </div>
+
+          <div class="flex items-center gap-6 shrink-0">
+            <span class="font-cormorant text-lg text-ink tabular-nums">${formatCurrency(p.price)}</span>
+            ${isInquiry
+              ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="arch-link text-xs tracking-[0.14em] text-clay cursor-pointer py-1">預約賞器 →</button>`
+              : `<button type="button" onclick="addToCart('${p.id}')" class="arch-link text-xs tracking-[0.14em] text-ink hover:text-celadon cursor-pointer py-1">收入茶袋 +</button>`
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  observeScrollAnimations();
+}
+
+function updateFilterUI() {
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    const active = btn.dataset.cat === state.category;
+    btn.className = `cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+  });
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    const active = btn.dataset.scenario === state.scenario;
+    btn.className = `scenario-btn transition-colors cursor-pointer py-2 min-h-[44px] border-b ${active ? 'border-celadon text-ink font-medium' : 'border-transparent text-stone hover:text-ink'}`;
+  });
+
+  const wishBtn = document.getElementById('wishlistFilterBtn');
+  if (wishBtn) {
+    wishBtn.setAttribute('aria-pressed', String(state.wishlistOnly));
+    wishBtn.classList.toggle('border-celadon', state.wishlistOnly);
+    wishBtn.classList.toggle('border-transparent', !state.wishlistOnly);
+  }
+
+  const banner = document.getElementById('activeScenarioBanner');
+  if (banner) {
+    if (state.scenario && SCENARIO_META[state.scenario]) {
+      document.getElementById('activeScenarioTitle').textContent = SCENARIO_META[state.scenario].title;
+      document.getElementById('activeScenarioDesc').textContent = SCENARIO_META[state.scenario].desc;
+      banner.classList.remove('hidden');
+    } else if (state.wishlistOnly) {
+      document.getElementById('activeScenarioTitle').textContent = '收藏器物';
+      document.getElementById('activeScenarioDesc').textContent = '僅顯示您標記收藏的茶器。';
+      banner.classList.remove('hidden');
+    } else if (state.search.trim()) {
+      document.getElementById('activeScenarioTitle').textContent = `搜尋：「${state.search.trim()}」`;
+      document.getElementById('activeScenarioDesc').textContent = '已依關鍵字篩選器物選集。';
+      banner.classList.remove('hidden');
+    } else {
+      banner.classList.add('hidden');
+    }
+  }
+
+  const wc = document.getElementById('wishlistCount');
+  if (wc) wc.textContent = `(${state.wishlist.size})`;
+  const mobileWish = document.getElementById('mobileWishlistCount');
+  if (mobileWish) mobileWish.textContent = `(${state.wishlist.size})`;
+}
+
+function toggleWishlist(id) {
+  if (state.wishlist.has(id)) {
+    state.wishlist.delete(id);
+    showToast('已從收藏移除');
+  } else {
+    state.wishlist.add(id);
+    showToast('已加入收藏');
+  }
+  saveWishlist();
+  updateFilterUI();
+  renderProducts();
+}
+
+function addToCart(id, qty = 1) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product || product.status === 'inquiry') return;
+  const existing = state.cart.find(c => c.id === id);
+  if (existing) existing.qty += qty;
+  else state.cart.push({ id, qty });
+  saveCart();
+  renderCart();
+  showToast(`已將「${product.name}」×${qty} 收入茶袋`);
+}
+
+function updateCartQty(id, delta) {
+  const idx = state.cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  state.cart[idx].qty += delta;
+  if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItemsContainer');
+  const countEl = document.getElementById('cartCount');
+  const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+  if (countEl) countEl.textContent = `(${totalQty})`;
+  if (!container) return;
+
+  const subtotalEl = document.getElementById('cartSubtotal');
+  const freeText = document.getElementById('freeShippingText');
+  const freeBar = document.getElementById('freeShippingBar');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const footer = document.getElementById('cartFooter');
+  if (footer) footer.classList.remove('hidden');
+
+  let subtotal = 0;
+  if (state.cart.length === 0) {
+    container.innerHTML = `
+      <div class="py-20 text-center space-y-3">
+        <div class="font-editorial text-lg text-stone">茶袋目前空著</div>
+        <p class="text-xs text-stoneLight">去器物選集挑選一只順手的蓋碗或茶壺吧</p>
+      </div>
+    `;
+    if (checkoutBtn) checkoutBtn.disabled = true;
+  } else {
+    if (checkoutBtn) checkoutBtn.disabled = false;
+    container.innerHTML = state.cart.map(item => {
+      const p = PRODUCTS.find(x => x.id === item.id);
+      if (!p) return '';
+      subtotal += p.price * item.qty;
+      return `
+        <div class="flex gap-4 items-center border-b border-hairline pb-5">
+          <img src="${p.img}" alt="${p.name}" class="w-16 h-16 object-cover bg-plasterDeep shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="font-editorial text-sm text-ink truncate">${p.name}</div>
+            <div class="text-xs text-stoneLight mt-0.5 tabular-nums">${p.ml > 0 ? p.ml + 'ml · ' : ''}${formatCurrency(p.price)}</div>
+            <div class="flex items-center gap-3 mt-2">
+              <button type="button" onclick="updateCartQty('${p.id}', -1)" aria-label="減少 ${p.name} 數量" class="w-8 h-8 border border-hairline text-xs hover:border-ink cursor-pointer">−</button>
+              <span class="text-xs tabular-nums w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateCartQty('${p.id}', 1)" aria-label="增加 ${p.name} 數量" class="w-8 h-8 border border-hairline text-xs hover:border-ink cursor-pointer">+</button>
+            </div>
+          </div>
+          <div class="font-cormorant text-base text-ink shrink-0 tabular-nums">${formatCurrency(p.price * item.qty)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (subtotalEl) subtotalEl.textContent = formatCurrency(subtotal);
+  const pct = Math.min(100, Math.round((subtotal / 3000) * 100));
+  if (freeBar) freeBar.style.width = pct + '%';
+  if (freeText) freeText.textContent = subtotal >= 3000 ? '已達標！享台灣本島免運宅配' : `再選購 ${formatCurrency(3000 - subtotal)} 即享免運`;
+}
+
+function changeModalQty(delta) {
+  state.modalQty = Math.max(1, Math.min(10, state.modalQty + delta));
+  const el = document.getElementById('modalQtyVal');
+  if (el) el.textContent = state.modalQty;
+}
+
+function openProductModal(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  state.lastOpener = document.activeElement;
+  state.modalQty = 1;
+  const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
+  const isInquiry = p.status === 'inquiry';
+  const isWished = state.wishlist.has(p.id);
+  document.getElementById('productModalBody').innerHTML = `
+    <div class="bg-plasterDeep">
+      <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />
+    </div>
+    <div class="p-8 sm:p-10 flex flex-col justify-between space-y-6">
+      <div class="space-y-4">
+        <div class="text-xs tracking-[0.18em] text-celadon uppercase tabular-nums">${p.material} · ${mlBadge} · ${p.artisan}</div>
+        <h3 id="modalProductTitle" class="font-editorial text-2xl sm:text-3xl font-normal text-ink">${p.name}</h3>
+        <div class="font-cormorant text-2xl text-ink tabular-nums">${formatCurrency(p.price)}</div>
+        <p class="text-sm text-stone leading-relaxed">${p.desc}</p>
+        <div class="border-t border-hairline pt-4 space-y-3">
+          <div class="text-xs tracking-[0.18em] text-clay">隨器茶卡 · 沖泡參數</div>
+          <div class="text-xs text-ink">適配茶種：${p.teaPairing}</div>
+          <div class="grid grid-cols-3 gap-4 pt-1 text-xs">
+            <div><span class="text-stoneLight block">規格</span><strong class="font-medium text-ink tabular-nums">${p.brewSpecs?.dose || ''}</strong></div>
+            <div><span class="text-stoneLight block">水溫</span><strong class="font-medium text-ink tabular-nums">${p.brewSpecs?.temp || ''}</strong></div>
+            <div><span class="text-stoneLight block">節奏</span><strong class="font-medium text-ink tabular-nums">${p.brewSpecs?.time || ''}</strong></div>
+          </div>
+          <p class="text-xs text-stone leading-relaxed">${p.teaCard}</p>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-hairline space-y-3">
+        ${isInquiry
+          ? `<button type="button" onclick="closeProductModal(); openInquiryModal('${p.name}（${mlBadge}）')" class="w-full py-3.5 bg-clay text-plaster text-xs tracking-[0.2em] hover:bg-ink transition-colors cursor-pointer min-h-[44px]">預約賞器與詢價</button>`
+          : `<div class="flex items-center gap-3">
+              <div class="flex items-center border border-hairline h-[44px]">
+                <button type="button" onclick="changeModalQty(-1)" aria-label="減少數量" class="w-10 h-full text-sm hover:bg-plasterDeep cursor-pointer">−</button>
+                <span id="modalQtyVal" class="w-8 text-center text-xs tabular-nums">1</span>
+                <button type="button" onclick="changeModalQty(1)" aria-label="增加數量" class="w-10 h-full text-sm hover:bg-plasterDeep cursor-pointer">+</button>
+              </div>
+              <button type="button" onclick="addToCart('${p.id}', state.modalQty); closeProductModal(); openCart();" class="flex-1 py-3.5 bg-ink text-plaster text-xs tracking-[0.2em] hover:bg-celadon transition-colors cursor-pointer min-h-[44px]">收入茶袋並結帳</button>
+            </div>`
+        }
+        <button type="button" onclick="toggleWishlist('${p.id}'); openProductModal('${p.id}');" class="w-full py-2.5 text-xs tracking-[0.16em] text-stone hover:text-ink cursor-pointer">
+          ${isWished ? '♥ 已收藏此器物（點擊移除）' : '♡ 加入收藏清單'}
+        </button>
+      </div>
+    </div>
+  `;
+  document.getElementById('productModal').classList.remove('hidden');
+  document.getElementById('closeProductModalBtn').focus();
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.add('hidden');
+  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+}
+
+function openInquiryModal(subject) {
+  state.lastOpener = document.activeElement;
+  document.getElementById('inquirySubject').textContent = subject || '展品預約洽詢';
+  document.getElementById('inquiryModal').classList.remove('hidden');
+  document.getElementById('inqName').focus();
+}
+
+function closeInquiryModal() {
+  document.getElementById('inquiryModal').classList.add('hidden');
+  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+}
+
+function openCart() {
+  state.lastOpener = document.activeElement;
+  renderCart();
+  const overlay = document.getElementById('cartDrawerOverlay');
+  const panel = document.getElementById('cartDrawerPanel');
+  overlay.classList.remove('hidden');
+  requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+  document.getElementById('closeCartBtn').focus();
+}
+
+function closeCart() {
+  const overlay = document.getElementById('cartDrawerOverlay');
+  const panel = document.getElementById('cartDrawerPanel');
+  panel.classList.add('translate-x-full');
+  setTimeout(() => overlay.classList.add('hidden'), 450);
+  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+}
+
+function renderGuide(key, animate = false) {
+  const panel = document.getElementById('guidePanel');
+  const data = GUIDE_DATA[key];
+  if (!panel || !data) return;
+  document.querySelectorAll('.guide-tab').forEach(btn => {
+    const active = btn.dataset.guide === key;
+    btn.setAttribute('aria-selected', String(active));
+    btn.className = `guide-tab py-2.5 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+  });
+  panel.setAttribute('aria-labelledby', `tab-${key}`);
+  const applyContent = () => {
+    panel.innerHTML = `
+      <div class="lg:col-span-6 overflow-hidden bg-plaster">
+        <img src="${data.img}" alt="${data.title}" class="w-full h-auto aspect-[4/3] object-cover" />
+      </div>
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <div class="text-xs tracking-[0.18em] text-celadon">${data.tag}</div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-normal mt-2 text-ink">${data.title}</h3>
+          <p class="text-sm text-stone mt-4 leading-[1.85]">${data.summary}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-4 border-t border-hairline">
+          ${data.specs.map(s => `
+            <div>
+              <div class="text-xs tracking-[0.12em] text-stoneLight">${s.label}</div>
+              <div class="text-xs sm:text-sm text-ink mt-1">${s.val}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-2">
+          <a href="collection.html?cat=${encodeURIComponent(data.filterCat)}" class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
+            查看對應器型選品 →
+          </a>
+        </div>
+      </div>
+    `;
+  };
+  if (!animate) { applyContent(); return; }
+  panel.classList.add('is-swapping');
+  setTimeout(() => { applyContent(); panel.classList.remove('is-swapping'); }, 220);
+}
+
+// ==========================================
+// GitHub API Direct Admin & Dynamic Catalog
+// ==========================================
+const adminState = { editingId: null, pendingImageBase64: null, pendingDeleteId: null };
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\n/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function loadRemoteCatalog() {
+  if (location.protocol === 'file:') return;
+  try {
+    const res = await fetch('./products.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      PRODUCTS = data;
+      renderProducts();
+      renderCart();
+    }
+  } catch (e) {}
+}
+
+function loadAdminConfig() {
+  try {
+    const repo = localStorage.getItem('lanshan_gh_repo');
+    const branch = localStorage.getItem('lanshan_gh_branch');
+    const token = localStorage.getItem('lanshan_gh_token');
+    if (repo) document.getElementById('ghRepoInput').value = repo;
+    if (branch) document.getElementById('ghBranchInput').value = branch;
+    if (token) document.getElementById('ghTokenInput').value = token;
+  } catch (e) {}
+}
+
+function saveAdminConfig() {
+  try {
+    const repo = document.getElementById('ghRepoInput').value.trim();
+    const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+    const token = document.getElementById('ghTokenInput').value.trim();
+    const remember = document.getElementById('ghRememberToken').checked;
+    localStorage.setItem('lanshan_gh_repo', repo);
+    localStorage.setItem('lanshan_gh_branch', branch);
+    if (remember && token) localStorage.setItem('lanshan_gh_token', token);
+    else localStorage.removeItem('lanshan_gh_token');
+  } catch (e) {}
+}
+
+function openAdminModal() {
+  state.lastOpener = document.activeElement;
+  loadAdminConfig();
+  renderAdminProductList();
+  resetAdminForm();
+  document.getElementById('adminModal').classList.remove('hidden');
+  document.getElementById('closeAdminModalBtn').focus();
+}
+
+function closeAdminModal() {
+  document.getElementById('adminModal').classList.add('hidden');
+  if (location.hash === '#admin' && history.replaceState) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+}
+
+function renderAdminProductList() {
+  const listEl = document.getElementById('adminProductList');
+  if (!listEl) return;
+  document.getElementById('adminProdCount').textContent = PRODUCTS.length;
+  listEl.innerHTML = PRODUCTS.map(p => {
+    const isConfirmDel = adminState.pendingDeleteId === p.id;
+    return `
+      <div class="flex items-center gap-3 p-3 border border-hairline bg-plaster">
+        <img src="${p.img}" alt="${p.name}" class="w-12 h-12 object-cover bg-plasterDeep shrink-0" />
+        <div class="flex-1 min-w-0">
+          <div class="font-editorial text-sm text-ink truncate">${p.name}</div>
+          <div class="text-[11px] text-stoneLight tabular-nums">${p.category} · ${formatCurrency(p.price)} · ${p.status === 'inquiry' ? '預約孤品' : '現貨'}</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-xs">
+          <button type="button" onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1.5 border border-hairline hover:border-ink text-ink cursor-pointer">編輯</button>
+          <button type="button" onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 border ${isConfirmDel ? 'border-clay bg-clay text-plaster' : 'border-hairline text-clay hover:border-clay'} cursor-pointer">
+            ${isConfirmDel ? '確認刪除' : '刪除'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetAdminForm() {
+  adminState.editingId = null;
+  adminState.pendingImageBase64 = null;
+  adminState.pendingDeleteId = null;
+  document.getElementById('adminProductForm').reset();
+  document.getElementById('adminFormTitle').textContent = '03 / 新增上架商品';
+  document.getElementById('adminEditingIdBadge').textContent = '';
+  const prev = document.getElementById('admImgPreview');
+  prev.src = '';
+  prev.classList.add('hidden');
+  document.querySelectorAll('input[name="admScenario"]').forEach(cb => cb.checked = false);
+}
+
+function editAdminProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  adminState.editingId = id;
+  adminState.pendingImageBase64 = null;
+  adminState.pendingDeleteId = null;
+  document.getElementById('adminFormTitle').textContent = '03 / 編輯商品資料';
+  document.getElementById('adminEditingIdBadge').textContent = `ID: ${p.id}`;
+  document.getElementById('admName').value = p.name || '';
+  document.getElementById('admSubtitle').value = p.subtitle || '';
+  document.getElementById('admCategory').value = p.category || '蓋碗';
+  document.getElementById('admMaterial').value = p.material || '';
+  document.getElementById('admArtisan').value = p.artisan || '';
+  document.getElementById('admCraft').value = p.craft || '';
+  document.getElementById('admPrice').value = p.price || 0;
+  document.getElementById('admMl').value = p.ml ?? 0;
+  document.getElementById('admStatus').value = p.status || 'in_stock';
+  document.getElementById('admDose').value = p.brewSpecs?.dose || '';
+  document.getElementById('admTemp').value = p.brewSpecs?.temp || '';
+  document.getElementById('admTime').value = p.brewSpecs?.time || '';
+  document.getElementById('admPairing').value = p.teaPairing || '';
+  document.getElementById('admDesc').value = p.desc || '';
+  document.getElementById('admTeaCard').value = p.teaCard || '';
+  document.getElementById('admImgUrl').value = p.img && !p.img.startsWith('data:') ? p.img : '';
+  const prev = document.getElementById('admImgPreview');
+  if (p.img) { prev.src = p.img; prev.classList.remove('hidden'); }
+  else prev.classList.add('hidden');
+  document.querySelectorAll('input[name="admScenario"]').forEach(cb => {
+    cb.checked = Array.isArray(p.scenarios) && p.scenarios.includes(cb.value);
+  });
+}
+
+function deleteAdminProduct(id) {
+  if (adminState.pendingDeleteId !== id) {
+    adminState.pendingDeleteId = id;
+    renderAdminProductList();
+    showToast('再點擊一次「確認刪除」即可移除，記得按發佈同步至 GitHub');
+    return;
+  }
+  PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+  adminState.pendingDeleteId = null;
+  if (adminState.editingId === id) resetAdminForm();
+  renderAdminProductList();
+  renderProducts();
+  showToast('已從清單移除（請點擊「一鍵發佈至 GitHub」生效）');
+}
+
+async function compressImageFile(file, maxW = 1000) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function ghRequest(path, token, options = {}) {
+  const res = await fetch(`https://api.github.com${path}`, {
+    ...options,
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error(errBody.message || `GitHub API 錯誤 (${res.status})`);
+  }
+  return res.json();
+}
+
+async function testGitHubAndSync() {
+  const repo = document.getElementById('ghRepoInput').value.trim();
+  const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+  const token = document.getElementById('ghTokenInput').value.trim();
+  const badge = document.getElementById('ghConnStatus');
+  if (!repo || !token) {
+    badge.textContent = '請填寫倉庫路徑與 Token';
+    badge.className = 'text-xs px-3 py-1 bg-plaster border border-clay text-clay';
+    return;
+  }
+  saveAdminConfig();
+  badge.textContent = '連線驗證中...';
+  try {
+    const info = await ghRequest(`/repos/${repo}`, token);
+    badge.textContent = `已連線：${info.full_name}`;
+    badge.className = 'text-xs px-3 py-1 bg-celadon text-plaster';
+    try {
+      const file = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
+      const remoteList = JSON.parse(base64ToUtf8(file.content));
+      if (Array.isArray(remoteList) && remoteList.length > 0) {
+        PRODUCTS = remoteList;
+        renderAdminProductList();
+        renderProducts();
+        showToast('連線成功，已同步線上最新商品清單');
+        return;
+      }
+    } catch (e) {}
+    showToast('GitHub 倉庫連線成功');
+  } catch (err) {
+    badge.textContent = `連線失敗：${err.message}`;
+    badge.className = 'text-xs px-3 py-1 bg-plaster border border-clay text-clay';
+  }
+}
+
+async function publishCatalogToGitHub() {
+  const repo = document.getElementById('ghRepoInput').value.trim();
+  const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+  const token = document.getElementById('ghTokenInput').value.trim();
+  const btn = document.getElementById('ghPublishBtn');
+  if (!repo || !token) { showToast('請先於上方填寫 GitHub 倉庫路徑與 Token'); return; }
+  saveAdminConfig();
+  btn.disabled = true;
+  btn.textContent = '正在上傳圖片與商品資料至 GitHub...';
+  try {
+    for (let i = 0; i < PRODUCTS.length; i++) {
+      const p = PRODUCTS[i];
+      if (p.img && p.img.startsWith('data:image/')) {
+        const rawB64 = p.img.split(',')[1];
+        const imgPath = `images/${p.id}.jpg`;
+        let existingSha = undefined;
+        try {
+          const ex = await ghRequest(`/repos/${repo}/contents/${imgPath}?ref=${encodeURIComponent(branch)}`, token);
+          existingSha = ex.sha;
+        } catch (e) {}
+        await ghRequest(`/repos/${repo}/contents/${imgPath}`, token, {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: `chore: upload product image ${p.id}`,
+            content: rawB64,
+            branch,
+            ...(existingSha ? { sha: existingSha } : {})
+          })
+        });
+        p.img = `./${imgPath}`;
+      }
+    }
+    let jsonSha = undefined;
+    try {
+      const exJson = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
+      jsonSha = exJson.sha;
+    } catch (e) {}
+    await ghRequest(`/repos/${repo}/contents/products.json`, token, {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: 'chore: update products catalog via lanshan admin',
+        content: utf8ToBase64(JSON.stringify(PRODUCTS, null, 2)),
+        branch,
+        ...(jsonSha ? { sha: jsonSha } : {})
+      })
+    });
+    renderAdminProductList();
+    renderProducts();
+    document.getElementById('ghConnStatus').textContent = '已發佈同步至 GitHub';
+    document.getElementById('ghConnStatus').className = 'text-xs px-3 py-1 bg-celadon text-plaster';
+    showToast('發佈成功！GitHub Pages 約 1–2 分鐘後更新生效');
+  } catch (err) {
+    showToast('發佈失敗：' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '一鍵發佈至 GitHub 線上版';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const curtain = document.getElementById('introCurtain');
+  if (curtain) {
+    setTimeout(() => {
+      curtain.classList.add('is-done');
+      document.body.classList.add('is-loaded');
+    }, 450);
+  } else {
+    document.body.classList.add('is-loaded');
+  }
+
+  const header = document.getElementById('siteHeader');
+  if (header && !header.classList.contains('is-solid-header')) {
+    const onScroll = () => {
+      if (window.scrollY > 60) header.classList.add('is-scrolled');
+      else header.classList.remove('is-scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Parse URL params on collection.html
+  const params = new URLSearchParams(location.search);
+  if (params.get('cat')) state.category = params.get('cat');
+  if (params.get('q')) state.search = params.get('q');
+  if (params.get('wishlist') === '1') state.wishlistOnly = true;
+
+  renderProducts();
+  renderCart();
+  renderGuide('celadon', false);
+  updateFilterUI();
+  observeScrollAnimations();
+  loadRemoteCatalog();
+
+  if (location.hash === '#admin') openAdminModal();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#admin') openAdminModal();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      openAdminModal();
+    }
+  });
+
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.category = btn.dataset.cat;
+      updateFilterUI();
+      renderProducts();
+    });
+  });
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sc = btn.dataset.scenario;
+      state.scenario = (state.scenario === sc) ? null : sc;
+      state.wishlistOnly = false;
+      updateFilterUI();
+      renderProducts();
+    });
+  });
+
+  const guideTabs = Array.from(document.querySelectorAll('.guide-tab'));
+  guideTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => renderGuide(btn.dataset.guide, true));
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = e.key === 'ArrowRight'
+          ? guideTabs[(idx + 1) % guideTabs.length]
+          : guideTabs[(idx - 1 + guideTabs.length) % guideTabs.length];
+        next.focus();
+        renderGuide(next.dataset.guide, true);
+      }
+    });
+  });
+
+  const sortSelect = document.getElementById('sortSelect');
+  if (sortSelect) {
+    sortSelect.addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+  }
+
+  const searchInput = document.getElementById('globalSearchInput');
+  if (searchInput) {
+    if (state.search) searchInput.value = state.search;
+    searchInput.addEventListener('input', e => {
+      if (document.body.dataset.page === 'collection') {
+        state.search = e.target.value;
+        updateFilterUI();
+        renderProducts();
+      }
+    });
+  }
+
+  const searchForm = document.getElementById('globalSearchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (document.body.dataset.page !== 'collection') {
+        location.href = 'collection.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+      }
+    });
+  }
+
+  document.getElementById('toggleSearchBtn')?.addEventListener('click', () => {
+    const wrap = document.getElementById('searchBarWrap');
+    const isHidden = wrap.classList.toggle('hidden');
+    document.getElementById('toggleSearchBtn').setAttribute('aria-expanded', String(!isHidden));
+    if (!isHidden) searchInput.focus();
+  });
+
+  document.getElementById('clearSearchBtn')?.addEventListener('click', () => {
+    searchInput.value = '';
+    state.search = '';
+    updateFilterUI();
+    renderProducts();
+  });
+
+  const triggerWishlistFilter = () => {
+    if (document.body.dataset.page !== 'collection') {
+      location.href = 'collection.html?wishlist=1';
+      return;
+    }
+    state.wishlistOnly = !state.wishlistOnly;
+    state.scenario = null;
+    updateFilterUI();
+    renderProducts();
+  };
+  document.getElementById('wishlistFilterBtn')?.addEventListener('click', triggerWishlistFilter);
+  document.getElementById('mobileWishlistBtn')?.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('hidden');
+    triggerWishlistFilter();
+  });
+
+  const resetAll = () => {
+    state.category = 'all';
+    state.scenario = null;
+    state.wishlistOnly = false;
+    state.search = '';
+    if (searchInput) searchInput.value = '';
+    updateFilterUI();
+    renderProducts();
+  };
+  document.getElementById('resetAllFiltersBtn')?.addEventListener('click', resetAll);
+  document.getElementById('emptyResetBtn')?.addEventListener('click', resetAll);
+
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+    const hidden = document.getElementById('mobileMenu').classList.toggle('hidden');
+    document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(!hidden));
+  });
+
+  document.getElementById('openCartBtn')?.addEventListener('click', openCart);
+  document.getElementById('cartDrawerOverlay')?.addEventListener('click', e => {
+    if (e.target.id === 'cartDrawerOverlay') closeCart();
+  });
+
+  document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+    const hasCard = document.getElementById('giftCardCheckbox').checked;
+    const orderId = 'LS' + Math.floor(100000 + Math.random() * 900000);
+    const subtotal = state.cart.reduce((s, c) => {
+      const p = PRODUCTS.find(x => x.id === c.id);
+      return s + (p ? p.price * c.qty : 0);
+    }, 0);
+    const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+    state.cart = [];
+    saveCart();
+    document.getElementById('cartCount').textContent = '(0)';
+    document.getElementById('cartFooter').classList.add('hidden');
+    document.getElementById('cartItemsContainer').innerHTML = `
+      <div class="py-10 space-y-5 border-b border-hairline">
+        <div class="text-xs tracking-[0.2em] text-celadon uppercase">Order Confirmed</div>
+        <h3 class="font-editorial text-2xl text-ink">模擬訂單已成立</h3>
+        <div class="text-xs text-stone space-y-2 leading-relaxed bg-plasterDeep p-5 border border-hairline">
+          <div class="flex justify-between"><span>訂單編號</span><strong class="text-ink tabular-nums">${orderId}</strong></div>
+          <div class="flex justify-between"><span>器物件數</span><strong class="text-ink tabular-nums">${totalQty} 件</strong></div>
+          <div class="flex justify-between"><span>結帳金額</span><strong class="text-ink tabular-nums">${formatCurrency(subtotal)}</strong></div>
+          <div class="flex justify-between"><span>宅配運費</span><strong class="text-celadon">${subtotal >= 3000 ? '免運費' : 'NT$ 120（模擬）'}</strong></div>
+          ${hasCard ? '<div class="pt-2 border-t border-hairline text-celadon">✓ 隨件附贈「冬至節氣・手寫感祝福茶卡」</div>' : ''}
+        </div>
+        <button type="button" onclick="closeCart()" class="w-full py-3.5 bg-ink text-plaster text-xs tracking-[0.2em] hover:bg-celadon transition-colors cursor-pointer min-h-[44px]">繼續瀏覽器物選集</button>
+      </div>
+    `;
+    showToast(`模擬訂單 ${orderId} 已成立`);
+  });
+
+  document.getElementById('productModal')?.addEventListener('click', e => {
+    if (e.target.id === 'productModal') closeProductModal();
+  });
+  document.getElementById('inquiryModal')?.addEventListener('click', e => {
+    if (e.target.id === 'inquiryModal') closeInquiryModal();
+  });
+  document.getElementById('inquiryForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('inqName').value.trim();
+    document.getElementById('inquiryForm').reset();
+    closeInquiryModal();
+    showToast(`感謝 ${name}，已收到您的預約洽詢`);
+  });
+
+  document.getElementById('adminModal')?.addEventListener('click', e => {
+    if (e.target.id === 'adminModal') closeAdminModal();
+  });
+  document.getElementById('ghTestConnBtn')?.addEventListener('click', testGitHubAndSync);
+  document.getElementById('ghClearConfigBtn')?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem('lanshan_gh_token');
+      localStorage.removeItem('lanshan_gh_repo');
+      localStorage.removeItem('lanshan_gh_branch');
+    } catch (e) {}
+    document.getElementById('ghTokenInput').value = '';
+    document.getElementById('ghConnStatus').textContent = '已清除本機憑證';
+    showToast('已清除本機儲存的 GitHub 設定');
+  });
+  document.getElementById('adminNewProdBtn')?.addEventListener('click', resetAdminForm);
+  document.getElementById('admImgFile')?.addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file, 1000);
+      adminState.pendingImageBase64 = dataUrl;
+      const prev = document.getElementById('admImgPreview');
+      prev.src = dataUrl;
+      prev.classList.remove('hidden');
+      showToast('圖片已壓縮就緒');
+    } catch (err) {
+      showToast('圖片讀取失敗');
+    }
+  });
+  document.getElementById('adminProductForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('admName').value.trim();
+    const existing = adminState.editingId ? PRODUCTS.find(x => x.id === adminState.editingId) : null;
+    const urlInput = document.getElementById('admImgUrl').value.trim();
+    const imgVal = adminState.pendingImageBase64 || urlInput || (existing ? existing.img : '');
+    if (!imgVal) { showToast('請上傳商品圖片或填寫圖片網址'); return; }
+    const scenarios = Array.from(document.querySelectorAll('input[name="admScenario"]:checked')).map(cb => cb.value);
+    const item = {
+      id: existing ? existing.id : 'p' + Date.now().toString(36),
+      name,
+      subtitle: document.getElementById('admSubtitle').value.trim() || '嵐山選品・當代茶器',
+      category: document.getElementById('admCategory').value,
+      material: document.getElementById('admMaterial').value.trim(),
+      craft: document.getElementById('admCraft').value.trim() || '手工製作',
+      artisan: document.getElementById('admArtisan').value.trim() || '嵐山選品',
+      ml: Number(document.getElementById('admMl').value) || 0,
+      price: Number(document.getElementById('admPrice').value) || 0,
+      status: document.getElementById('admStatus').value,
+      scenarios: scenarios.length ? scenarios : ['beginner'],
+      img: imgVal,
+      teaPairing: document.getElementById('admPairing').value.trim() || '全茶類適用',
+      brewSpecs: {
+        dose: document.getElementById('admDose').value.trim() || '5g',
+        temp: document.getElementById('admTemp').value.trim() || '92°C',
+        time: document.getElementById('admTime').value.trim() || '45 秒'
+      },
+      teaCard: document.getElementById('admTeaCard').value.trim() || '隨器附贈專屬沖泡茶卡。',
+      desc: document.getElementById('admDesc').value.trim() || '經試水斷水檢驗之當代茶席器物。'
+    };
+    if (existing) {
+      const idx = PRODUCTS.findIndex(x => x.id === existing.id);
+      PRODUCTS[idx] = item;
+      showToast(`已更新「${item.name}」（請點擊發佈同步至 GitHub）`);
+    } else {
+      PRODUCTS.unshift(item);
+      showToast(`已暫存新商品「${item.name}」（請點擊發佈同步至 GitHub）`);
+    }
+    renderAdminProductList();
+    renderProducts();
+    resetAdminForm();
+  });
+  document.getElementById('ghPublishBtn')?.addEventListener('click', publishCatalogToGitHub);
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('adminModal').classList.contains('hidden')) closeAdminModal();
+    else if (!document.getElementById('productModal').classList.contains('hidden')) closeProductModal();
+    else if (!document.getElementById('inquiryModal').classList.contains('hidden')) closeInquiryModal();
+    else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
+  });
+});
