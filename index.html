@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>嵐山器室 LANSHAN TEAWARE｜山嵐入器・中式茶具選物</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F4EE',
+            paperDeep: '#EFECE4',
+            paperCard: '#FBF9F5',
+            ink: '#21211E',
+            stone: '#4E504A',
+            stoneMuted: '#686A63',
+            celadon: '#445C4F',
+            celadonSoft: '#6E8578',
+            celadonLight: '#E4ECE7',
+            terracotta: '#8A4B33',
+            terracottaLight: '#F3E8E2',
+            borderWarm: '#DFD8CC'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --color-paper: #F7F4EE;
+      --color-ink: #21211E;
+      --color-celadon: #445C4F;
+      --color-terracotta: #8A4B33;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    section[id] {
+      scroll-margin-top: 5.5rem;
+    }
+    .font-editorial {
+      font-family: "Noto Serif TC", Georgia, serif;
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    button, a, select, input, textarea {
+      touch-action: manipulation;
+    }
+    :focus-visible {
+      outline: 2px solid var(--color-celadon);
+      outline-offset: 2px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s var(--ease-editorial) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-celadonLight selection:text-ink overflow-x-hidden">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-paper focus:text-xs">跳至主要內容</a>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-ink text-paper text-xs tracking-wider py-2.5 px-4 text-center">
+    <span>〖 冬季特集・圍爐溫壺 〗 單筆滿 NT$ 3,000 享免運宅配・全系列茶壺享一次破損保固換新</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group rounded-lg py-1">
+          <div class="w-10 h-10 rounded-full border border-ink/25 flex items-center justify-center bg-paperDeep group-hover:border-celadon transition-colors">
+            <span class="font-editorial text-base font-semibold tracking-widest text-ink">嵐</span>
+          </div>
+          <div class="leading-tight">
+            <div class="font-editorial text-base md:text-lg font-semibold tracking-[0.18em] text-ink">嵐山器室</div>
+            <div class="text-[11px] tracking-[0.2em] text-stone uppercase">Lanshan Teaware</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="主導覽" class="hidden md:flex items-center gap-7 text-sm tracking-wider text-stone">
+          <a href="#feature" class="hover:text-ink py-2 transition-colors whitespace-nowrap">特集 Feature</a>
+          <a href="#scenarios" class="hover:text-ink py-2 transition-colors whitespace-nowrap">選器推薦</a>
+          <a href="#shop" class="hover:text-ink py-2 transition-colors whitespace-nowrap">線上器舖 Shop</a>
+          <a href="#guide" class="hover:text-ink py-2 transition-colors whitespace-nowrap">材質指南</a>
+          <a href="#exhibition" class="hover:text-ink py-2 transition-colors whitespace-nowrap">作家聯展</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button id="toggleSearchBtn" type="button" aria-label="搜尋茶具" aria-expanded="false" class="w-10 h-10 rounded-full hover:bg-paperDeep text-stone hover:text-ink transition-colors flex items-center justify-center cursor-pointer">
+            <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+          </button>
+
+          <button id="wishlistFilterBtn" type="button" aria-pressed="false" class="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full border border-borderWarm hover:border-ink/45 text-xs tracking-wider text-ink transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-terracotta" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"></path>
+            </svg>
+            <span>收藏</span>
+            <span id="wishlistCount" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-paperDeep text-ink text-xs font-medium">0</span>
+          </button>
+
+          <button id="openCartBtn" type="button" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-ink text-paper hover:bg-celadon text-xs sm:text-sm tracking-wider transition-colors cursor-pointer">
+            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"></path>
+              <path stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+            </svg>
+            <span>茶袋</span>
+            <span id="cartCount" class="tabular-nums inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-celadonLight text-ink text-xs font-semibold">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden w-10 h-10 rounded-lg hover:bg-paperDeep text-ink flex items-center justify-center cursor-pointer">
+            <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarWrap" class="hidden pb-4 animate-fade-up">
+        <div class="relative max-w-xl mx-auto">
+          <label for="globalSearchInput" class="sr-only">搜尋器型、泥料或容量</label>
+          <input id="globalSearchInput" type="text" placeholder="搜尋器型、泥料或容量（如：蓋碗、朱泥、150ml、老岩泥）..." class="w-full min-h-[44px] bg-paperCard border border-borderWarm rounded-full pl-5 pr-20 py-2.5 text-sm text-ink placeholder:text-stoneMuted focus:outline-none focus:border-celadon" />
+          <button id="clearSearchBtn" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 min-h-[36px] px-3 text-xs text-stone hover:text-ink cursor-pointer">清除</button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-borderWarm space-y-1 text-sm">
+        <a href="#feature" class="block py-2.5 px-2 rounded-lg text-stone hover:text-ink hover:bg-paperDeep mobile-nav-link">特集 Feature</a>
+        <a href="#scenarios" class="block py-2.5 px-2 rounded-lg text-stone hover:text-ink hover:bg-paperDeep mobile-nav-link">選器推薦</a>
+        <a href="#shop" class="block py-2.5 px-2 rounded-lg text-stone hover:text-ink hover:bg-paperDeep mobile-nav-link">線上器舖 Shop</a>
+        <a href="#guide" class="block py-2.5 px-2 rounded-lg text-stone hover:text-ink hover:bg-paperDeep mobile-nav-link">材質指南</a>
+        <a href="#exhibition" class="block py-2.5 px-2 rounded-lg text-stone hover:text-ink hover:bg-paperDeep mobile-nav-link">作家聯展</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="top"></div>
+
+    <!-- Hero / Seasonal Feature Section -->
+    <section id="feature" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 md:pt-16 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-5 space-y-6 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-celadonLight text-celadon text-xs tracking-[0.16em] font-medium">
+            <span>〖 節氣特集・冬至 〗</span>
+          </div>
+          <h1 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] leading-[1.3] font-semibold tracking-wide text-ink">
+            山嵐入器・<br />
+            為日常留一席溫潤茶湯
+          </h1>
+          <p class="text-stone text-base leading-[1.75] max-w-prose">
+            器物不該被供在遠處。我們嚴選景德鎮懷汝青瓷、宜興原礦朱泥與台灣老岩泥手作茶器，將泥料特性、毫升容量與沖泡茶卡融入每一次選購，讓新手與藏家都能找到順手的好器。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#shop" class="inline-flex items-center justify-center min-h-[46px] px-7 py-3 rounded-full bg-ink text-paper text-sm tracking-wider hover:bg-celadon transition-colors">
+              遊賞全系列茶器
+            </a>
+            <a href="#guide" class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-full border border-ink/30 text-ink text-sm tracking-wider hover:border-ink hover:bg-paperDeep/60 transition-colors">
+              3 分鐘材質選器指南
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-borderWarm">
+            <div>
+              <div class="font-editorial text-xl font-semibold text-ink tabular-nums">100%</div>
+              <div class="text-xs text-stone mt-0.5">逐件試水斷水檢驗</div>
+            </div>
+            <div>
+              <div class="font-editorial text-xl font-semibold text-ink">ml 標註</div>
+              <div class="text-xs text-stone mt-0.5">精確容量與適配茶類</div>
+            </div>
+            <div>
+              <div class="font-editorial text-xl font-semibold text-ink">破損保固</div>
+              <div class="text-xs text-stone mt-0.5">壺類享一次換新承諾</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="lg:col-span-7 order-1 lg:order-2 relative">
+          <div class="relative rounded-2xl overflow-hidden bg-paperDeep shadow-sm border border-borderWarm">
+            <img src="images/tea_01.jpg" alt="山嵐器室冬季工夫茶席實景：青瓷蓋碗、老岩泥小壺與玻璃公道杯" class="w-full h-auto object-cover aspect-[16/10] sm:aspect-[16/9]" />
+            <div class="hidden sm:flex absolute bottom-5 left-5 bg-paperCard/95 backdrop-blur-md border border-borderWarm rounded-xl p-4 max-w-sm shadow-md items-center justify-between gap-4">
+              <div>
+                <div class="text-xs tracking-[0.14em] text-celadon font-medium">一茶一器・冬季推薦</div>
+                <div class="font-editorial text-base font-medium text-ink mt-0.5">懷汝天青蓋碗 × 焙火烏龍</div>
+                <div class="text-xs text-stone mt-0.5 tabular-nums">145ml 聚香不奪味・入門首選</div>
+              </div>
+              <button type="button" onclick="openProductModal('p1')" class="shrink-0 min-h-[38px] px-4 py-2 rounded-full bg-ink text-paper text-xs tracking-wider hover:bg-celadon transition-colors cursor-pointer">
+                看器物
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scenario-Based Recommendations -->
+    <section id="scenarios" class="bg-paperDeep/70 border-y border-borderWarm py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="text-xs tracking-[0.2em] text-celadon uppercase font-semibold">Curated Entry</div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold mt-1.5 text-ink">選器推薦・依你的品飲情境開始</h2>
+          </div>
+          <p class="text-sm text-stone max-w-md leading-relaxed">
+            不知從哪一只茶器下手？點選下方生活場景，系統將自動為你篩選最合適的器型與容量組合。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="scenarioCards">
+          <button type="button" data-scenario="beginner" aria-pressed="false" class="scenario-btn text-left bg-paperCard border border-borderWarm hover:border-celadon rounded-2xl p-6 transition-all group cursor-pointer shadow-xs hover:shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs tracking-widest text-celadon font-semibold">01・輕鬆入門</span>
+              <svg class="w-4 h-4 text-stone group-hover:translate-x-1 transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </div>
+            <h3 class="font-editorial text-lg font-medium mt-3 text-ink">一碗一海・不挑茶好上手</h3>
+            <p class="text-sm text-stone mt-2 leading-relaxed">瓷器與玻璃導熱快、不吸味，適合烏龍、綠茶與紅茶日常沖泡。</p>
+          </button>
+
+          <button type="button" data-scenario="gongfu" aria-pressed="false" class="scenario-btn text-left bg-paperCard border border-borderWarm hover:border-celadon rounded-2xl p-6 transition-all group cursor-pointer shadow-xs hover:shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs tracking-widest text-terracotta font-semibold">02・工夫茶席</span>
+              <svg class="w-4 h-4 text-stone group-hover:translate-x-1 transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </div>
+            <h3 class="font-editorial text-lg font-medium mt-3 text-ink">原礦養壺・茶湯圓潤厚實</h3>
+            <p class="text-sm text-stone mt-2 leading-relaxed">朱泥高頻逼香、老岩泥柔化水質，專為老茶與重焙火茶韻打造。</p>
+          </button>
+
+          <button type="button" data-scenario="solo" aria-pressed="false" class="scenario-btn text-left bg-paperCard border border-borderWarm hover:border-celadon rounded-2xl p-6 transition-all group cursor-pointer shadow-xs hover:shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs tracking-widest text-stone font-semibold">03・獨樂書桌</span>
+              <svg class="w-4 h-4 text-stone group-hover:translate-x-1 transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </div>
+            <h3 class="font-editorial text-lg font-medium mt-3 text-ink">乾泡極簡・辦公與書房一隅</h3>
+            <p class="text-sm text-stone mt-2 leading-relaxed">110–150ml 精巧容量搭配烏金石乾泡盤，不佔空間且桌面乾爽。</p>
+          </button>
+
+          <button type="button" data-scenario="gift" aria-pressed="false" class="scenario-btn text-left bg-paperCard border border-borderWarm hover:border-celadon rounded-2xl p-6 transition-all group cursor-pointer shadow-xs hover:shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs tracking-widest text-celadon font-semibold">04・節氣贈禮</span>
+              <svg class="w-4 h-4 text-stone group-hover:translate-x-1 transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </div>
+            <h3 class="font-editorial text-lg font-medium mt-3 text-ink">成套禮盒・附節氣品茗茶卡</h3>
+            <p class="text-sm text-stone mt-2 leading-relaxed">精選成對品茗杯與茶器套組，附贈手寫感節氣賀卡與防撞木盒。</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Curated Teaware Shop -->
+    <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs tracking-[0.2em] text-celadon uppercase font-semibold">Online Teaware Shop</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold mt-1.5 text-ink">線上器舖・當季選品目錄</h2>
+        </div>
+
+        <!-- Sort & Count -->
+        <div class="flex items-center gap-3">
+          <span id="resultCountLabel" class="text-xs text-stone tabular-nums" aria-live="polite">共 6 件器物</span>
+          <label for="sortSelect" class="sr-only">排序方式</label>
+          <select id="sortSelect" class="min-h-[40px] bg-paperCard border border-borderWarm rounded-full px-4 py-2 text-xs text-ink focus:outline-none focus:border-celadon cursor-pointer">
+            <option value="featured">精選推薦排序</option>
+            <option value="price-asc">價格：由低到高</option>
+            <option value="price-desc">價格：由高到低</option>
+            <option value="ml-asc">容量：由小到大</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Scenario Banner -->
+      <div id="activeScenarioBanner" class="hidden mb-6 bg-celadonLight/85 border border-celadon/35 rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-ink">
+          <span class="font-semibold" id="activeScenarioTitle"></span>
+          <span class="text-stone ml-2" id="activeScenarioDesc"></span>
+        </div>
+        <button id="resetAllFiltersBtn" type="button" class="text-xs font-medium underline text-celadon hover:text-ink py-1 px-2 cursor-pointer">顯示全部茶器</button>
+      </div>
+
+      <!-- Dual Filter Bars: Form & Material -->
+      <div class="space-y-3 mb-10 pb-6 border-b border-borderWarm">
+        <!-- Category (Form) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-stone shrink-0 mr-1">依器型：</span>
+          <button type="button" data-cat="all" class="cat-pill min-h-[36px] px-4 py-1.5 rounded-full text-xs tracking-wider bg-ink text-paper transition-colors cursor-pointer">全部器物</button>
+          <button type="button" data-cat="蓋碗" class="cat-pill min-h-[36px] px-4 py-1.5 rounded-full text-xs tracking-wider bg-paperDeep text-stone hover:text-ink transition-colors cursor-pointer">蓋碗 Gaiwan</button>
+          <button type="button" data-cat="茶壺" class="cat-pill min-h-[36px] px-4 py-1.5 rounded-full text-xs tracking-wider bg-paperDeep text-stone hover:text-ink transition-colors cursor-pointer">茶壺 Teapot</button>
+          <button type="button" data-cat="杯皿" class="cat-pill min-h-[36px] px-4 py-1.5 rounded-full text-xs tracking-wider bg-paperDeep text-stone hover:text-ink transition-colors cursor-pointer">公道與品茗杯</button>
+          <button type="button" data-cat="茶盤" class="cat-pill min-h-[36px] px-4 py-1.5 rounded-full text-xs tracking-wider bg-paperDeep text-stone hover:text-ink transition-colors cursor-pointer">乾泡茶盤與茶則</button>
+        </div>
+
+        <!-- Material -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-stone shrink-0 mr-1">依泥料：</span>
+          <button type="button" data-mat="all" class="mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border border-ink bg-ink text-paper transition-colors cursor-pointer">全部材質</button>
+          <button type="button" data-mat="懷汝天青" class="mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border border-borderWarm bg-paperCard text-stone hover:border-ink/40 transition-colors cursor-pointer">懷汝天青瓷</button>
+          <button type="button" data-mat="宜興朱泥" class="mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border border-borderWarm bg-paperCard text-stone hover:border-ink/40 transition-colors cursor-pointer">宜興原礦朱泥</button>
+          <button type="button" data-mat="老岩泥" class="mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border border-borderWarm bg-paperCard text-stone hover:border-ink/40 transition-colors cursor-pointer">台灣老岩泥</button>
+          <button type="button" data-mat="玻璃白瓷" class="mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border border-borderWarm bg-paperCard text-stone hover:border-ink/40 transition-colors cursor-pointer">高硼矽與白瓷</button>
+          <button type="button" data-mat="烏金石竹" class="mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border border-borderWarm bg-paperCard text-stone hover:border-ink/40 transition-colors cursor-pointer">烏金石・天然竹</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8"></div>
+
+      <!-- Empty State -->
+      <div id="emptyShopState" class="hidden text-center py-16 bg-paperDeep/50 rounded-2xl border border-borderWarm">
+        <p class="font-editorial text-lg text-ink">目前沒有符合篩選條件的茶器</p>
+        <p class="text-sm text-stone mt-1.5">試著切換其他泥料或清除搜尋關鍵字</p>
+        <button id="emptyResetBtn" type="button" class="mt-5 min-h-[42px] px-6 py-2.5 rounded-full bg-ink text-paper text-xs tracking-wider cursor-pointer hover:bg-celadon transition-colors">重設所有條件</button>
+      </div>
+    </section>
+
+    <!-- Interactive Material & Brewing Guide -->
+    <section id="guide" class="bg-paperDeep border-y border-borderWarm py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <div class="text-xs tracking-[0.2em] text-celadon uppercase font-semibold">Craft & Material Guide</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold mt-1.5 text-ink">選器指南・以器引茶的泥料科學</h2>
+          <p class="text-sm sm:text-base text-stone mt-2.5 leading-relaxed">
+            不同泥料的氣孔率與燒成溫度，會直接改變茶湯的香氣表現與圓潤度。點選下方材質頁籤，快速對照最適合你的日常茶類。
+          </p>
+        </div>
+
+        <!-- Material Tabs -->
+        <div role="tablist" aria-label="茶器泥料指南" class="flex flex-wrap gap-2.5 mb-7" id="guideTabs">
+          <button type="button" role="tab" aria-selected="true" data-guide="celadon" class="guide-tab min-h-[40px] px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider bg-ink text-paper transition-colors cursor-pointer">懷汝天青瓷・高溫釉</button>
+          <button type="button" role="tab" aria-selected="false" data-guide="zhuni" class="guide-tab min-h-[40px] px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider bg-paperCard text-stone border border-borderWarm hover:border-ink/40 transition-colors cursor-pointer">宜興原礦朱泥・高密度</button>
+          <button type="button" role="tab" aria-selected="false" data-guide="rock" class="guide-tab min-h-[40px] px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider bg-paperCard text-stone border border-borderWarm hover:border-ink/40 transition-colors cursor-pointer">台灣老岩泥・三次燒</button>
+          <button type="button" role="tab" aria-selected="false" data-guide="glass" class="guide-tab min-h-[40px] px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider bg-paperCard text-stone border border-borderWarm hover:border-ink/40 transition-colors cursor-pointer">高硼矽玻璃與白瓷</button>
+        </div>
+
+        <!-- Guide Content Card -->
+        <div id="guidePanel" role="tabpanel" class="bg-paperCard rounded-2xl border border-borderWarm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs"></div>
+      </div>
+    </section>
+
+    <!-- Artisan Online Exhibition -->
+    <section id="exhibition" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-paperDeep/65 rounded-3xl border border-borderWarm p-6 sm:p-10">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="text-xs tracking-[0.2em] text-terracotta uppercase font-semibold">〖 作家茶器線上展 〗</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">望氣・冬日窯火聯展</h2>
+          <p class="text-sm sm:text-base text-stone leading-relaxed">
+            我們與台灣、景德鎮獨立陶藝家合作，每季推出少量全手工孤品。所有展覽作品皆完成獨立試水與斷水測試，部分單件孤品採「線上賞器＋預約洽詢」雙軌制，確保每位藏家都能細看釉色細節後再入手。
+          </p>
+          <div class="space-y-2.5 pt-1 text-xs sm:text-sm text-stone">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-celadon shrink-0" aria-hidden="true"></span>
+              <span>參展陶藝家：林知遠（柴燒老岩泥）、蘇晴（景德鎮青瓷）</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-celadon shrink-0" aria-hidden="true"></span>
+              <span class="tabular-nums">展期：2026.12.01 — 2027.01.31</span>
+            </div>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" onclick="openProductModal('p3')" class="min-h-[44px] px-5 py-2.5 rounded-full bg-ink text-paper text-xs sm:text-sm tracking-wider hover:bg-celadon transition-colors cursor-pointer">
+              鑑賞展品〈山霧側把壺・孤品〉
+            </button>
+            <button type="button" onclick="openInquiryModal('冬季作家聯展・預約賞器')" class="min-h-[44px] px-5 py-2.5 rounded-full border border-ink/30 text-ink text-xs sm:text-sm tracking-wider hover:border-ink hover:bg-paper transition-colors cursor-pointer">
+              預約線上／門市賞器
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-5">
+          <button type="button" onclick="openProductModal('p3')" class="text-left rounded-2xl overflow-hidden border border-borderWarm bg-paperCard hover:border-terracotta/60 transition-colors cursor-pointer group">
+            <img src="images/tea_02.jpg" alt="林知遠・山霧老岩泥側把壺 130ml" class="w-full h-auto aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />
+            <div class="p-4">
+              <div class="text-xs text-terracotta font-medium tracking-wider">孤品・開放預約</div>
+              <div class="font-editorial text-sm sm:text-base font-medium text-ink mt-1">山霧老岩泥側把壺 <span class="tabular-nums">130ml</span></div>
+            </div>
+          </button>
+          <button type="button" onclick="openProductModal('p1')" class="text-left rounded-2xl overflow-hidden border border-borderWarm bg-paperCard hover:border-celadon/60 transition-colors cursor-pointer mt-6 group">
+            <img src="images/tea_03.jpg" alt="蘇晴・懷汝天青開片蓋碗 145ml" class="w-full h-auto aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />
+            <div class="p-4">
+              <div class="text-xs text-celadon font-medium tracking-wider">常態精選・現貨</div>
+              <div class="font-editorial text-sm sm:text-base font-medium text-ink mt-1">懷汝天青開片蓋碗 <span class="tabular-nums">145ml</span></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-paper py-14 border-t border-borderWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs sm:text-sm">
+      <div class="md:col-span-2 space-y-3">
+        <div class="font-editorial text-lg tracking-[0.2em] text-paper">嵐山器室 LANSHAN TEAWARE</div>
+        <p class="text-paper/80 leading-relaxed max-w-md text-xs sm:text-sm">
+          專營中式工夫茶具與當代東方茶席選物。我們相信好的茶器能安頓日常節奏，每一件器物皆附沖泡茶卡與材質履歷，陪你喝出山林風土的純粹。
+        </p>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="text-paper font-semibold tracking-wider mb-3">導覽目錄</div>
+        <div><a href="#feature" class="hover:text-paper text-paper/80 py-0.5 inline-block">節氣特集 Feature</a></div>
+        <div><a href="#scenarios" class="hover:text-paper text-paper/80 py-0.5 inline-block">情境選器推薦</a></div>
+        <div><a href="#shop" class="hover:text-paper text-paper/80 py-0.5 inline-block">線上器舖 Shop</a></div>
+        <div><a href="#guide" class="hover:text-paper text-paper/80 py-0.5 inline-block">材質選器指南</a></div>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="text-paper font-semibold tracking-wider mb-3">安心服務</div>
+        <div class="text-paper/80">全系列壺類一次破損換新保固</div>
+        <div class="text-paper/80">出貨前逐件試水斷水品檢</div>
+        <div class="text-paper/80">單筆滿 NT$ 3,000 台灣本島免運</div>
+        <div class="pt-2">
+          <button type="button" onclick="openInquiryModal('企業客製／禮盒採購洽詢')" class="underline text-paper hover:text-celadonLight cursor-pointer py-1">企業禮盒與客製洽詢 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-paper/15 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/70">
+      <span>© 2026 嵐山器室 Lanshan Teaware. All rights reserved.</span>
+      <span>中式茶具專門・策展型內容電商</span>
+    </div>
+  </footer>
+
+  <!-- Product Detail & Tea Card Modal -->
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paperCard rounded-2xl max-w-3xl w-full max-h-[90dvh] overflow-y-auto border border-borderWarm shadow-2xl relative animate-fade-up">
+      <button id="closeProductModalBtn" type="button" aria-label="關閉器物詳情" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-paper/95 border border-borderWarm flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+        <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div id="productModalBody" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- Inquiry Modal -->
+  <div id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquirySubject" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paperCard rounded-2xl max-w-md w-full border border-borderWarm shadow-2xl p-6 sm:p-7 relative animate-fade-up">
+      <button id="closeInquiryModalBtn" type="button" aria-label="關閉預約視窗" class="absolute top-4 right-4 w-10 h-10 rounded-full hover:bg-paperDeep flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+        <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="text-xs tracking-[0.18em] text-celadon font-semibold">〖 線上預約與洽詢 〗</div>
+      <h3 id="inquirySubject" class="font-editorial text-xl font-semibold mt-1 text-ink">展品預約洽詢</h3>
+      <p class="text-xs sm:text-sm text-stone mt-1.5 leading-relaxed">孤品與客製禮盒需確認即時庫存與細節，留下聯絡方式後我們將於 24 小時內回覆實拍影片。</p>
+      <form id="inquiryForm" class="mt-5 space-y-3.5">
+        <div>
+          <label for="inqName" class="block text-xs font-medium text-ink mb-1">您的稱呼 <span class="text-terracotta">*</span></label>
+          <input id="inqName" type="text" required placeholder="例如：陳先生 / 林小姐" class="w-full min-h-[44px] bg-paper border border-borderWarm rounded-xl px-3.5 py-2 text-sm text-ink placeholder:text-stoneMuted focus:outline-none focus:border-celadon" />
+        </div>
+        <div>
+          <label for="inqContact" class="block text-xs font-medium text-ink mb-1">電子信箱或 LINE ID <span class="text-terracotta">*</span></label>
+          <input id="inqContact" type="text" required placeholder="name@example.com" class="w-full min-h-[44px] bg-paper border border-borderWarm rounded-xl px-3.5 py-2 text-sm text-ink placeholder:text-stoneMuted focus:outline-none focus:border-celadon" />
+        </div>
+        <div>
+          <label for="inqNote" class="block text-xs font-medium text-ink mb-1">想詢問的細節（如出水影片、禮盒數量）</label>
+          <textarea id="inqNote" rows="3" placeholder="希望看實際倒水影片，或預計送禮日期..." class="w-full bg-paper border border-borderWarm rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-stoneMuted focus:outline-none focus:border-celadon"></textarea>
+        </div>
+        <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-full bg-ink text-paper text-sm tracking-wider hover:bg-celadon transition-colors cursor-pointer">送出預約洽詢</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartDrawerOverlay" role="dialog" aria-modal="true" aria-label="購物茶袋" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-paperCard w-full max-w-md h-full flex flex-col border-l border-borderWarm shadow-2xl">
+      <div class="px-6 py-5 border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <div class="font-editorial text-lg font-semibold text-ink">您的茶袋</div>
+          <div id="freeShippingText" class="text-xs text-celadon font-medium mt-0.5 tabular-nums">再選購 NT$ 3,000 即享免運</div>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="關閉茶袋" class="w-10 h-10 rounded-full hover:bg-paperDeep flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="h-1.5 bg-paperDeep w-full">
+        <div id="freeShippingBar" class="h-full bg-celadon transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+
+      <!-- Checkout Area -->
+      <div id="cartFooter" class="border-t border-borderWarm p-6 bg-paperDeep/50 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-stone">商品小計</span>
+          <span id="cartSubtotal" class="font-editorial text-lg font-semibold text-ink tabular-nums">NT$ 0</span>
+        </div>
+        <label class="flex items-center gap-2.5 text-xs text-stone cursor-pointer py-1">
+          <input id="giftCardCheckbox" type="checkbox" class="w-4 h-4 rounded border-borderWarm accent-celadon" />
+          <span>免費附贈「冬至節氣・手寫感祝福茶卡」</span>
+        </label>
+        <button id="checkoutBtn" type="button" class="w-full min-h-[46px] py-3 rounded-full bg-ink text-paper text-sm tracking-wider hover:bg-celadon transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+          前往模擬結帳
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper px-5 py-3 rounded-full text-xs tracking-wider shadow-lg"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        name: '懷汝天青開片蓋碗',
+        subtitle: '景德鎮手拉坯・宋式汝窯釉',
+        category: '蓋碗',
+        material: '懷汝天青',
+        craft: '半手工拉坯',
+        artisan: '蘇晴工作室',
+        ml: 145,
+        price: 1680,
+        status: 'in_stock',
+        scenarios: ['beginner', 'solo', 'gift'],
+        img: 'images/tea_03.jpg',
+        teaPairing: '高山烏龍、文山包種、白茶',
+        brewSpecs: { dose: '5g', temp: '92°C', time: '首泡 45 秒' },
+        teaCard: '蓋碗口徑微撇不燙手，釉面細密開片隨茶湯浸潤呈現金絲質感。',
+        desc: '以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，最能真實反映清香型烏龍與白茶的高揚花果氣。'
+      },
+      {
+        id: 'p2',
+        name: '小品圓潤朱泥水平壺',
+        subtitle: '宜興黃龍山原礦・全手工拍打',
+        category: '茶壺',
+        material: '宜興朱泥',
+        craft: '全手工',
+        artisan: '許仲明',
+        ml: 120,
+        price: 4200,
+        status: 'in_stock',
+        scenarios: ['gongfu', 'solo'],
+        img: 'images/tea_04.jpg',
+        teaPairing: '鐵觀音、凍頂烏龍、鳳凰單叢',
+        brewSpecs: { dose: '6g', temp: '95°C', time: '7 秒斷水' },
+        teaCard: '高收縮率朱泥結晶度高，聚熱逼香效果極佳，適合快沖節奏。',
+        desc: '120ml 精巧容量專為 1–2 人工夫茶席設計。壺嘴與壺把平衡順手，出貨前均完成實際試水，確保出水圓潤不流口水。'
+      },
+      {
+        id: 'p3',
+        name: '山霧老岩泥側把壺',
+        subtitle: '台灣天然岩礦・三次燒（焱）',
+        category: '茶壺',
+        material: '老岩泥',
+        craft: '全手工孤品',
+        artisan: '林知遠',
+        ml: 130,
+        price: 3850,
+        status: 'inquiry',
+        scenarios: ['gongfu', 'gift'],
+        img: 'images/tea_02.jpg',
+        teaPairing: '熟普洱、陳年老茶、炭焙烏龍',
+        brewSpecs: { dose: '7g', temp: '98°C', time: '首泡 50 秒' },
+        teaCard: '富含天然岩礦氣孔，能柔化水質、吸附雜味，使茶湯轉為醇厚甘甜。',
+        desc: '《望氣》冬季聯展孤品。經三次還原燒成，表面呈現如山岩般深邃斑點肌理；側把重心符合人體工學，久握不痠。'
+      },
+      {
+        id: 'p4',
+        name: '直紋高硼矽公道杯組（附二白瓷杯）',
+        subtitle: '手工吹製耐熱玻璃・薄胎甜白瓷',
+        category: '杯皿',
+        material: '玻璃白瓷',
+        craft: '口吹手工',
+        artisan: '嵐山選品',
+        ml: 220,
+        price: 1280,
+        status: 'in_stock',
+        scenarios: ['beginner', 'gift'],
+        img: 'images/tea_05.jpg',
+        teaPairing: '全茶類適用・觀湯色首選',
+        brewSpecs: { dose: '公道 220ml', temp: '耐熱 150°C', time: '雙杯 50ml×2' },
+        teaCard: '鷹嘴設計斷水乾脆，直紋光影能清晰欣賞琥珀與金黃茶湯。',
+        desc: '分茶均勻、避免茶葉久浸苦澀的茶席核心配件。搭配兩只景德鎮薄胎白瓷杯，唇感貼合溫潤，聚香效果優異。'
+      },
+      {
+        id: 'p5',
+        name: '烏金石乾泡茶盤・竹則組',
+        subtitle: '啞光天然板岩・手工孟宗竹茶則',
+        category: '茶盤',
+        material: '烏金石竹',
+        craft: '天然石材研磨',
+        artisan: '嵐山選品',
+        ml: 0,
+        price: 1560,
+        status: 'in_stock',
+        scenarios: ['beginner', 'solo', 'gift'],
+        img: 'images/tea_06.jpg',
+        teaPairing: '適用各式 100–200ml 茶壺與蓋碗',
+        brewSpecs: { dose: '28×16cm', temp: '免接排水', time: '附壺承＋茶則' },
+        teaCard: '免接排水管，一條茶巾即可完成簡潔乾泡茶席。',
+        desc: '摒棄傳統厚重木雕茶盤，以輕薄俐落的天然啞光板岩取代，無論放在客廳矮几或書房工作桌，都能瞬間營造靜謐茶氣場。'
+      },
+      {
+        id: 'p6',
+        name: '冬季圍爐・入門完整四件套',
+        subtitle: '天青蓋碗＋玻璃公道杯＋雙白瓷杯＋乾泡盤',
+        category: '蓋碗',
+        material: '懷汝天青',
+        craft: '精選成套禮盒',
+        artisan: '嵐山器室企劃',
+        ml: 145,
+        price: 3680,
+        status: 'in_stock',
+        scenarios: ['beginner', 'gift'],
+        img: 'images/tea_01.jpg',
+        teaPairing: '全茶類通用・送禮與自用首選',
+        brewSpecs: { dose: '4件完整組', temp: '90–95°C', time: '附贈茶卡手冊' },
+        teaCard: '附贈冬季〈茶卡手冊〉與防撞松木禮盒，開箱即可擺出完整中式工夫茶席。',
+        desc: '為想開始泡茶卻不知如何搭配的你所設計。成套選購較單買省下 NT$ 840，並附有詳細水溫與秒數入門指南。'
+      }
+    ];
+
+    const GUIDE_DATA = {
+      celadon: {
+        tag: '高溫還原釉・瓷質細密',
+        title: '懷汝天青瓷｜忠實呈現高香茶種的清雅本味',
+        summary: '瓷器氣孔極少、不吸收茶香，能讓每一泡的蘭花香、蜜桃香毫無保留地釋放。釉面微開片會隨使用時間養出溫潤金絲紋理。',
+        specs: [
+          { label: '適配茶類', val: '清香烏龍、包種、白茶、綠茶' },
+          { label: '導熱與散熱', val: '升溫快、散熱適中，不易悶熟嫩芽' },
+          { label: '建議容量', val: '130–160ml（日常 1–3 人共飲）' },
+          { label: '保養要訣', val: '每次使用後以清水沖淨晾乾，避免使用洗碗精' }
+        ],
+        filterMat: '懷汝天青',
+        img: 'images/tea_03.jpg'
+      },
+      zhuni: {
+        tag: '高密度原礦・收縮比高',
+        title: '宜興原礦朱泥｜高頻逼香，專攻高山與單叢韻味',
+        summary: '朱泥結晶度高、叩之聲脆，聚熱與逼香能力在紫砂泥料中名列前茅。小容量搭配高溫快沖，能把茶湯的甜度與穿透力推到極致。',
+        specs: [
+          { label: '適配茶類', val: '凍頂烏龍、鐵觀音、鳳凰單叢、岩茶' },
+          { label: '導熱與散熱', val: '聚熱極強，適合 95°C 以上高溫沖泡' },
+          { label: '建議容量', val: '100–140ml（工夫茶短沖節奏）' },
+          { label: '保養要訣', val: '建議一壺專泡一類茶，溫壺後再注入沸水避免驚裂' }
+        ],
+        filterMat: '宜興朱泥',
+        img: 'images/tea_04.jpg'
+      },
+      rock: {
+        tag: '台灣天然岩礦・多重氣孔',
+        title: '台灣老岩泥｜以礦物微孔柔化水質，老茶良伴',
+        summary: '採台灣天然岩礦與陶土調配，經多次高溫燒製形成雙重氣孔結構，能吸附茶湯雜味與燥感，讓陳年老茶與重焙火茶喝起來更加滑順回甘。',
+        specs: [
+          { label: '適配茶類', val: '熟普洱、老白茶、炭焙烏龍、紅烏龍' },
+          { label: '導熱與散熱', val: '保溫性極佳，適合悶泡與厚實茶韻' },
+          { label: '建議容量', val: '120–160ml' },
+          { label: '保養要訣', val: '首次開壺以沸水煮 5 分鐘即可，日常清水洗淨陰乾' }
+        ],
+        filterMat: '老岩泥',
+        img: 'images/tea_02.jpg'
+      },
+      glass: {
+        tag: '零氣孔・視覺與分茶核心',
+        title: '高硼矽與白瓷｜觀湯色、均濃淡的茶席基礎',
+        summary: '高硼矽耐熱玻璃能承受瞬間溫差，方便觀察茶葉舒展與湯色深淺；薄胎甜白瓷口緣細膩，能讓茶湯滑過舌尖時更顯清甜。',
+        specs: [
+          { label: '適配茶類', val: '所有茶類通用，特別適合綠茶與紅茶' },
+          { label: '導熱與散熱', val: '散熱快，幫助降溫適口並防止茶湯過萃' },
+          { label: '建議容量', val: '公道杯 200–250ml / 品茗杯 45–60ml' },
+          { label: '保養要訣', val: '若久用產生茶漬，以少量小蘇打溫水浸泡即潔白如新' }
+        ],
+        filterMat: '玻璃白瓷',
+        img: 'images/tea_05.jpg'
+      }
+    };
+
+    const SCENARIO_META = {
+      beginner: { title: '「01・輕鬆入門」推薦器物', desc: '不吸味且好控制的瓷器、玻璃與乾泡組合，讓你第一次泡茶就上手。' },
+      gongfu: { title: '「02・工夫茶席」推薦器物', desc: '原礦朱泥與老岩泥小壺，專為追求茶湯厚度與喉韻的你挑選。' },
+      solo: { title: '「03・獨樂書桌」推薦器物', desc: '120–145ml 精巧容量搭配輕巧乾泡盤，安靜陪你度過工作與閱讀時光。' },
+      gift: { title: '「04・節氣贈禮」推薦器物', desc: '成套禮盒與高質感單品，附贈冬至茶卡與安心防撞包裝。' }
+    };
+
+    const state = {
+      category: 'all',
+      material: 'all',
+      scenario: null,
+      wishlistOnly: false,
+      search: '',
+      sort: 'featured',
+      wishlist: new Set(),
+      cart: [],
+      lastOpener: null
+    };
+
+    try {
+      const savedCart = localStorage.getItem('lanshan_cart');
+      if (savedCart) state.cart = JSON.parse(savedCart);
+    } catch (e) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem('lanshan_cart', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function formatCurrency(n) {
+      return 'NT$ ' + n.toLocaleString('zh-TW');
+    }
+
+    function heartSvg(filled) {
+      return filled
+        ? '<svg class="w-4 h-4 text-terracotta" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"/></svg>'
+        : '<svg class="w-4 h-4 text-stone" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"/></svg>';
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter(p => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.material !== 'all' && p.material !== state.material) return false;
+        if (state.scenario && !p.scenarios.includes(state.scenario)) return false;
+        if (state.wishlistOnly && !state.wishlist.has(p.id)) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = `${p.name} ${p.subtitle} ${p.category} ${p.material} ${p.artisan} ${p.ml}ml ${p.teaPairing}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'ml-asc') list.sort((a, b) => (a.ml || 999) - (b.ml || 999));
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyShopState');
+      const countLabel = document.getElementById('resultCountLabel');
+      const items = getFilteredProducts();
+
+      countLabel.textContent = `共 ${items.length} 件器物`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(p => {
+        const isWished = state.wishlist.has(p.id);
+        const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
+        const isInquiry = p.status === 'inquiry';
+        return `
+          <article class="group bg-paperCard rounded-2xl border border-borderWarm overflow-hidden flex flex-col hover:border-celadon/70 transition-all shadow-xs hover:shadow-md">
+            <div class="relative aspect-square bg-paperDeep overflow-hidden">
+              <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="檢視 ${p.name} 詳情與茶卡">
+                <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              </button>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
+                <span class="tabular-nums px-2.5 py-1 rounded-full bg-paperCard/95 text-xs font-medium text-ink border border-borderWarm">${mlBadge}</span>
+                <span class="px-2.5 py-1 rounded-full ${isInquiry ? 'bg-terracotta text-paper' : 'bg-celadonLight text-celadon'} text-xs font-medium">
+                  ${isInquiry ? '孤品・預約洽詢' : p.craft}
+                </span>
+              </div>
+              <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-paperCard/95 border border-borderWarm flex items-center justify-center hover:border-terracotta transition-colors cursor-pointer">
+                ${heartSvg(isWished)}
+              </button>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="text-xs tracking-wider text-stone">${p.material}・${p.artisan}</div>
+                <h3 class="font-editorial text-lg font-medium text-ink mt-1">
+                  <button type="button" onclick="openProductModal('${p.id}')" class="text-left hover:text-celadon transition-colors cursor-pointer">${p.name}</button>
+                </h3>
+                <p class="text-xs sm:text-sm text-stone mt-1 line-clamp-2">${p.subtitle}</p>
+              </div>
+
+              <div class="pt-3.5 border-t border-borderWarm flex items-center justify-between gap-2">
+                <div class="font-editorial text-base font-semibold text-ink tabular-nums">${formatCurrency(p.price)}</div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="openProductModal('${p.id}')" class="min-h-[38px] px-3.5 py-1.5 rounded-full border border-borderWarm text-xs text-stone hover:text-ink hover:border-ink/40 transition-colors cursor-pointer">
+                    茶卡
+                  </button>
+                  ${isInquiry
+                    ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="min-h-[38px] px-4 py-1.5 rounded-full bg-terracotta text-paper text-xs tracking-wider hover:bg-ink transition-colors cursor-pointer">預約賞器</button>`
+                    : `<button type="button" onclick="addToCart('${p.id}')" class="min-h-[38px] px-4 py-1.5 rounded-full bg-ink text-paper text-xs tracking-wider hover:bg-celadon transition-colors cursor-pointer">加入茶袋</button>`
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateFilterUI() {
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.dataset.cat === state.category;
+        btn.className = `cat-pill min-h-[36px] px-4 py-1.5 rounded-full text-xs tracking-wider transition-colors cursor-pointer ${active ? 'bg-ink text-paper' : 'bg-paperDeep text-stone hover:text-ink'}`;
+      });
+      document.querySelectorAll('.mat-pill').forEach(btn => {
+        const active = btn.dataset.mat === state.material;
+        btn.className = `mat-pill min-h-[34px] px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${active ? 'border-ink bg-ink text-paper' : 'border-borderWarm bg-paperCard text-stone hover:border-ink/40'}`;
+      });
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        const active = btn.dataset.scenario === state.scenario;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-celadon', active);
+        btn.classList.toggle('border-celadon', active);
+      });
+
+      const banner = document.getElementById('activeScenarioBanner');
+      if (state.scenario && SCENARIO_META[state.scenario]) {
+        document.getElementById('activeScenarioTitle').textContent = SCENARIO_META[state.scenario].title;
+        document.getElementById('activeScenarioDesc').textContent = SCENARIO_META[state.scenario].desc;
+        banner.classList.remove('hidden');
+      } else if (state.wishlistOnly) {
+        document.getElementById('activeScenarioTitle').textContent = '我的收藏器物';
+        document.getElementById('activeScenarioDesc').textContent = '僅顯示您標記愛心收藏的茶器。';
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.getElementById('wishlistCount').textContent = state.wishlist.size;
+      const wishBtn = document.getElementById('wishlistFilterBtn');
+      wishBtn.setAttribute('aria-pressed', String(state.wishlistOnly));
+      wishBtn.classList.toggle('bg-terracottaLight', state.wishlistOnly);
+      wishBtn.classList.toggle('border-terracotta', state.wishlistOnly);
+    }
+
+    function toggleWishlist(id) {
+      if (state.wishlist.has(id)) {
+        state.wishlist.delete(id);
+        showToast('已從收藏移除');
+      } else {
+        state.wishlist.add(id);
+        showToast('已加入收藏清單');
+      }
+      updateFilterUI();
+      renderProducts();
+    }
+
+    function addToCart(id, qty = 1) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product || product.status === 'inquiry') return;
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) existing.qty += qty;
+      else state.cart.push({ id, qty });
+      saveCart();
+      renderCart();
+      showToast(`已將「${product.name}」放入茶袋`);
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = state.cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const countEl = document.getElementById('cartCount');
+      const freeText = document.getElementById('freeShippingText');
+      const freeBar = document.getElementById('freeShippingBar');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+      countEl.textContent = totalQty;
+
+      let subtotal = 0;
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="font-editorial text-lg text-stone">茶袋目前空著</div>
+            <p class="text-xs sm:text-sm text-stoneMuted">去器舖挑選一只順手的蓋碗或茶壺吧</p>
+            <button type="button" onclick="closeCart(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});" class="min-h-[40px] px-5 py-2 rounded-full border border-ink/30 text-xs tracking-wider text-ink hover:border-ink cursor-pointer">逛逛線上器舖</button>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = state.cart.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          if (!p) return '';
+          subtotal += p.price * item.qty;
+          return `
+            <div class="flex gap-3.5 items-center border-b border-borderWarm pb-4">
+              <img src="${p.img}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover bg-paperDeep shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="font-editorial text-sm font-medium text-ink truncate">${p.name}</div>
+                <div class="text-xs text-stone mt-0.5 tabular-nums">${p.ml > 0 ? p.ml + 'ml・' : ''}${formatCurrency(p.price)}</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" aria-label="減少 ${p.name} 數量" onclick="updateCartQty('${p.id}', -1)" class="w-8 h-8 rounded-full border border-borderWarm text-sm text-ink hover:border-ink cursor-pointer">−</button>
+                  <span class="text-xs w-6 text-center tabular-nums font-medium">${item.qty}</span>
+                  <button type="button" aria-label="增加 ${p.name} 數量" onclick="updateCartQty('${p.id}', 1)" class="w-8 h-8 rounded-full border border-borderWarm text-sm text-ink hover:border-ink cursor-pointer">+</button>
+                </div>
+              </div>
+              <div class="text-sm font-semibold text-ink shrink-0 tabular-nums">${formatCurrency(p.price * item.qty)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      subtotalEl.textContent = formatCurrency(subtotal);
+      const threshold = 3000;
+      const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+      freeBar.style.width = pct + '%';
+      if (subtotal >= threshold) {
+        freeText.textContent = '已達標！本筆訂單享台灣本島免運宅配';
+      } else {
+        freeText.textContent = `再選購 ${formatCurrency(threshold - subtotal)} 即享免運`;
+      }
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      state.lastOpener = document.activeElement;
+      const mlBadge = p.ml > 0 ? `${p.ml} ml` : '28 × 16 cm';
+      const isInquiry = p.status === 'inquiry';
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="bg-paperDeep">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-celadon font-medium tabular-nums">
+              <span>${p.material}</span>
+              <span>・</span>
+              <span>${mlBadge}</span>
+              <span>・</span>
+              <span>${p.artisan}</span>
+            </div>
+            <h3 id="modalProductTitle" class="font-editorial text-2xl font-semibold text-ink">${p.name}</h3>
+            <div class="font-editorial text-xl font-semibold text-ink tabular-nums">${formatCurrency(p.price)}</div>
+            <p class="text-sm text-stone leading-relaxed">${p.desc}</p>
+
+            <!-- Structured Tea Card Box -->
+            <div class="bg-paperDeep/80 border border-borderWarm rounded-xl p-4 space-y-2.5">
+              <div class="text-xs tracking-[0.14em] text-terracotta font-semibold">〖 隨器茶卡・沖泡建議 〗</div>
+              <div class="text-xs font-medium text-ink">適配茶種：${p.teaPairing}</div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="bg-paperCard rounded-lg p-2 text-center border border-borderWarm">
+                  <div class="text-[11px] text-stoneMuted">建議規格</div>
+                  <div class="text-xs font-semibold text-ink mt-0.5 tabular-nums">${p.brewSpecs.dose}</div>
+                </div>
+                <div class="bg-paperCard rounded-lg p-2 text-center border border-borderWarm">
+                  <div class="text-[11px] text-stoneMuted">水溫／特性</div>
+                  <div class="text-xs font-semibold text-ink mt-0.5 tabular-nums">${p.brewSpecs.temp}</div>
+                </div>
+                <div class="bg-paperCard rounded-lg p-2 text-center border border-borderWarm">
+                  <div class="text-[11px] text-stoneMuted">節奏／配置</div>
+                  <div class="text-xs font-semibold text-ink mt-0.5 tabular-nums">${p.brewSpecs.time}</div>
+                </div>
+              </div>
+              <p class="text-xs text-stone leading-relaxed pt-0.5">${p.teaCard}</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-borderWarm flex items-center gap-3">
+            ${isInquiry
+              ? `<button type="button" onclick="closeProductModal(); openInquiryModal('${p.name}（${mlBadge}）')" class="flex-1 min-h-[46px] py-3 rounded-full bg-terracotta text-paper text-sm tracking-wider hover:bg-ink transition-colors cursor-pointer">預約賞器與詢價</button>`
+              : `<button type="button" onclick="addToCart('${p.id}'); closeProductModal(); openCart();" class="flex-1 min-h-[46px] py-3 rounded-full bg-ink text-paper text-sm tracking-wider hover:bg-celadon transition-colors cursor-pointer">放入茶袋並結帳</button>`
+            }
+          </div>
+        </div>
+      `;
+      document.getElementById('productModal').classList.remove('hidden');
+      document.getElementById('closeProductModalBtn').focus();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      if (state.lastOpener && typeof state.lastOpener.focus === 'function') {
+        state.lastOpener.focus();
+      }
+    }
+
+    function openInquiryModal(subject) {
+      state.lastOpener = document.activeElement;
+      document.getElementById('inquirySubject').textContent = subject || '展品預約洽詢';
+      document.getElementById('inquiryModal').classList.remove('hidden');
+      document.getElementById('inqName').focus();
+    }
+
+    function closeInquiryModal() {
+      document.getElementById('inquiryModal').classList.add('hidden');
+      if (state.lastOpener && typeof state.lastOpener.focus === 'function') {
+        state.lastOpener.focus();
+      }
+    }
+
+    function openCart() {
+      state.lastOpener = document.activeElement;
+      renderCart();
+      document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+      document.getElementById('closeCartBtn').focus();
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawerOverlay').classList.add('hidden');
+      if (state.lastOpener && typeof state.lastOpener.focus === 'function') {
+        state.lastOpener.focus();
+      }
+    }
+
+    function renderGuide(key) {
+      const data = GUIDE_DATA[key];
+      if (!data) return;
+      document.querySelectorAll('.guide-tab').forEach(btn => {
+        const active = btn.dataset.guide === key;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = `guide-tab min-h-[40px] px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider transition-colors cursor-pointer ${active ? 'bg-ink text-paper' : 'bg-paperCard text-stone border border-borderWarm hover:border-ink/40'}`;
+      });
+
+      document.getElementById('guidePanel').innerHTML = `
+        <div class="lg:col-span-5 rounded-xl overflow-hidden bg-paperDeep border border-borderWarm">
+          <img src="${data.img}" alt="${data.title}" class="w-full h-auto aspect-square object-cover" />
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs tracking-[0.14em] text-celadon font-semibold">${data.tag}</span>
+            <h3 class="font-editorial text-xl sm:text-2xl font-semibold mt-1 text-ink">${data.title}</h3>
+            <p class="text-sm sm:text-base text-stone mt-2 leading-relaxed">${data.summary}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${data.specs.map(s => `
+              <div class="bg-paperDeep/75 rounded-xl p-4 border border-borderWarm">
+                <div class="text-xs text-stoneMuted">${s.label}</div>
+                <div class="text-xs sm:text-sm font-medium text-ink mt-1">${s.val}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div>
+            <button type="button" onclick="applyMaterialFromGuide('${data.filterMat}')" class="min-h-[42px] px-6 py-2.5 rounded-full bg-ink text-paper text-xs sm:text-sm tracking-wider hover:bg-celadon transition-colors cursor-pointer">
+              篩選此材質的所有茶器 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyMaterialFromGuide(mat) {
+      state.material = mat;
+      state.category = 'all';
+      state.scenario = null;
+      state.wishlistOnly = false;
+      updateFilterUI();
+      renderProducts();
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderCart();
+      renderGuide('celadon');
+      updateFilterUI();
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          updateFilterUI();
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll('.mat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.material = btn.dataset.mat;
+          updateFilterUI();
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sc = btn.dataset.scenario;
+          state.scenario = (state.scenario === sc) ? null : sc;
+          state.wishlistOnly = false;
+          updateFilterUI();
+          renderProducts();
+          document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.guide-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderGuide(btn.dataset.guide));
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      const searchInput = document.getElementById('globalSearchInput');
+      searchInput.addEventListener('input', e => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+        const wrap = document.getElementById('searchBarWrap');
+        const expanded = wrap.classList.toggle('hidden');
+        document.getElementById('toggleSearchBtn').setAttribute('aria-expanded', String(!expanded));
+        if (!expanded) searchInput.focus();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        renderProducts();
+      });
+
+      document.getElementById('wishlistFilterBtn').addEventListener('click', () => {
+        state.wishlistOnly = !state.wishlistOnly;
+        state.scenario = null;
+        updateFilterUI();
+        renderProducts();
+        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const resetAll = () => {
+        state.category = 'all';
+        state.material = 'all';
+        state.scenario = null;
+        state.wishlistOnly = false;
+        state.search = '';
+        searchInput.value = '';
+        updateFilterUI();
+        renderProducts();
+      };
+      document.getElementById('resetAllFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const menu = document.getElementById('mobileMenu');
+        const hidden = menu.classList.toggle('hidden');
+        document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(!hidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('mobileMenu').classList.add('hidden');
+          document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartDrawerOverlay').addEventListener('click', e => {
+        if (e.target.id === 'cartDrawerOverlay') closeCart();
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        const hasCard = document.getElementById('giftCardCheckbox').checked;
+        const orderId = 'LS' + Math.floor(100000 + Math.random() * 900000);
+        state.cart = [];
+        saveCart();
+        renderCart();
+        closeCart();
+        showToast(`模擬訂單 ${orderId} 已成立${hasCard ? '（已備註附贈節氣茶卡）' : ''}！`);
+      });
+
+      document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal);
+      document.getElementById('productModal').addEventListener('click', e => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+      document.getElementById('closeInquiryModalBtn').addEventListener('click', closeInquiryModal);
+      document.getElementById('inquiryModal').addEventListener('click', e => {
+        if (e.target.id === 'inquiryModal') closeInquiryModal();
+      });
+
+      document.getElementById('inquiryForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('inqName').value.trim();
+        document.getElementById('inquiryForm').reset();
+        closeInquiryModal();
+        showToast(`感謝 ${name}，已收到您的預約洽詢！`);
+      });
+
+      // Escape key closes open dialogs
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        if (!document.getElementById('productModal').classList.contains('hidden')) closeProductModal();
+        else if (!document.getElementById('inquiryModal').classList.contains('hidden')) closeInquiryModal();
+        else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
+      });
+    });
+  </script>
+</body>
+</html>
