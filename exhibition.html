@@ -88,8 +88,8 @@
           </div>
 
           <div class="lg:col-span-7 grid grid-cols-12 gap-6 items-end">
-            <button type="button" onclick="openProductModal('p3')" class="col-span-7 text-left group cursor-pointer">
-              <div class="reveal-curtain overflow-hidden bg-ink">
+            <button type="button" onclick="openProductModal('p3')" data-cursor="view" class="col-span-7 text-left group cursor-pointer">
+              <div class="reveal-curtain relative overflow-hidden bg-ink" data-water-shader>
                 <img src="./images/p3.jpg" alt="林知遠・山霧老岩泥側把壺 130ml" class="w-full h-auto aspect-[3/4] object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
               </div>
               <div class="mt-4 flex items-baseline justify-between gap-2">
@@ -336,6 +336,8 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

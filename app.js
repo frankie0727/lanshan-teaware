@@ -515,9 +515,13 @@ function openProductModal(id) {
   const mediaHtml = p.videoUrl
     ? `<video src="${p.videoUrl}" poster="${p.img}" autoplay loop muted playsinline class="w-full h-full object-cover aspect-square"></video>`
     : `<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />`;
+  const model3dToggle = p.model3dUrl
+    ? `<button id="toggleModel3dBtn" type="button" class="absolute bottom-4 left-4 z-10 px-4 py-2 bg-plaster/90 backdrop-blur-sm border border-hairline text-xs tracking-[0.16em] text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer min-h-[40px]">切換 3D 賞器</button>`
+    : '';
   document.getElementById('productModalBody').innerHTML = `
-    <div class="bg-plasterDeep">
+    <div id="modalMediaSlot" class="relative bg-plasterDeep">
       ${mediaHtml}
+      ${model3dToggle}
     </div>
     <div class="p-8 sm:p-10 flex flex-col justify-between space-y-6">
       <div class="space-y-4">
@@ -555,6 +559,37 @@ function openProductModal(id) {
     </div>
   `;
   pauseSmoothScroll();
+  if (p.model3dUrl) {
+    const toggleBtn = document.getElementById('toggleModel3dBtn');
+    const slot = document.getElementById('modalMediaSlot');
+    let showing3d = false;
+    toggleBtn?.addEventListener('click', () => {
+      showing3d = !showing3d;
+      if (showing3d) {
+        slot.querySelector('img, video')?.classList.add('hidden');
+        if (!slot.querySelector('model-viewer')) {
+          const mv = document.createElement('model-viewer');
+          mv.setAttribute('src', p.model3dUrl);
+          mv.setAttribute('alt', `${p.name} 3D 模型`);
+          mv.setAttribute('camera-controls', '');
+          mv.setAttribute('auto-rotate', '');
+          mv.setAttribute('shadow-intensity', '0.8');
+          mv.setAttribute('environment-image', 'neutral');
+          mv.setAttribute('ar', '');
+          mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+          mv.className = 'w-full h-full aspect-square bg-plasterDeep block';
+          slot.prepend(mv);
+        } else {
+          slot.querySelector('model-viewer').classList.remove('hidden');
+        }
+        toggleBtn.textContent = '返回平面影像';
+      } else {
+        slot.querySelector('model-viewer')?.classList.add('hidden');
+        slot.querySelector('img, video')?.classList.remove('hidden');
+        toggleBtn.textContent = '切換 3D 賞器';
+      }
+    });
+  }
   document.getElementById('productModal').classList.remove('hidden');
   document.getElementById('closeProductModalBtn').focus();
 }
@@ -1245,6 +1280,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLenisAndGSAP();
   initHorizontalShowcase();
   initVesselSequenceCanvas();
+  initExhibitionWaterShader();
   initCustomCursor();
   initFloatingFilterPill();
 });
@@ -1485,6 +1521,117 @@ function bindMaterialCompareSlider() {
   range.addEventListener('input', e => update(e.target.value));
   range.addEventListener('change', e => update(e.target.value));
   update(range.value);
+}
+
+function initExhibitionWaterShader() {
+  const wrap = document.querySelector('[data-water-shader]');
+  const img = wrap?.querySelector('img');
+  if (!wrap || !img || typeof THREE === 'undefined') return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const lowCores = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+  if (reduced || !canHover || lowCores) return;
+
+  const setup = () => {
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
+    } catch (e) {
+      return;
+    }
+    const canvas = renderer.domElement;
+    canvas.className = 'absolute inset-0 w-full h-full pointer-events-none opacity-0 transition-opacity duration-500';
+    canvas.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(canvas);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const loader = new THREE.TextureLoader();
+    loader.load(img.currentSrc || img.src, texture => {
+      texture.minFilter = THREE.LinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+
+      const uniforms = {
+        uTexture: { value: texture },
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+        uHover: { value: 0 }
+      };
+
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uTexture;
+          uniform float uTime;
+          uniform vec2 uMouse;
+          uniform float uHover;
+          varying vec2 vUv;
+          void main() {
+            vec2 uv = vUv;
+            float dist = distance(uv, uMouse);
+            float ripple = sin(dist * 28.0 - uTime * 3.5) * exp(-dist * 5.0) * 0.008 * uHover;
+            vec2 displaced = clamp(uv + normalize(uv - uMouse + 0.0001) * ripple, 0.001, 0.999);
+            vec4 col = texture2D(uTexture, displaced);
+            col.rgb += vec3(0.03, 0.035, 0.03) * max(0.0, ripple * 45.0);
+            gl_FragColor = col;
+          }
+        `
+      });
+
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+      scene.add(mesh);
+
+      const resize = () => {
+        const rect = wrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        renderer.setSize(Math.max(100, Math.round(rect.width * dpr)), Math.max(100, Math.round(rect.height * dpr)), false);
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      let targetHover = 0;
+      let rafId = null;
+      const clock = new THREE.Clock();
+
+      const animate = () => {
+        uniforms.uTime.value = clock.getElapsedTime();
+        uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.06;
+        renderer.render(scene, camera);
+        if (uniforms.uHover.value > 0.005 || targetHover > 0) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          canvas.classList.add('opacity-0');
+          rafId = null;
+        }
+      };
+
+      wrap.addEventListener('pointermove', e => {
+        const rect = wrap.getBoundingClientRect();
+        uniforms.uMouse.value.set(
+          (e.clientX - rect.left) / rect.width,
+          1.0 - (e.clientY - rect.top) / rect.height
+        );
+        targetHover = 1;
+        canvas.classList.remove('opacity-0');
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }, { passive: true });
+
+      wrap.addEventListener('pointerleave', () => {
+        targetHover = 0;
+      });
+    });
+  };
+
+  if (img.complete) setup();
+  else img.addEventListener('load', setup, { once: true });
 }
 
 function initFloatingFilterPill() {

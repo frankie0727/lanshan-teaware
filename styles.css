@@ -327,3 +327,32 @@ header:not(.is-scrolled) {
   letter-spacing: 0.05em;
   pointer-events: none;
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 0.35s var(--ease-arch) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 0.45s var(--ease-arch) both;
+}
+
+@keyframes vtFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vtFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
