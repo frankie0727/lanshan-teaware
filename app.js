@@ -329,7 +329,7 @@ function renderProducts() {
     return `
       <article class="${pat.span} ${pat.offset} group">
         <div class="reveal-curtain relative ${pat.aspect} bg-plasterDeep overflow-hidden">
-          <button type="button" onclick="openProductModal('${p.id}')" data-cursor="view" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
+          <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
             <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
             ${p.img2 ? `<img src="${p.img2}" alt="${p.name} 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
           </button>
@@ -1282,7 +1282,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHorizontalShowcase();
   initVesselSequenceCanvas();
   initExhibitionWaterShader();
-  initCustomCursor();
   initFloatingFilterPill();
 });
 
@@ -1292,7 +1291,7 @@ function initThemeToggle() {
   const syncUI = () => {
     const isDark = root.classList.contains('theme-dark');
     if (btn) {
-      btn.textContent = isDark ? '日光' : '夜室';
+      btn.textContent = isDark ? '白色' : '深色';
       btn.setAttribute('aria-pressed', String(isDark));
     }
   };
@@ -1301,58 +1300,6 @@ function initThemeToggle() {
     const isDark = root.classList.toggle('theme-dark');
     try { localStorage.setItem('lanshan_theme', isDark ? 'dark' : 'light'); } catch (e) {}
     syncUI();
-  });
-}
-
-function initCustomCursor() {
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!canHover || reduced) return;
-
-  const cursor = document.createElement('div');
-  cursor.id = 'customCursor';
-  cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<span>賞器</span>';
-  document.body.appendChild(cursor);
-
-  let targetX = -100, targetY = -100;
-  let currentX = -100, currentY = -100;
-  let rafId = null;
-
-  const tick = () => {
-    currentX += (targetX - currentX) * 0.15;
-    currentY += (targetY - currentY) * 0.15;
-    cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-    if (Math.abs(targetX - currentX) > 0.15 || Math.abs(targetY - currentY) > 0.15) {
-      rafId = requestAnimationFrame(tick);
-    } else {
-      rafId = null;
-    }
-  };
-
-  window.addEventListener('mousemove', e => {
-    targetX = e.clientX;
-    targetY = e.clientY;
-    if (!cursor.classList.contains('is-active')) cursor.classList.add('is-active');
-    if (!rafId) rafId = requestAnimationFrame(tick);
-  }, { passive: true });
-
-  document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
-
-  document.addEventListener('mouseover', e => {
-    const viewTarget = e.target.closest('[data-cursor="view"]');
-    if (viewTarget) {
-      cursor.classList.remove('is-link');
-      cursor.classList.add('is-view');
-      return;
-    }
-    const linkTarget = e.target.closest('a, button, select, label');
-    if (linkTarget) {
-      cursor.classList.remove('is-view');
-      cursor.classList.add('is-link');
-      return;
-    }
-    cursor.classList.remove('is-view', 'is-link');
   });
 }
 

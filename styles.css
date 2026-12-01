@@ -1,16 +1,16 @@
 :root {
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
-  --rgb-plaster: 244 241 234;
-  --rgb-plaster-deep: 234 229 220;
+  --rgb-plaster: 255 255 255;
+  --rgb-plaster-deep: 245 244 240;
   --rgb-obsidian: 24 24 22;
   --rgb-ink: 28 28 26;
   --rgb-stone: 79 77 71;
   --rgb-stone-light: 94 91 84;
   --rgb-celadon: 61 79 69;
   --rgb-clay: 140 88 67;
-  --color-plaster: #F4F1EA;
-  --color-plaster-deep: #EAE5DC;
+  --color-plaster: #FFFFFF;
+  --color-plaster-deep: #F5F4F0;
   --color-obsidian: #181816;
   --color-ink: #1C1C1A;
   --color-stone: #4F4D47;
@@ -238,8 +238,7 @@ header:not(.is-scrolled) {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #introCurtain,
-  #customCursor { display: none !important; }
+  #introCurtain { display: none !important; }
   .hero-img-zoom,
   .reveal-fade,
   .reveal-curtain,
@@ -254,72 +253,6 @@ header:not(.is-scrolled) {
 
 #freeShippingBar {
   transition: width 0.5s var(--ease-arch), background-color 0.4s ease;
-}
-
-#customCursor {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  #customCursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
-    margin-top: -5px;
-    border-radius: 9999px;
-    background-color: rgba(28, 28, 26, 0.55);
-    pointer-events: none;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: width 0.28s var(--ease-arch), height 0.28s var(--ease-arch), margin 0.28s var(--ease-arch), background-color 0.28s ease, border-color 0.28s ease, opacity 0.25s ease;
-    will-change: transform;
-  }
-  #customCursor.is-active {
-    opacity: 1;
-  }
-  #customCursor span {
-    font-family: "Noto Serif TC", Georgia, serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--color-plaster);
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.2s ease, transform 0.25s var(--ease-arch);
-    white-space: nowrap;
-  }
-  #customCursor.is-link {
-    width: 28px;
-    height: 28px;
-    margin-left: -14px;
-    margin-top: -14px;
-    background-color: transparent;
-    border: 1px solid rgba(28, 28, 26, 0.55);
-  }
-  html.theme-dark #customCursor {
-    background-color: rgba(240, 236, 227, 0.65);
-  }
-  html.theme-dark #customCursor.is-link {
-    background-color: transparent;
-    border-color: rgba(240, 236, 227, 0.65);
-  }
-  #customCursor.is-view {
-    width: 64px;
-    height: 64px;
-    margin-left: -32px;
-    margin-top: -32px;
-    background-color: rgba(61, 79, 69, 0.92);
-    border: 1px solid rgba(244, 241, 234, 0.25);
-  }
-  #customCursor.is-view span {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
 #floatingFilterPill {
