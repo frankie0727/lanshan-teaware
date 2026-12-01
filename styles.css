@@ -199,7 +199,8 @@ header:not(.is-scrolled) {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #introCurtain { display: none; }
+  #introCurtain,
+  #customCursor { display: none !important; }
   .hero-img-zoom,
   .reveal-fade,
   .reveal-curtain,
@@ -210,4 +211,81 @@ header:not(.is-scrolled) {
     opacity: 1 !important;
     clip-path: none !important;
   }
+}
+
+#freeShippingBar {
+  transition: width 0.5s var(--ease-arch), background-color 0.4s ease;
+}
+
+#customCursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #customCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    margin-top: -5px;
+    border-radius: 9999px;
+    background-color: rgba(28, 28, 26, 0.55);
+    pointer-events: none;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: width 0.28s var(--ease-arch), height 0.28s var(--ease-arch), margin 0.28s var(--ease-arch), background-color 0.28s ease, border-color 0.28s ease, opacity 0.25s ease;
+    will-change: transform;
+  }
+  #customCursor.is-active {
+    opacity: 1;
+  }
+  #customCursor span {
+    font-family: "Noto Serif TC", Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--color-plaster);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.2s ease, transform 0.25s var(--ease-arch);
+    white-space: nowrap;
+  }
+  #customCursor.is-link {
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    background-color: transparent;
+    border: 1px solid rgba(28, 28, 26, 0.55);
+  }
+  #customCursor.is-view {
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    margin-top: -32px;
+    background-color: rgba(61, 79, 69, 0.92);
+    border: 1px solid rgba(244, 241, 234, 0.25);
+  }
+  #customCursor.is-view span {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#floatingFilterPill {
+  transition: opacity 0.35s var(--ease-arch), transform 0.35s var(--ease-arch);
+}
+#floatingFilterPill.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+}
+#floatingFilterPill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
 }

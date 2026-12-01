@@ -12,6 +12,7 @@ let PRODUCTS = [
     status: 'in_stock',
     scenarios: ['beginner', 'solo', 'gift'],
     img: './images/p1.jpg',
+    img2: './images/tea_01.jpg',
     teaPairing: '高山烏龍、文山包種、白茶',
     brewSpecs: { dose: '5g', temp: '92°C', time: '首泡 45 秒' },
     teaCard: '蓋碗口徑微撇不燙手，釉面細密開片隨茶湯浸潤呈現金絲質感。',
@@ -30,6 +31,7 @@ let PRODUCTS = [
     status: 'in_stock',
     scenarios: ['gongfu', 'solo'],
     img: './images/p2.jpg',
+    img2: './images/tea_02.jpg',
     teaPairing: '鐵觀音、凍頂烏龍、鳳凰單叢',
     brewSpecs: { dose: '6g', temp: '95°C', time: '7 秒斷水' },
     teaCard: '高收縮率朱泥結晶度高，聚熱逼香效果極佳，適合快沖節奏。',
@@ -48,6 +50,7 @@ let PRODUCTS = [
     status: 'inquiry',
     scenarios: ['gongfu', 'gift'],
     img: './images/p3.jpg',
+    img2: './images/tea_03.jpg',
     teaPairing: '熟普洱、陳年老茶、炭焙烏龍',
     brewSpecs: { dose: '7g', temp: '98°C', time: '首泡 50 秒' },
     teaCard: '富含天然岩礦氣孔，能柔化水質、吸附雜味，使茶湯轉為醇厚甘甜。',
@@ -66,6 +69,7 @@ let PRODUCTS = [
     status: 'in_stock',
     scenarios: ['beginner', 'gift'],
     img: './images/p4.jpg',
+    img2: './images/tea_04.jpg',
     teaPairing: '全茶類適用・觀湯色首選',
     brewSpecs: { dose: '公道 220ml', temp: '耐熱 150°C', time: '雙杯 50ml×2' },
     teaCard: '鷹嘴設計斷水乾脆，直紋光影能清晰欣賞琥珀與金黃茶湯。',
@@ -84,6 +88,7 @@ let PRODUCTS = [
     status: 'in_stock',
     scenarios: ['beginner', 'solo', 'gift'],
     img: './images/p5.jpg',
+    img2: './images/tea_05.jpg',
     teaPairing: '適用各式 100–200ml 茶壺與蓋碗',
     brewSpecs: { dose: '28×16cm', temp: '免接排水', time: '附壺承＋茶則' },
     teaCard: '免接排水管，一條茶巾即可完成簡潔乾泡茶席。',
@@ -102,6 +107,7 @@ let PRODUCTS = [
     status: 'in_stock',
     scenarios: ['beginner', 'gift'],
     img: './images/p6.jpg',
+    img2: './images/tea_06.jpg',
     teaPairing: '全茶類通用・送禮與自用首選',
     brewSpecs: { dose: '4件完整組', temp: '90–95°C', time: '附贈茶卡手冊' },
     teaCard: '附贈冬季〈茶卡手冊〉與防撞松木禮盒，開箱即可擺出完整中式工夫茶席。',
@@ -289,8 +295,9 @@ function renderProducts() {
     return `
       <article class="${pat.span} ${pat.offset} group">
         <div class="reveal-curtain relative ${pat.aspect} bg-plasterDeep overflow-hidden">
-          <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
+          <button type="button" onclick="openProductModal('${p.id}')" data-cursor="view" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
             <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
+            ${p.img2 ? `<img src="${p.img2}" alt="${p.name} 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
           </button>
           <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-11 h-11 bg-plaster/90 backdrop-blur-sm flex items-center justify-center ${wishBtnVisibility} transition-opacity duration-300 cursor-pointer">
             <svg class="w-4 h-4 ${isWished ? 'text-clay fill-current' : 'text-ink'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -327,6 +334,11 @@ function updateFilterUI() {
     const active = btn.dataset.cat === state.category;
     btn.setAttribute('aria-pressed', String(active));
     btn.className = `cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+  });
+  document.querySelectorAll('.float-cat-btn').forEach(btn => {
+    const active = btn.dataset.floatCat === state.category;
+    btn.setAttribute('aria-pressed', String(active));
+    btn.className = `float-cat-btn px-3 py-2 cursor-pointer transition-colors ${active ? 'bg-ink text-plaster' : 'text-stone hover:text-ink'}`;
   });
   document.querySelectorAll('.scenario-btn').forEach(btn => {
     const active = btn.dataset.scenario === state.scenario;
@@ -449,7 +461,7 @@ function renderCart() {
   if (subtotalEl) subtotalEl.textContent = formatCurrency(subtotal);
   const pct = Math.min(100, Math.round((subtotal / 3000) * 100));
   if (freeBar) freeBar.style.width = pct + '%';
-  if (freeText) freeText.textContent = subtotal >= 3000 ? '已達標！享台灣本島免運宅配' : `再選購 ${formatCurrency(3000 - subtotal)} 即享免運`;
+  if (freeText) freeText.textContent = subtotal >= 3000 ? '已達免運門檻・附專屬防撞茶盒' : `再添購 ${formatCurrency(3000 - subtotal)} 即可享安心木箱免運包裝`;
 }
 
 function changeModalQty(delta) {
@@ -1167,4 +1179,94 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (!document.getElementById('inquiryModal').classList.contains('hidden')) closeInquiryModal();
     else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
   });
+
+  initCustomCursor();
+  initFloatingFilterPill();
 });
+
+function initCustomCursor() {
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!canHover || reduced) return;
+
+  const cursor = document.createElement('div');
+  cursor.id = 'customCursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML = '<span>賞器</span>';
+  document.body.appendChild(cursor);
+
+  let targetX = -100, targetY = -100;
+  let currentX = -100, currentY = -100;
+  let rafId = null;
+
+  const tick = () => {
+    currentX += (targetX - currentX) * 0.15;
+    currentY += (targetY - currentY) * 0.15;
+    cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    if (Math.abs(targetX - currentX) > 0.15 || Math.abs(targetY - currentY) > 0.15) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  };
+
+  window.addEventListener('mousemove', e => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!cursor.classList.contains('is-active')) cursor.classList.add('is-active');
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
+
+  document.addEventListener('mouseover', e => {
+    const viewTarget = e.target.closest('[data-cursor="view"]');
+    if (viewTarget) {
+      cursor.classList.remove('is-link');
+      cursor.classList.add('is-view');
+      return;
+    }
+    const linkTarget = e.target.closest('a, button, select, label');
+    if (linkTarget) {
+      cursor.classList.remove('is-view');
+      cursor.classList.add('is-link');
+      return;
+    }
+    cursor.classList.remove('is-view', 'is-link');
+  });
+}
+
+function initFloatingFilterPill() {
+  const pill = document.getElementById('floatingFilterPill');
+  const section = document.getElementById('collection');
+  if (!pill || !section) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollToCollection = () => {
+    const y = Math.max(0, section.offsetTop - 20);
+    window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  const togglePill = () => {
+    if (window.scrollY > 300) {
+      pill.classList.remove('is-hidden');
+      pill.classList.add('is-visible');
+    } else {
+      pill.classList.add('is-hidden');
+      pill.classList.remove('is-visible');
+    }
+  };
+  window.addEventListener('scroll', togglePill, { passive: true });
+  togglePill();
+
+  pill.querySelectorAll('.float-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.category = btn.dataset.floatCat;
+      updateFilterUI();
+      renderProducts();
+      scrollToCollection();
+    });
+  });
+
+  document.getElementById('floatTopBtn')?.addEventListener('click', scrollToCollection);
+}
