@@ -545,10 +545,7 @@
     </div>
     <div class="max-w-[1400px] mx-auto px-6 md:px-12 mt-16 pt-6 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-xs tracking-[0.16em] text-stoneLight">
       <span>© 2026 LANSHAN ATELIER. ALL RIGHTS RESERVED.</span>
-      <div class="flex items-center gap-6">
-        <span>TAIPEI · KYOTO</span>
-        <button type="button" onclick="openAdminModal()" class="hover:text-ink transition-colors cursor-pointer underline underline-offset-4">商品管理</button>
-      </div>
+      <span>TAIPEI · KYOTO</span>
     </div>
   </footer>
 
@@ -633,7 +630,7 @@
           <div class="text-[11px] tracking-[0.22em] text-celadon uppercase">Atelier Catalog Admin · GitHub API</div>
           <h3 class="font-editorial text-xl sm:text-2xl font-normal text-ink mt-0.5">嵐山器室・商品上架管理後台</h3>
         </div>
-        <button id="closeAdminModalBtn" type="button" aria-label="關閉管理後台" class="w-11 h-11 flex items-center justify-center text-stone hover:text-ink cursor-pointer">
+        <button id="closeAdminModalBtn" type="button" onclick="closeAdminModal()" aria-label="關閉管理後台" class="w-11 h-11 flex items-center justify-center text-stone hover:text-ink cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
         </button>
       </div>
@@ -1172,85 +1169,6 @@
       saveWishlist();
       updateFilterUI();
       renderProducts();
-      loadRemoteCatalog();
-      if (location.hash === '#admin') openAdminModal();
-
-      document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminModal);
-      document.getElementById('adminModal').addEventListener('click', e => {
-        if (e.target.id === 'adminModal') closeAdminModal();
-      });
-      document.getElementById('ghTestConnBtn').addEventListener('click', testGitHubAndSync);
-      document.getElementById('ghClearConfigBtn').addEventListener('click', () => {
-        try {
-          localStorage.removeItem('lanshan_gh_token');
-          localStorage.removeItem('lanshan_gh_repo');
-          localStorage.removeItem('lanshan_gh_branch');
-        } catch (e) {}
-        document.getElementById('ghTokenInput').value = '';
-        document.getElementById('ghConnStatus').textContent = '已清除本機憑證';
-        showToast('已清除本機儲存的 GitHub 設定');
-      });
-      document.getElementById('adminNewProdBtn').addEventListener('click', resetAdminForm);
-      document.getElementById('admImgFile').addEventListener('change', async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        try {
-          const dataUrl = await compressImageFile(file, 1000);
-          adminState.pendingImageBase64 = dataUrl;
-          const prev = document.getElementById('admImgPreview');
-          prev.src = dataUrl;
-          prev.classList.remove('hidden');
-          showToast('圖片已壓縮就緒');
-        } catch (err) {
-          showToast('圖片讀取失敗');
-        }
-      });
-      document.getElementById('adminProductForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const name = document.getElementById('admName').value.trim();
-        const existing = adminState.editingId ? PRODUCTS.find(x => x.id === adminState.editingId) : null;
-        const urlInput = document.getElementById('admImgUrl').value.trim();
-        const imgVal = adminState.pendingImageBase64 || urlInput || (existing ? existing.img : '');
-        if (!imgVal) {
-          showToast('請上傳商品圖片或填寫圖片網址');
-          return;
-        }
-        const scenarios = Array.from(document.querySelectorAll('input[name="admScenario"]:checked')).map(cb => cb.value);
-        const item = {
-          id: existing ? existing.id : 'p' + Date.now().toString(36),
-          name,
-          subtitle: document.getElementById('admSubtitle').value.trim() || '嵐山選品・當代茶器',
-          category: document.getElementById('admCategory').value,
-          material: document.getElementById('admMaterial').value.trim(),
-          craft: document.getElementById('admCraft').value.trim() || '手工製作',
-          artisan: document.getElementById('admArtisan').value.trim() || '嵐山選品',
-          ml: Number(document.getElementById('admMl').value) || 0,
-          price: Number(document.getElementById('admPrice').value) || 0,
-          status: document.getElementById('admStatus').value,
-          scenarios: scenarios.length ? scenarios : ['beginner'],
-          img: imgVal,
-          teaPairing: document.getElementById('admPairing').value.trim() || '全茶類適用',
-          brewSpecs: {
-            dose: document.getElementById('admDose').value.trim() || '5g',
-            temp: document.getElementById('admTemp').value.trim() || '92°C',
-            time: document.getElementById('admTime').value.trim() || '45 秒'
-          },
-          teaCard: document.getElementById('admTeaCard').value.trim() || '隨器附贈專屬沖泡茶卡。',
-          desc: document.getElementById('admDesc').value.trim() || '經試水斷水檢驗之當代茶席器物。'
-        };
-        if (existing) {
-          const idx = PRODUCTS.findIndex(x => x.id === existing.id);
-          PRODUCTS[idx] = item;
-          showToast(`已更新「${item.name}」（請點擊發佈同步至 GitHub）`);
-        } else {
-          PRODUCTS.unshift(item);
-          showToast(`已暫存新商品「${item.name}」（請點擊發佈同步至 GitHub）`);
-        }
-        renderAdminProductList();
-        renderProducts();
-        resetAdminForm();
-      });
-      document.getElementById('ghPublishBtn').addEventListener('click', publishCatalogToGitHub);
     }
 
     function addToCart(id, qty = 1) {
@@ -1551,6 +1469,9 @@
 
     function closeAdminModal() {
       document.getElementById('adminModal').classList.add('hidden');
+      if (location.hash === '#admin' && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
       if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
     }
 
@@ -1825,6 +1746,94 @@
       onScroll();
 
       renderProducts();
+      loadRemoteCatalog();
+      if (location.hash === '#admin') openAdminModal();
+
+      document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminModal);
+      document.getElementById('adminModal').addEventListener('click', e => {
+        if (e.target.id === 'adminModal') closeAdminModal();
+      });
+      document.getElementById('ghTestConnBtn').addEventListener('click', testGitHubAndSync);
+      document.getElementById('ghClearConfigBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem('lanshan_gh_token');
+          localStorage.removeItem('lanshan_gh_repo');
+          localStorage.removeItem('lanshan_gh_branch');
+        } catch (e) {}
+        document.getElementById('ghTokenInput').value = '';
+        document.getElementById('ghConnStatus').textContent = '已清除本機憑證';
+        showToast('已清除本機儲存的 GitHub 設定');
+      });
+      document.getElementById('adminNewProdBtn').addEventListener('click', resetAdminForm);
+      document.getElementById('admImgFile').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 1000);
+          adminState.pendingImageBase64 = dataUrl;
+          const prev = document.getElementById('admImgPreview');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+          showToast('圖片已壓縮就緒');
+        } catch (err) {
+          showToast('圖片讀取失敗');
+        }
+      });
+      document.getElementById('adminProductForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('admName').value.trim();
+        const existing = adminState.editingId ? PRODUCTS.find(x => x.id === adminState.editingId) : null;
+        const urlInput = document.getElementById('admImgUrl').value.trim();
+        const imgVal = adminState.pendingImageBase64 || urlInput || (existing ? existing.img : '');
+        if (!imgVal) {
+          showToast('請上傳商品圖片或填寫圖片網址');
+          return;
+        }
+        const scenarios = Array.from(document.querySelectorAll('input[name="admScenario"]:checked')).map(cb => cb.value);
+        const item = {
+          id: existing ? existing.id : 'p' + Date.now().toString(36),
+          name,
+          subtitle: document.getElementById('admSubtitle').value.trim() || '嵐山選品・當代茶器',
+          category: document.getElementById('admCategory').value,
+          material: document.getElementById('admMaterial').value.trim(),
+          craft: document.getElementById('admCraft').value.trim() || '手工製作',
+          artisan: document.getElementById('admArtisan').value.trim() || '嵐山選品',
+          ml: Number(document.getElementById('admMl').value) || 0,
+          price: Number(document.getElementById('admPrice').value) || 0,
+          status: document.getElementById('admStatus').value,
+          scenarios: scenarios.length ? scenarios : ['beginner'],
+          img: imgVal,
+          teaPairing: document.getElementById('admPairing').value.trim() || '全茶類適用',
+          brewSpecs: {
+            dose: document.getElementById('admDose').value.trim() || '5g',
+            temp: document.getElementById('admTemp').value.trim() || '92°C',
+            time: document.getElementById('admTime').value.trim() || '45 秒'
+          },
+          teaCard: document.getElementById('admTeaCard').value.trim() || '隨器附贈專屬沖泡茶卡。',
+          desc: document.getElementById('admDesc').value.trim() || '經試水斷水檢驗之當代茶席器物。'
+        };
+        if (existing) {
+          const idx = PRODUCTS.findIndex(x => x.id === existing.id);
+          PRODUCTS[idx] = item;
+          showToast(`已更新「${item.name}」（請點擊發佈同步至 GitHub）`);
+        } else {
+          PRODUCTS.unshift(item);
+          showToast(`已暫存新商品「${item.name}」（請點擊發佈同步至 GitHub）`);
+        }
+        renderAdminProductList();
+        renderProducts();
+        resetAdminForm();
+      });
+      document.getElementById('ghPublishBtn').addEventListener('click', publishCatalogToGitHub);
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#admin') openAdminModal();
+      });
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdminModal();
+        }
+      });
       renderCart();
       renderGuide('celadon', false);
       updateFilterUI();
