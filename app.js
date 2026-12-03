@@ -1670,6 +1670,45 @@ function renderEditorialSections(sections) {
         </figure>
       `;
     }
+    if (sec.type === 'diptych') {
+      const leftSrc = normalizeMediaPath(sec.left?.src || '');
+      const rightSrc = normalizeMediaPath(sec.right?.src || '');
+      return `
+        <div class="my-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <figure class="space-y-2.5">
+            <div class="aspect-[4/3] bg-plasterDeep overflow-hidden border border-hairline">
+              <img src="${leftSrc}" alt="${escapeHtml(sec.left?.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.left?.caption || '')}</figcaption>
+          </figure>
+          <figure class="space-y-2.5">
+            <div class="aspect-[4/3] bg-plasterDeep overflow-hidden border border-hairline">
+              <img src="${rightSrc}" alt="${escapeHtml(sec.right?.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.right?.caption || '')}</figcaption>
+          </figure>
+        </div>
+      `;
+    }
+    if (sec.type === 'timelineNotes') {
+      return `
+        <aside class="my-14 space-y-8">
+          <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">${escapeHtml(sec.eyebrow || 'CHRONICLE')}</div>
+          <div class="relative pl-7 sm:pl-9 border-l border-hairline space-y-8">
+            ${(sec.milestones || []).map(m => `
+              <div class="relative space-y-1.5">
+                <span class="absolute -left-[33px] sm:-left-[41px] top-2 w-2 h-2 rounded-full bg-celadon ring-4 ring-plaster"></span>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="font-editorial text-lg text-ink font-medium">${escapeHtml(m.stage || '')}</span>
+                  <span class="font-editorial text-xs text-clay tracking-[0.1em]">${escapeHtml(m.subtitle || '')}</span>
+                </div>
+                <p class="text-sm text-stone leading-[1.95]">${escapeHtml(m.desc || '')}</p>
+              </div>
+            `).join('')}
+          </div>
+        </aside>
+      `;
+    }
     if (sec.type === 'magazineVisualSplit') {
       const leafSketch = `
         <svg class="w-12 h-12 text-celadon/80 shrink-0" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
