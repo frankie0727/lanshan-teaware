@@ -461,3 +461,98 @@ canvas {
   line-height: 1.95;
   color: var(--color-ink);
 }
+
+/* Interactive Homepage Architectural Enhancements */
+@keyframes heroScrollDrop {
+  0% { transform: translateY(-100%); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(280%); opacity: 0; }
+}
+
+.hero-scroll-drop {
+  animation: heroScrollDrop 2.8s var(--ease-arch) infinite;
+}
+
+.odo-value {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+  vertical-align: bottom;
+}
+
+.odo-col {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  position: relative;
+}
+
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.65s var(--ease-arch);
+  will-change: transform;
+}
+
+.odo-strip > span {
+  height: 1.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brew-spec-strip {
+  transform: translateY(101%);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-arch), opacity 0.35s ease;
+}
+
+article:hover .brew-spec-strip,
+article:focus-within .brew-spec-strip {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.brew-tick {
+  width: 1px;
+  height: 8px;
+  background-color: var(--color-hairline);
+  transform-origin: bottom center;
+  transition: height 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.brew-tick.is-major {
+  background-color: var(--color-stone-light);
+}
+
+.brew-tick.is-passed {
+  background-color: var(--color-celadon);
+}
+
+.brew-tick.is-cursor {
+  background-color: var(--color-ink);
+}
+
+#brewRulerWrap:focus-within {
+  outline: 2px solid var(--color-celadon);
+  outline-offset: 2px;
+}
+
+.realm-plate-img {
+  transition: opacity 0.38s var(--ease-arch), transform 0.75s var(--ease-arch);
+}
+
+.realm-plate-img.is-swapping {
+  opacity: 0.25;
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-drop { animation: none !important; }
+  .odo-strip,
+  .brew-spec-strip,
+  .brew-tick,
+  .realm-plate-img {
+    transition: none !important;
+  }
+}

@@ -1315,8 +1315,10 @@ document.addEventListener('DOMContentLoaded', () => {
   loadRemoteArticles();
   initThemeToggle();
   initLenisAndGSAP();
+  initHeroTeaRippleStage();
   initHorizontalShowcase();
   initVesselSequenceCanvas();
+  initCardMicroParallaxAndRealms();
   initExhibitionWaterShader();
   initFloatingFilterPill();
   initImageProtection();
@@ -1909,19 +1911,124 @@ function initVesselSequenceCanvas() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const fallbackSrc = canvas.dataset.fallback || './images/p1.jpg';
-  const secondarySrc = canvas.dataset.secondary || './images/tea_01.jpg';
-  let frames = [];
-  if (canvas.dataset.frames) {
-    try { frames = JSON.parse(canvas.dataset.frames); } catch (e) {}
+  const BENCH_PRESETS = {
+    p1: {
+      id: 'p1',
+      title: '懷汝天青開片蓋碗',
+      meta: '景德鎮手拉坯・宋式汝窯釉・145ml',
+      desc: '以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，隨熱水傾注與茶湯浸潤，細密開片逐漸浮現金絲光澤。',
+      temp: '92°C',
+      maxSec: 45,
+      pairing: '適配：高山烏龍、文山包種、白茶',
+      dryImg: './images/p1.jpg',
+      wetImg: './images/tea_01.jpg',
+      stages: [
+        { at: 0, swatch: 'rgba(218, 212, 190, 0.35)', name: '溫器清泉', note: '靜觀乾器天青釉面與微撇口沿比例，沸水溫碗醒胎。' },
+        { at: 0.35, swatch: 'rgba(214, 197, 134, 0.68)', name: '初舒蜜綠', note: '92°C 沿碗壁環注，清香型烏龍葉片舒展，花果氣上揚。' },
+        { at: 0.78, swatch: 'rgba(206, 174, 96, 0.92)', name: '金黃透亮', note: '45 秒茶湯飽滿透亮，三指執碗微傾，俐落斷水不燙手。' }
+      ]
+    },
+    p2: {
+      id: 'p2',
+      title: '小品圓潤朱泥水平壺',
+      meta: '宜興黃龍山原礦・全手工拍打・120ml',
+      desc: '高收縮率原礦朱泥結晶度高，聚熱逼香效果極佳。120ml 精巧腹徑專為一至二人工夫快沖節奏打造，出水圓潤如柱。',
+      temp: '95°C',
+      maxSec: 7,
+      pairing: '適配：鐵觀音、凍頂烏龍、鳳凰單叢',
+      dryImg: './images/p2.jpg',
+      wetImg: './images/tea_02.jpg',
+      stages: [
+        { at: 0, swatch: 'rgba(218, 212, 190, 0.35)', name: '溫壺聚熱', note: '細賞原礦朱泥溫潤橘紅肌理與水平壺嘴、壺把平衡比例。' },
+        { at: 0.35, swatch: 'rgba(212, 152, 82, 0.75)', name: '高溫逼香', note: '95°C 高沖注水並淋壺追熱，瞬間激發單叢與焙火烏龍山韻。' },
+        { at: 0.78, swatch: 'rgba(196, 122, 52, 0.95)', name: '琥珀金湯', note: '7 秒快沖即刻出湯，茶湯稠滑飽滿，收水乾脆不流口水。' }
+      ]
+    },
+    p3: {
+      id: 'p3',
+      title: '山霧老岩泥側把壺',
+      meta: '台灣天然岩礦・三次還原燒・130ml 孤品',
+      desc: '經三次高溫還原燒成，表面呈現如山岩雨後般深邃顆粒肌理。雙重氣孔結構能柔化水質、收攏老茶燥氣。',
+      temp: '98°C',
+      maxSec: 50,
+      pairing: '適配：熟普洱、陳年老茶、炭焙烏龍',
+      dryImg: './images/p3.jpg',
+      wetImg: './images/tea_03.jpg',
+      stages: [
+        { at: 0, swatch: 'rgba(218, 212, 190, 0.35)', name: '岩礦醒胎', note: '近觀三次還原燒天然岩礦斑點與符合人體工學的側把角度。' },
+        { at: 0.35, swatch: 'rgba(168, 92, 62, 0.78)', name: '氣孔柔水', note: '98°C 沸水直注，天然岩礦微孔修飾水質銳利感，茶氣沉穩。' },
+        { at: 0.78, swatch: 'rgba(124, 46, 32, 0.96)', name: '瑪瑙紅濃', note: '50 秒出湯色澤如紅酒瑪瑙，入口醇厚甘潤、喉底綿長回甘。' }
+      ]
+    },
+    p4: {
+      id: 'p4',
+      title: '直紋高硼矽公道杯組',
+      meta: '口吹耐熱玻璃・景德鎮薄胎白瓷雙杯・220ml',
+      desc: '茶席分茶勻湯的核心器皿。直紋光學折射能細膩放大茶湯濃淡層次，鷹嘴設計令每一巡分茶皆精準斷水。',
+      temp: '88°C',
+      maxSec: 30,
+      pairing: '適配：全茶類勻湯・東方美人・綠茶觀色',
+      dryImg: './images/p4.jpg',
+      wetImg: './images/tea_04.jpg',
+      stages: [
+        { at: 0, swatch: 'rgba(218, 212, 190, 0.35)', name: '澄明直紋', note: '口吹高硼矽耐熱玻璃輕盈透亮，搭配薄胎甜白瓷聞香小杯。' },
+        { at: 0.35, swatch: 'rgba(209, 178, 108, 0.72)', name: '光影觀湯', note: '茶湯傾入公道杯中均勻濃淡，直紋壁面折射出溫潤光柵。' },
+        { at: 0.78, swatch: 'rgba(198, 146, 74, 0.92)', name: '三巡勻分', note: '鷹嘴低斟分入雙白瓷杯，白胎襯托琥珀湯色，聚香不散。' }
+      ]
+    }
+  };
+
+  let activePreset = BENCH_PRESETS.p1;
+  let progress = 0;
+  let simRaf = null;
+  const imgCache = new Map();
+
+  const scrubRange = document.getElementById('brewScrubRange');
+  const rulerTicksWrap = document.getElementById('brewRulerTicks');
+  const tickEls = [];
+  const TICK_COUNT = 29;
+
+  if (rulerTicksWrap) {
+    rulerTicksWrap.innerHTML = '';
+    for (let i = 0; i < TICK_COUNT; i++) {
+      const span = document.createElement('span');
+      span.className = 'brew-tick' + (i % 7 === 0 ? ' is-major' : '');
+      rulerTicksWrap.appendChild(span);
+      tickEls.push(span);
+    }
   }
 
-  const images = [];
-  const sources = frames.length ? frames : [fallbackSrc, secondarySrc];
-  let progress = 0;
-  let loadedCount = 0;
+  const updateRulerFisheye = (normProgress, hoverNorm = null) => {
+    if (!tickEls.length) return;
+    const focusCenter = hoverNorm !== null ? hoverNorm : normProgress;
+    tickEls.forEach((el, idx) => {
+      const pos = idx / (TICK_COUNT - 1);
+      const dist = Math.abs(pos - focusCenter);
+      const influence = Math.max(0, 1 - dist / 0.18);
+      const baseH = idx % 7 === 0 ? 13 : 7;
+      const swellH = Math.round(baseH + influence * influence * 17);
+      el.style.height = `${swellH}px`;
+      el.classList.toggle('is-passed', pos <= normProgress + 0.005);
+      el.classList.toggle('is-cursor', Math.abs(pos - normProgress) < 0.022);
+    });
+  };
 
-  const drawCover = (img, alpha = 1) => {
+  const getCachedImage = src => {
+    if (imgCache.has(src)) return imgCache.get(src);
+    const img = new Image();
+    img.onload = () => render();
+    img.src = src;
+    imgCache.set(src, img);
+    return img;
+  };
+
+  Object.values(BENCH_PRESETS).forEach(p => {
+    getCachedImage(p.dryImg);
+    if (iOrWet(p)) getCachedImage(p.wetImg);
+  });
+  function iOrWet(p) { return p && p.wetImg; }
+
+  const drawCover = (img, alpha = 1, clipLeftRatio = 0) => {
     if (!img || !img.complete || !img.naturalWidth) return;
     const w = canvas.width;
     const h = canvas.height;
@@ -1938,13 +2045,48 @@ function initVesselSequenceCanvas() {
       dy = (h - dh) / 2;
     }
     ctx.save();
+    if (clipLeftRatio > 0) {
+      ctx.beginPath();
+      ctx.rect(0, 0, w * clipLeftRatio, h);
+      ctx.clip();
+    }
     ctx.globalAlpha = alpha;
     ctx.drawImage(img, dx, dy, dw, dh);
     ctx.restore();
   };
 
+  const updateTelemetryUI = () => {
+    const p = Math.min(1, Math.max(0, progress));
+    const sec = Math.round(p * activePreset.maxSec);
+    const secStr = String(sec).padStart(2, '0');
+
+    const timerEl = document.getElementById('benchTimerSec');
+    if (timerEl) timerEl.textContent = secStr;
+
+    const stageBadge = document.getElementById('benchStageBadge');
+    const stageLabel = p < 0.15 ? '乾器靜觀' : (p < 0.75 ? '注水浸潤' : '茶湯盈席');
+    if (stageBadge) stageBadge.textContent = `${String(Math.round(p * 100)).padStart(2, '0')}%・${stageLabel}`;
+
+    let activeStage = activePreset.stages[0];
+    for (const st of activePreset.stages) {
+      if (p >= st.at) activeStage = st;
+    }
+    const swatchEl = document.getElementById('benchLiquorSwatch');
+    const liquorNameEl = document.getElementById('benchLiquorName');
+    const noteEl = document.getElementById('benchStageNote');
+    if (swatchEl) swatchEl.style.backgroundColor = activeStage.swatch;
+    if (liquorNameEl) liquorNameEl.textContent = activeStage.name;
+    if (noteEl) noteEl.textContent = activeStage.note;
+
+    if (scrubRange && document.activeElement !== scrubRange) {
+      scrubRange.value = String(Math.round(p * 100));
+    }
+    updateRulerFisheye(p);
+  };
+
   const render = () => {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const targetW = Math.max(300, Math.round(rect.width * dpr));
     const targetH = Math.max(225, Math.round(rect.height * dpr));
@@ -1954,23 +2096,139 @@ function initVesselSequenceCanvas() {
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (frames.length > 1) {
-      const idx = Math.min(images.length - 1, Math.max(0, Math.round(progress * (images.length - 1))));
-      drawCover(images[idx] || images[0], 1);
-    } else {
-      drawCover(images[0], 1);
-      if (images[1]) drawCover(images[1], Math.min(1, Math.max(0, progress)));
+    const dryImg = getCachedImage(activePreset.dryImg);
+    const wetImg = getCachedImage(activePreset.wetImg);
+    const p = Math.min(1, Math.max(0, progress));
+
+    drawCover(dryImg, 1, 0);
+    if (p > 0.005) {
+      // Smooth hybrid wipe + atmospheric cross-dissolve
+      drawCover(wetImg, Math.min(1, p * 0.65), 0);
+      drawCover(wetImg, 1, p);
+
+      // Crisp architectural hairline cursor on the canvas
+      if (p > 0.02 && p < 0.98) {
+        const lineX = Math.round(canvas.width * p);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(244, 241, 234, 0.72)';
+        ctx.lineWidth = Math.max(1, dpr);
+        ctx.beginPath();
+        ctx.moveTo(lineX, 0);
+        ctx.lineTo(lineX, canvas.height);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
+    updateTelemetryUI();
   };
 
-  sources.forEach((src, i) => {
-    const img = new Image();
-    img.onload = () => {
-      loadedCount++;
-      if (i === 0 || loadedCount === sources.length) render();
+  const stopSimulation = () => {
+    if (simRaf) {
+      cancelAnimationFrame(simRaf);
+      simRaf = null;
+    }
+    const textEl = document.getElementById('simulateBrewText');
+    const iconEl = document.getElementById('simulateBrewIcon');
+    if (textEl) textEl.textContent = progress >= 0.98 ? '重新試沖' : '注水試沖';
+    if (iconEl) iconEl.textContent = '●';
+  };
+
+  const selectBenchPreset = id => {
+    const next = BENCH_PRESETS[id];
+    if (!next) return;
+    stopSimulation();
+    activePreset = next;
+    progress = 0;
+
+    document.querySelectorAll('.bench-vessel-tab').forEach(btn => {
+      const active = btn.dataset.benchId === id;
+      btn.setAttribute('aria-selected', String(active));
+      btn.className = active
+        ? 'bench-vessel-tab is-active px-3.5 py-2.5 border border-ink bg-ink text-plaster transition-colors cursor-pointer min-h-[44px]'
+        : 'bench-vessel-tab px-3.5 py-2.5 border border-hairline bg-plaster text-stone hover:text-ink transition-colors cursor-pointer min-h-[44px]';
+    });
+
+    const setTxt = (elId, txt) => {
+      const el = document.getElementById(elId);
+      if (el) el.textContent = txt;
     };
-    img.src = src;
-    images[i] = img;
+    setTxt('benchMeta', next.meta);
+    setTxt('benchTitle', next.title);
+    setTxt('benchDesc', next.desc);
+    setTxt('benchTemp', next.temp);
+    setTxt('benchPairingBadge', next.pairing);
+    setTxt('brewRulerMaxLabel', `茶湯出湯 (${next.maxSec}s)`);
+
+    const openBtn = document.getElementById('benchOpenCardBtn');
+    if (openBtn) openBtn.setAttribute('onclick', `openProductModal('${next.id}')`);
+
+    render();
+  };
+
+  document.querySelectorAll('.bench-vessel-tab').forEach((btn, idx, arr) => {
+    btn.addEventListener('click', () => selectBenchPreset(btn.dataset.benchId));
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const target = e.key === 'ArrowRight' ? arr[(idx + 1) % arr.length] : arr[(idx - 1 + arr.length) % arr.length];
+        target.focus();
+        selectBenchPreset(target.dataset.benchId);
+      }
+    });
+  });
+
+  if (scrubRange) {
+    const onRange = e => {
+      stopSimulation();
+      progress = Number(e.target.value) / 100;
+      render();
+    };
+    scrubRange.addEventListener('input', onRange);
+    scrubRange.addEventListener('change', onRange);
+    scrubRange.addEventListener('pointermove', e => {
+      const r = scrubRange.getBoundingClientRect();
+      if (r.width > 0) {
+        const hoverNorm = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        updateRulerFisheye(progress, hoverNorm);
+      }
+    });
+    scrubRange.addEventListener('pointerleave', () => updateRulerFisheye(progress, null));
+  }
+
+  document.getElementById('simulateBrewBtn')?.addEventListener('click', () => {
+    if (simRaf) {
+      stopSimulation();
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      progress = progress >= 0.95 ? 0 : 1;
+      render();
+      stopSimulation();
+      return;
+    }
+    const startVal = progress >= 0.96 ? 0 : progress;
+    const duration = 3400 * (1 - startVal);
+    const t0 = performance.now();
+    const textEl = document.getElementById('simulateBrewText');
+    const iconEl = document.getElementById('simulateBrewIcon');
+    if (textEl) textEl.textContent = '注水浸潤中・點擊暫停';
+    if (iconEl) iconEl.textContent = '◼';
+
+    const step = now => {
+      const elapsed = now - t0;
+      const raw = Math.min(1, elapsed / Math.max(300, duration));
+      const eased = 1 - Math.pow(1 - raw, 2.4);
+      progress = startVal + (1 - startVal) * eased;
+      render();
+      if (raw < 1) {
+        simRaf = requestAnimationFrame(step);
+      } else {
+        simRaf = null;
+        stopSimulation();
+      }
+    };
+    simRaf = requestAnimationFrame(step);
   });
 
   window.addEventListener('resize', render, { passive: true });
@@ -1979,12 +2237,14 @@ function initVesselSequenceCanvas() {
   if (!reduced && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     ScrollTrigger.create({
       trigger: canvas,
-      start: 'top 80%',
-      end: 'bottom 20%',
-      scrub: 0.5,
+      start: 'top 82%',
+      end: 'bottom 22%',
+      scrub: 0.6,
       onUpdate: self => {
-        progress = self.progress;
-        render();
+        if (!simRaf && !dragging) {
+          progress = self.progress * 0.88;
+          render();
+        }
       }
     });
   }
@@ -1993,6 +2253,7 @@ function initVesselSequenceCanvas() {
   let startX = 0;
   let startProgress = 0;
   canvas.addEventListener('pointerdown', e => {
+    stopSimulation();
     dragging = true;
     startX = e.clientX;
     startProgress = progress;
@@ -2000,13 +2261,427 @@ function initVesselSequenceCanvas() {
   });
   canvas.addEventListener('pointermove', e => {
     if (!dragging) return;
-    const delta = (e.clientX - startX) / Math.max(200, canvas.clientWidth * 0.7);
+    const delta = (e.clientX - startX) / Math.max(200, canvas.clientWidth * 0.75);
     progress = Math.min(1, Math.max(0, startProgress + delta));
     render();
   });
   const stopDrag = () => { dragging = false; };
   canvas.addEventListener('pointerup', stopDrag);
   canvas.addEventListener('pointercancel', stopDrag);
+
+  updateRulerFisheye(0);
+  render();
+}
+
+function setOdometerValue(el, newVal) {
+  if (!el) return;
+  const str = String(newVal);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    el.textContent = str;
+    return;
+  }
+  const prevCols = el.querySelectorAll('.odo-col');
+  if (prevCols.length !== str.length) {
+    el.innerHTML = str.split('').map(ch => {
+      if (!/\d/.test(ch)) return `<span>${ch}</span>`;
+      const digits = Array.from({ length: 10 }, (_, d) => `<span>${d}</span>`).join('');
+      return `<span class="odo-col"><span class="odo-strip" style="transform:translateY(-${Number(ch) * 10}%)">${digits}</span></span>`;
+    }).join('');
+    return;
+  }
+  str.split('').forEach((ch, idx) => {
+    const strip = prevCols[idx]?.querySelector('.odo-strip');
+    if (strip && /\d/.test(ch)) {
+      strip.style.transform = `translateY(-${Number(ch) * 10}%)`;
+    }
+  });
+}
+
+function initHeroTeaRippleStage() {
+  const stage = document.getElementById('heroRippleStage');
+  const baseImg = document.getElementById('heroBaseImg');
+  const crossImg = document.getElementById('heroCrossImg');
+  if (!stage || !baseImg) return;
+
+  const HERO_SEATS = [
+    {
+      productId: 'p1',
+      eyebrow: '冬至茶席策展・壹席 晨霧清香',
+      note: '宋式天青釉色溫潤不吸香，145ml 微撇口沿讓清香型高山烏龍與白茶的花果氣息如實舒展。',
+      temp: 92,
+      ml: 145,
+      time: '首泡 45 秒',
+      cta: '賞析此器：懷汝天青蓋碗',
+      img: './images/hero.jpg'
+    },
+    {
+      productId: 'p2',
+      eyebrow: '冬至茶席策展・貳席 午焙逼香',
+      note: '宜興黃龍山原礦朱泥高收縮結晶，120ml 小品腹徑聚熱迅捷，專為鐵觀音與鳳凰單叢快沖而生。',
+      temp: 95,
+      ml: 120,
+      time: '7 秒斷水',
+      cta: '賞析此器：小品圓潤朱泥水平壺',
+      img: './images/tea_02.jpg'
+    },
+    {
+      productId: 'p3',
+      eyebrow: '冬至茶席策展・叁席 冬夜醇厚',
+      note: '台灣天然岩礦經三次還原燒成，豐富微細氣孔柔化水質，將熟普洱與陳年老茶轉化得甘潤綿長。',
+      temp: 98,
+      ml: 130,
+      time: '首泡 50 秒',
+      cta: '賞析此器：山霧老岩泥側把壺',
+      img: './images/tea_03.jpg'
+    }
+  ];
+
+  const odoTemp = document.getElementById('heroOdoTemp');
+  const odoMl = document.getElementById('heroOdoMl');
+  setOdometerValue(odoTemp, 92);
+  setOdometerValue(odoMl, 145);
+
+  let currentSeatIdx = 0;
+  let webglTransitionFn = null;
+
+  const applySeatUI = (idx, rippleUv = { x: 0.5, y: 0.45 }) => {
+    const seat = HERO_SEATS[idx];
+    if (!seat) return;
+    currentSeatIdx = idx;
+
+    document.querySelectorAll('.hero-seat-btn').forEach((btn, i) => {
+      const active = i === idx;
+      btn.setAttribute('aria-selected', String(active));
+      btn.classList.toggle('is-active', active);
+      btn.className = active
+        ? `hero-seat-btn is-active text-left py-3.5 ${i === 0 ? 'sm:pr-6' : i === 1 ? 'sm:px-6' : 'sm:pl-6'} border-t-2 border-plaster/85 transition-all cursor-pointer min-h-[48px] group`
+        : `hero-seat-btn text-left py-3.5 ${i === 0 ? 'sm:pr-6' : i === 1 ? 'sm:px-6' : 'sm:pl-6'} border-t border-plaster/20 hover:border-plaster/50 transition-all cursor-pointer min-h-[48px] group`;
+    });
+
+    const eyebrowEl = document.getElementById('heroEyebrow');
+    const noteEl = document.getElementById('heroDynamicNote');
+    const timeEl = document.getElementById('heroSpecTime');
+    const modalBtn = document.getElementById('heroModalBtn');
+
+    if (eyebrowEl) eyebrowEl.textContent = seat.eyebrow;
+    if (noteEl) {
+      noteEl.style.opacity = '0.35';
+      setTimeout(() => {
+        noteEl.textContent = seat.note;
+        noteEl.style.opacity = '1';
+      }, 140);
+    }
+    setOdometerValue(odoTemp, seat.temp);
+    setOdometerValue(odoMl, seat.ml);
+    if (timeEl) timeEl.textContent = seat.time;
+    if (modalBtn) {
+      modalBtn.textContent = seat.cta;
+      modalBtn.setAttribute('onclick', `openProductModal('${seat.productId}')`);
+    }
+
+    if (webglTransitionFn) {
+      webglTransitionFn(seat.img, rippleUv);
+    } else if (crossImg) {
+      crossImg.src = seat.img;
+      crossImg.style.opacity = '0.85';
+      setTimeout(() => {
+        baseImg.src = seat.img;
+        crossImg.style.opacity = '0';
+      }, 650);
+    }
+  };
+
+  const seatBtns = Array.from(document.querySelectorAll('.hero-seat-btn'));
+  seatBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      if (idx !== currentSeatIdx) {
+        applySeatUI(idx, { x: 0.2 + idx * 0.3, y: 0.35 });
+      }
+    });
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % seatBtns.length : (idx - 1 + seatBtns.length) % seatBtns.length;
+        seatBtns[nextIdx].focus();
+        applySeatUI(nextIdx, { x: 0.2 + nextIdx * 0.3, y: 0.35 });
+      }
+    });
+  });
+
+  // Optional WebGL Tea-Surface Ripple & Pour Transition Shader
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lowCores = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
+  if (reduced || lowCores || typeof THREE === 'undefined') return;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
+  } catch (e) {
+    return;
+  }
+
+  const glCanvas = renderer.domElement;
+  glCanvas.className = 'absolute inset-0 w-full h-full pointer-events-none opacity-0 transition-opacity duration-700';
+  glCanvas.setAttribute('aria-hidden', 'true');
+  stage.appendChild(glCanvas);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const loader = new THREE.TextureLoader();
+  const texCache = new Map();
+
+  const loadCoverTex = (src, onReady) => {
+    if (texCache.has(src)) {
+      onReady?.(texCache.get(src));
+      return texCache.get(src);
+    }
+    const tex = loader.load(src, loaded => {
+      loaded.minFilter = THREE.LinearFilter;
+      loaded.magFilter = THREE.LinearFilter;
+      onReady?.(loaded);
+    });
+    texCache.set(src, tex);
+    return tex;
+  };
+
+  loadCoverTex(HERO_SEATS[0].img, firstTex => {
+    HERO_SEATS.slice(1).forEach(s => loadCoverTex(s.img));
+
+    const getImgAspect = tex => {
+      const im = tex?.image;
+      return im && im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 16 / 9;
+    };
+
+    const uniforms = {
+      uTexA: { value: firstTex },
+      uTexB: { value: firstTex },
+      uAspectStage: { value: stage.clientWidth / Math.max(1, stage.clientHeight) },
+      uAspectA: { value: getImgAspect(firstTex) },
+      uAspectB: { value: getImgAspect(firstTex) },
+      uMix: { value: 0 },
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uHover: { value: 0 },
+      uPourOrigin: { value: new THREE.Vector2(0.5, 0.5) },
+      uPourWave: { value: 2.0 }
+    };
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uAspectStage;
+        uniform float uAspectA;
+        uniform float uAspectB;
+        uniform float uMix;
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uHover;
+        uniform vec2 uPourOrigin;
+        uniform float uPourWave;
+        varying vec2 vUv;
+
+        vec2 coverUv(vec2 uv, float stageAsp, float imgAsp) {
+          vec2 s = vec2(1.0);
+          if (stageAsp > imgAsp) {
+            s.y = imgAsp / stageAsp;
+          } else {
+            s.x = stageAsp / imgAsp;
+          }
+          return (uv - 0.5) * s + 0.5;
+        }
+
+        void main() {
+          vec2 aspectVec = vec2(uAspectStage, 1.0);
+          float dMouse = distance(vUv * aspectVec, uMouse * aspectVec);
+          float cursorRipple = sin(dMouse * 30.0 - uTime * 3.6) * exp(-dMouse * 5.2) * 0.0075 * uHover;
+
+          float dPour = distance(vUv * aspectVec, uPourOrigin * aspectVec);
+          float ring = exp(-pow((dPour - uPourWave * 1.35) * 7.5, 2.0)) * (1.0 - smoothstep(0.0, 1.25, uPourWave));
+          float pourRipple = sin((dPour - uPourWave * 1.35) * 38.0) * ring * 0.016;
+
+          vec2 totalDisp = normalize(vUv - uMouse + 0.0001) * cursorRipple + normalize(vUv - uPourOrigin + 0.0001) * pourRipple;
+
+          vec2 uvA = clamp(coverUv(vUv, uAspectStage, uAspectA) + totalDisp, 0.002, 0.998);
+          vec2 uvB = clamp(coverUv(vUv, uAspectStage, uAspectB) + totalDisp * 1.2, 0.002, 0.998);
+
+          vec4 colA = texture2D(uTexA, uvA);
+          vec4 colB = texture2D(uTexB, uvB);
+          vec4 col = mix(colA, colB, smoothstep(0.0, 1.0, uMix));
+
+          float sheen = max(0.0, (cursorRipple + pourRipple) * 38.0);
+          col.rgb += vec3(0.045, 0.048, 0.04) * sheen;
+          col.rgb *= 0.86;
+          gl_FragColor = vec4(col.rgb, 1.0);
+        }
+      `
+    });
+
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      renderer.setSize(Math.round(rect.width * dpr), Math.round(rect.height * dpr), false);
+      uniforms.uAspectStage.value = rect.width / rect.height;
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let inView = true;
+    let targetHover = 0;
+    let mixActive = false;
+    let mixStart = 0;
+    let pourStart = -10;
+    const clock = new THREE.Clock();
+
+    const tick = () => {
+      if (inView) {
+        const now = clock.getElapsedTime();
+        uniforms.uTime.value = now;
+        uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.065;
+
+        if (now - pourStart < 1.5) {
+          uniforms.uPourWave.value = (now - pourStart) / 1.35;
+        } else {
+          uniforms.uPourWave.value = 2.0;
+        }
+
+        if (mixActive) {
+          const t = Math.min(1, (now - mixStart) / 0.85);
+          uniforms.uMix.value = t;
+          if (t >= 1) {
+            uniforms.uTexA.value = uniforms.uTexB.value;
+            uniforms.uAspectA.value = uniforms.uAspectB.value;
+            uniforms.uMix.value = 0;
+            mixActive = false;
+          }
+        }
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(tick);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        inView = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.02 });
+      io.observe(stage);
+    }
+
+    glCanvas.classList.remove('opacity-0');
+    requestAnimationFrame(tick);
+
+    const heroSection = document.getElementById('hero');
+    heroSection?.addEventListener('pointermove', e => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      uniforms.uMouse.value.set(
+        (e.clientX - rect.left) / rect.width,
+        1.0 - (e.clientY - rect.top) / rect.height
+      );
+      targetHover = 1;
+    }, { passive: true });
+
+    heroSection?.addEventListener('pointerleave', () => {
+      targetHover = 0;
+    });
+
+    stage.addEventListener('click', e => {
+      const rect = stage.getBoundingClientRect();
+      uniforms.uPourOrigin.value.set(
+        (e.clientX - rect.left) / rect.width,
+        1.0 - (e.clientY - rect.top) / rect.height
+      );
+      pourStart = clock.getElapsedTime();
+    });
+
+    webglTransitionFn = (nextSrc, rippleUv) => {
+      loadCoverTex(nextSrc, nextTex => {
+        if (mixActive) {
+          uniforms.uTexA.value = uniforms.uTexB.value;
+          uniforms.uAspectA.value = uniforms.uAspectB.value;
+        }
+        uniforms.uTexB.value = nextTex;
+        uniforms.uAspectB.value = getImgAspect(nextTex);
+        uniforms.uMix.value = 0;
+        uniforms.uPourOrigin.value.set(rippleUv.x, rippleUv.y);
+        const now = clock.getElapsedTime();
+        mixStart = now;
+        pourStart = now;
+        mixActive = true;
+        baseImg.src = nextSrc;
+      });
+    };
+  });
+}
+
+function initCardMicroParallaxAndRealms() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!reduced && canHover) {
+    document.querySelectorAll('[data-tilt-card]').forEach(card => {
+      const layers = card.querySelectorAll('[data-tilt-layer]');
+      if (!layers.length) return;
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        layers.forEach(img => {
+          img.style.transform = `scale(1.04) translate(${(-nx * 5).toFixed(1)}px, ${(-ny * 5).toFixed(1)}px)`;
+        });
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => {
+        layers.forEach(img => {
+          img.style.transform = '';
+        });
+      });
+    });
+  }
+
+  // Interactive Four-Realms Monograph Plate Preview
+  const previewImg = document.getElementById('realmPreviewImg');
+  const plateNo = document.getElementById('realmPlateNo');
+  const plateCap = document.getElementById('realmPlateCaption');
+  const realmCards = document.querySelectorAll('.realm-card');
+  if (!realmCards.length) return;
+
+  realmCards.forEach(card => {
+    const activate = () => {
+      realmCards.forEach(c => {
+        const isSelf = c === card;
+        c.classList.toggle('is-active', isSelf);
+        c.classList.toggle('border-t-2', isSelf);
+        c.classList.toggle('border-celadon', isSelf);
+        c.classList.toggle('border-t', !isSelf);
+        c.classList.toggle('border-hairline', !isSelf);
+      });
+      const nextSrc = card.dataset.realmImg;
+      if (plateNo && card.dataset.realmPlate) plateNo.textContent = card.dataset.realmPlate;
+      if (plateCap && card.dataset.realmCaption) plateCap.textContent = card.dataset.realmCaption;
+      if (previewImg && nextSrc && !previewImg.getAttribute('src')?.endsWith(nextSrc.replace('./', ''))) {
+        previewImg.classList.add('is-swapping');
+        setTimeout(() => {
+          previewImg.src = nextSrc;
+          previewImg.onload = () => previewImg.classList.remove('is-swapping');
+          setTimeout(() => previewImg.classList.remove('is-swapping'), 120);
+        }, 140);
+      }
+    };
+    card.addEventListener('pointerenter', activate);
+    card.addEventListener('focus', activate);
+  });
 }
 
 function bindMaterialCompareSlider() {

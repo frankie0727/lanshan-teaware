@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="tailwind-config.js"></script>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body class="bg-plaster text-ink selection:bg-celadon selection:text-plaster" data-page="index">
   <!-- Architectural Intro Curtain -->
@@ -85,27 +85,102 @@
   </header>
 
   <main>
-    <section id="hero" class="always-dark-section relative h-[100svh] min-h-[640px] max-h-[1080px] w-full overflow-hidden bg-obsidian">
-      <img src="./images/hero.jpg" alt="嵐山器室茶席空間實景" fetchpriority="high" data-parallax class="hero-img-zoom absolute inset-0 w-full h-full object-cover opacity-85" />
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/35 to-obsidian/50"></div>
-      <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-12 flex flex-col justify-end pb-14 md:pb-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div class="lg:col-span-8 space-y-5 text-plaster">
-            <span class="line-mask"><span class="line-inner delay-1 text-xs tracking-[0.26em] text-plaster/85">冬至茶席策展・二零二六</span></span>
-            <h1 class="font-editorial text-[30px] sm:text-5xl lg:text-[68px] leading-[1.2] font-normal tracking-wide">
+    <section id="hero" class="always-dark-section relative min-h-[100svh] w-full overflow-hidden bg-obsidian flex flex-col justify-end select-none">
+      <!-- Interactive Water-Ripple & Atmospheric Vessel Stage -->
+      <div id="heroRippleStage" class="absolute inset-0 overflow-hidden cursor-crosshair">
+        <img id="heroBaseImg" src="./images/hero.jpg" alt="嵐山器室茶席空間實景" fetchpriority="high" class="hero-img-zoom absolute inset-0 w-full h-full object-cover opacity-85 transition-opacity duration-700" />
+        <img id="heroCrossImg" src="./images/tea_01.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 pointer-events-none" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/40 to-obsidian/55 pointer-events-none"></div>
+
+      <!-- Subtle Vertical Scroll & Ripple Cue -->
+      <div class="hidden xl:flex flex-col items-center gap-4 absolute right-10 top-1/2 -translate-y-1/2 z-20 text-plaster/60 pointer-events-none">
+        <span class="vertical-jp text-[11px] text-plaster/65">輕觸席面・泛起水韻</span>
+        <span class="w-px h-16 bg-plaster/20 relative overflow-hidden">
+          <span class="hero-scroll-drop absolute inset-x-0 top-0 h-6 bg-plaster/75"></span>
+        </span>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 md:px-12 pt-28 pb-10 md:pb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end pb-8 md:pb-10 border-b border-plaster/15">
+          <div class="lg:col-span-7 space-y-5 text-plaster">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="line-mask"><span id="heroEyebrow" class="line-inner delay-1 text-xs tracking-[0.26em] text-plaster/85">冬至茶席策展・二零二六</span></span>
+              <span class="hidden sm:inline-block w-6 h-px bg-plaster/25"></span>
+              <span id="heroRippleHint" class="text-[11px] tracking-[0.2em] text-plaster/60">移動游標或點選席位・觀茶湯漣漪</span>
+            </div>
+            <h1 class="font-editorial text-[30px] sm:text-5xl lg:text-[64px] leading-[1.2] font-normal tracking-wide">
               <span class="line-mask"><span class="line-inner delay-2">以器造境，</span></span>
               <span class="line-mask"><span class="line-inner delay-3">在留白處安頓一席茶湯</span></span>
             </h1>
           </div>
-          <div class="lg:col-span-4 lg:text-right space-y-6 text-plaster/90">
-            <p class="text-xs sm:text-sm leading-relaxed max-w-sm lg:ml-auto">
+
+          <div class="lg:col-span-5 lg:text-right space-y-5 text-plaster/90">
+            <p id="heroDynamicNote" class="text-xs sm:text-sm leading-relaxed max-w-md lg:ml-auto transition-opacity duration-300">
               嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。
             </p>
-            <div class="flex lg:justify-end items-center gap-8 text-xs tracking-[0.22em]">
-              <a href="collection.html" class="arch-link text-plaster py-2">進入器物選集</a>
-              <button type="button" onclick="openProductModal('p1')" class="arch-link text-plaster/90 hover:text-plaster py-2 cursor-pointer">冬日推薦：天青蓋碗</button>
+
+            <!-- Live Odometer Brew Readout -->
+            <div class="inline-grid grid-cols-3 gap-5 sm:gap-7 pt-2 pb-1 border-t border-plaster/15 text-left lg:ml-auto">
+              <div>
+                <div class="text-[10px] tracking-[0.22em] text-plaster/55">適泡水溫</div>
+                <div class="font-cormorant text-xl sm:text-2xl text-plaster tabular-nums mt-0.5 flex items-baseline gap-0.5">
+                  <span id="heroOdoTemp" class="odo-value" data-odo="92">92</span><span class="text-sm text-plaster/75">°C</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] tracking-[0.22em] text-plaster/55">器物容量</div>
+                <div class="font-cormorant text-xl sm:text-2xl text-plaster tabular-nums mt-0.5 flex items-baseline gap-0.5">
+                  <span id="heroOdoMl" class="odo-value" data-odo="145">145</span><span class="text-xs text-plaster/75">ml</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] tracking-[0.22em] text-plaster/55">出湯節奏</div>
+                <div id="heroSpecTime" class="font-editorial text-sm sm:text-base text-plaster mt-1 tracking-wider tabular-nums">首泡 45 秒</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap lg:justify-end items-center gap-6 sm:gap-8 text-xs tracking-[0.22em] pt-1">
+              <a href="collection.html" class="arch-link text-plaster py-2 min-h-[44px]">進入器物選集</a>
+              <button id="heroModalBtn" type="button" onclick="openProductModal('p1')" class="arch-link text-plaster/90 hover:text-plaster py-2 cursor-pointer min-h-[44px]">賞析此器：懷汝天青蓋碗</button>
             </div>
           </div>
+        </div>
+
+        <!-- Interactive Three-Seat Tea Switcher Dock -->
+        <div role="tablist" aria-label="冬日三席茶境切換" class="grid grid-cols-1 sm:grid-cols-3 gap-0 pt-4 text-plaster">
+          <button type="button" role="tab" aria-selected="true" data-hero-seat="0" class="hero-seat-btn is-active text-left py-3.5 sm:pr-6 border-t-2 border-plaster/80 transition-all cursor-pointer min-h-[48px] group">
+            <div class="flex items-center justify-between text-[11px] tracking-[0.22em] text-plaster/65">
+              <span>壹・晨霧清香席</span>
+              <span class="font-cormorant italic text-sm text-plaster/80 tabular-nums">92°C · 145ml</span>
+            </div>
+            <div class="font-editorial text-sm sm:text-base text-plaster mt-1 flex items-center justify-between">
+              <span>懷汝天青開片蓋碗</span>
+              <span class="text-[11px] tracking-[0.16em] text-plaster/60 hidden md:inline">高山烏龍・白茶</span>
+            </div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-hero-seat="1" class="hero-seat-btn text-left py-3.5 sm:px-6 border-t border-plaster/20 hover:border-plaster/50 transition-all cursor-pointer min-h-[48px] group">
+            <div class="flex items-center justify-between text-[11px] tracking-[0.22em] text-plaster/55 group-hover:text-plaster/80">
+              <span>貳・午焙逼香席</span>
+              <span class="font-cormorant italic text-sm text-plaster/70 tabular-nums">95°C · 120ml</span>
+            </div>
+            <div class="font-editorial text-sm sm:text-base text-plaster/80 group-hover:text-plaster mt-1 flex items-center justify-between">
+              <span>小品圓潤朱泥水平壺</span>
+              <span class="text-[11px] tracking-[0.16em] text-plaster/50 hidden md:inline">鐵觀音・鳳凰單叢</span>
+            </div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-hero-seat="2" class="hero-seat-btn text-left py-3.5 sm:pl-6 border-t border-plaster/20 hover:border-plaster/50 transition-all cursor-pointer min-h-[48px] group">
+            <div class="flex items-center justify-between text-[11px] tracking-[0.22em] text-plaster/55 group-hover:text-plaster/80">
+              <span>叁・冬夜醇厚席</span>
+              <span class="font-cormorant italic text-sm text-plaster/70 tabular-nums">98°C · 130ml</span>
+            </div>
+            <div class="font-editorial text-sm sm:text-base text-plaster/80 group-hover:text-plaster mt-1 flex items-center justify-between">
+              <span>山霧老岩泥側把壺</span>
+              <span class="text-[11px] tracking-[0.16em] text-plaster/50 hidden md:inline">熟普洱・陳年老茶</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -116,15 +191,19 @@
           <p class="text-xs tracking-[0.24em] text-stoneLight">冬日席上精選</p>
           <h2 class="font-editorial text-2xl sm:text-4xl font-normal mt-2 text-ink">三件隨身可親的日常器物</h2>
         </div>
-        <a href="collection.html" class="arch-link text-xs tracking-[0.2em] text-ink py-2 self-start md:self-auto">瀏覽全部器物</a>
+        <a href="collection.html" class="arch-link text-xs tracking-[0.2em] text-ink py-2 self-start md:self-auto min-h-[44px]">瀏覽全部器物</a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pt-12 items-start">
-        <article class="md:col-span-6 group reveal-fade">
+        <article class="md:col-span-6 group reveal-fade" data-tilt-card>
           <button type="button" onclick="openProductModal('p1')" class="w-full text-left cursor-pointer block">
             <div class="reveal-curtain relative aspect-[4/3] bg-plasterDeep overflow-hidden">
-              <img src="./images/p1.jpg" alt="懷汝天青開片蓋碗 145ml" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
-              <img src="./images/tea_01.jpg" alt="懷汝天青開片蓋碗 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <img src="./images/p1.jpg" alt="懷汝天青開片蓋碗 145ml" loading="lazy" data-tilt-layer class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
+              <img src="./images/tea_01.jpg" alt="懷汝天青開片蓋碗 茶湯情境" loading="lazy" data-tilt-layer class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <div class="brew-spec-strip always-dark-section absolute inset-x-0 bottom-0 px-4 py-2.5 bg-obsidian/80 backdrop-blur-sm text-plaster flex items-center justify-between text-[11px] tracking-[0.18em]">
+                <span class="tabular-nums">92°C · 置茶 5g · 首泡 45 秒</span>
+                <span class="text-plaster/80">展讀茶卡 →</span>
+              </div>
             </div>
             <div class="pt-4 flex items-baseline justify-between gap-4 border-b border-hairline pb-4">
               <div>
@@ -136,11 +215,15 @@
           </button>
         </article>
 
-        <article class="md:col-span-3 md:mt-14 group reveal-fade">
+        <article class="md:col-span-3 md:mt-14 group reveal-fade" data-tilt-card>
           <button type="button" onclick="openProductModal('p2')" class="w-full text-left cursor-pointer block">
             <div class="reveal-curtain relative aspect-[3/4] bg-plasterDeep overflow-hidden">
-              <img src="./images/p2.jpg" alt="小品圓潤朱泥水平壺 120ml" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
-              <img src="./images/tea_02.jpg" alt="小品圓潤朱泥水平壺 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <img src="./images/p2.jpg" alt="小品圓潤朱泥水平壺 120ml" loading="lazy" data-tilt-layer class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
+              <img src="./images/tea_02.jpg" alt="小品圓潤朱泥水平壺 茶湯情境" loading="lazy" data-tilt-layer class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <div class="brew-spec-strip always-dark-section absolute inset-x-0 bottom-0 px-3.5 py-2 bg-obsidian/80 backdrop-blur-sm text-plaster flex items-center justify-between text-[11px] tracking-[0.14em]">
+                <span class="tabular-nums">95°C · 6g · 7 秒斷水</span>
+                <span class="text-plaster/80">茶卡</span>
+              </div>
             </div>
             <div class="pt-4 border-b border-hairline pb-4">
               <div class="text-xs tracking-[0.14em] text-stoneLight tabular-nums">宜興朱泥・120ml</div>
@@ -152,11 +235,15 @@
           </button>
         </article>
 
-        <article class="md:col-span-3 md:mt-6 group reveal-fade">
+        <article class="md:col-span-3 md:mt-6 group reveal-fade" data-tilt-card>
           <button type="button" onclick="openProductModal('p3')" class="w-full text-left cursor-pointer block">
             <div class="reveal-curtain relative aspect-[3/4] bg-plasterDeep overflow-hidden">
-              <img src="./images/p3.jpg" alt="山霧老岩泥側把壺 130ml" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
-              <img src="./images/tea_03.jpg" alt="山霧老岩泥側把壺 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <img src="./images/p3.jpg" alt="山霧老岩泥側把壺 130ml" loading="lazy" data-tilt-layer class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
+              <img src="./images/tea_03.jpg" alt="山霧老岩泥側把壺 茶湯情境" loading="lazy" data-tilt-layer class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <div class="brew-spec-strip always-dark-section absolute inset-x-0 bottom-0 px-3.5 py-2 bg-obsidian/80 backdrop-blur-sm text-plaster flex items-center justify-between text-[11px] tracking-[0.14em]">
+                <span class="tabular-nums">98°C · 7g · 首泡 50 秒</span>
+                <span class="text-plaster/80">孤品</span>
+              </div>
             </div>
             <div class="pt-4 border-b border-hairline pb-4">
               <div class="text-xs tracking-[0.14em] text-clay tabular-nums">老岩泥・130ml・孤品</div>
@@ -170,58 +257,151 @@
       </div>
     </section>
 
+    <!-- Interactive Tea-Brewing & Vessel Sensory Bench -->
     <section id="vesselShowcase" class="bg-plasterDeep border-b border-hairline py-20 md:py-28">
-      <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-5 space-y-6 reveal-fade">
-          <p class="text-xs tracking-[0.24em] text-stoneLight">器型環視・天青蓋碗</p>
-          <h2 class="font-editorial text-2xl sm:text-4xl font-normal text-ink leading-[1.3]">
-            三百六十度靜觀釉色與口沿比例
-          </h2>
-          <p class="text-sm text-stone leading-[1.9] max-w-md">
-            上下捲動頁面或左右拖曳畫面，即可細看〈懷汝天青開片蓋碗〉在不同角度下的胎壁厚度、微撇口沿與茶湯映色變化。
-          </p>
-          <div class="pt-2 flex flex-wrap items-center gap-6 text-xs tracking-[0.18em]">
-            <button type="button" onclick="openProductModal('p1')" class="px-6 py-3.5 bg-ink text-plaster hover:bg-celadon transition-colors cursor-pointer min-h-[44px]">檢視完整茶卡</button>
-            <span id="sequenceStatusLabel" class="text-stoneLight tabular-nums">左右拖曳或捲動賞器</span>
+      <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+        <!-- 4-Material Vessel Selector Bar -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-hairline reveal-fade">
+          <div>
+            <p class="text-xs tracking-[0.24em] text-stoneLight">感官試湯台・器與湯的互動推演</p>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-normal text-ink mt-2">擇一茶器，推演乾胎至出湯的色味變化</h2>
+          </div>
+          <div role="tablist" aria-label="選擇試湯茶器" class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs tracking-[0.16em]">
+            <button type="button" role="tab" aria-selected="true" data-bench-id="p1" class="bench-vessel-tab is-active px-3.5 py-2.5 border border-ink bg-ink text-plaster transition-colors cursor-pointer min-h-[44px]">懷汝天青・蓋碗</button>
+            <button type="button" role="tab" aria-selected="false" data-bench-id="p2" class="bench-vessel-tab px-3.5 py-2.5 border border-hairline bg-plaster text-stone hover:text-ink transition-colors cursor-pointer min-h-[44px]">宜興朱泥・水平壺</button>
+            <button type="button" role="tab" aria-selected="false" data-bench-id="p3" class="bench-vessel-tab px-3.5 py-2.5 border border-hairline bg-plaster text-stone hover:text-ink transition-colors cursor-pointer min-h-[44px]">台灣老岩泥・側把壺</button>
+            <button type="button" role="tab" aria-selected="false" data-bench-id="p4" class="bench-vessel-tab px-3.5 py-2.5 border border-hairline bg-plaster text-stone hover:text-ink transition-colors cursor-pointer min-h-[44px]">玻璃白瓷・公道組</button>
           </div>
         </div>
-        <div class="lg:col-span-7">
-          <div class="relative aspect-[4/3] bg-plaster overflow-hidden border border-hairline">
-            <canvas id="vesselSequenceCanvas" data-fallback="./images/p1.jpg" data-secondary="./images/tea_01.jpg" aria-label="懷汝天青開片蓋碗 360 度互動賞器畫布" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-10 md:pt-12">
+          <div class="lg:col-span-5 space-y-6 reveal-fade">
+            <div class="space-y-2">
+              <div id="benchMeta" class="text-xs tracking-[0.2em] text-celadon tabular-nums">景德鎮手拉坯・宋式汝窯釉・145ml</div>
+              <h3 id="benchTitle" class="font-editorial text-2xl sm:text-3xl font-normal text-ink leading-[1.3]">懷汝天青開片蓋碗</h3>
+            </div>
+
+            <p id="benchDesc" class="text-sm text-stone leading-[1.95]">
+              以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，隨熱水傾注與茶湯浸潤，細密開片逐漸浮現金絲光澤。
+            </p>
+
+            <!-- Live Steep Telemetry Panel -->
+            <div class="bg-plaster border border-hairline p-5 space-y-4">
+              <div class="grid grid-cols-3 gap-4 border-b border-hairline pb-4">
+                <div>
+                  <div class="text-[11px] tracking-[0.16em] text-stoneLight">注水水溫</div>
+                  <div id="benchTemp" class="font-cormorant text-2xl text-ink tabular-nums mt-0.5">92°C</div>
+                </div>
+                <div>
+                  <div class="text-[11px] tracking-[0.16em] text-stoneLight">浸潤秒數</div>
+                  <div class="font-cormorant text-2xl text-ink tabular-nums mt-0.5">
+                    <span id="benchTimerSec">00</span><span class="text-xs text-stone ml-0.5">秒</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[11px] tracking-[0.16em] text-stoneLight">湯色映照</div>
+                  <div class="flex items-center gap-2 mt-1.5">
+                    <span id="benchLiquorSwatch" class="w-3.5 h-3.5 rounded-full border border-hairline inline-block transition-colors duration-300" style="background-color: rgba(218, 212, 190, 0.35);"></span>
+                    <span id="benchLiquorName" class="text-xs text-ink tracking-wider">溫器清泉</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start justify-between gap-3 text-xs leading-relaxed">
+                <span class="text-stoneLight shrink-0 tracking-[0.14em]">席間筆記</span>
+                <p id="benchStageNote" class="text-ink text-right">靜觀乾器胎骨與微撇口沿比例，準備溫器投茶。</p>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-4 text-xs tracking-[0.18em]">
+              <button id="simulateBrewBtn" type="button" class="px-6 py-3.5 bg-celadon text-plaster hover:opacity-90 transition-opacity cursor-pointer min-h-[44px] inline-flex items-center gap-2">
+                <span id="simulateBrewIcon" aria-hidden="true">●</span>
+                <span id="simulateBrewText">注水試沖</span>
+              </button>
+              <button id="benchOpenCardBtn" type="button" onclick="openProductModal('p1')" class="px-6 py-3.5 bg-ink text-plaster hover:bg-celadon transition-colors cursor-pointer min-h-[44px]">檢視完整茶卡</button>
+              <span id="sequenceStatusLabel" class="text-stoneLight tabular-nums text-[11px] tracking-[0.14em]">拖曳畫布或下方尺規推演</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="relative aspect-[4/3] bg-plaster overflow-hidden border border-hairline group">
+              <canvas id="vesselSequenceCanvas" data-fallback="./images/p1.jpg" data-secondary="./images/tea_01.jpg" aria-label="茶器乾胎與茶湯出湯互動賞析畫布" class="w-full h-full block cursor-ew-resize"></canvas>
+              <!-- Minimal Architectural Corner HUD -->
+              <div class="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between text-[11px] tracking-[0.18em]">
+                <span id="benchStageBadge" class="always-dark-section bg-obsidian/75 backdrop-blur-sm text-plaster px-3 py-1.5 tabular-nums">00%・乾器靜觀</span>
+                <span id="benchPairingBadge" class="always-dark-section bg-obsidian/75 backdrop-blur-sm text-plaster/85 px-3 py-1.5 hidden sm:inline">適配：高山烏龍、文山包種、白茶</span>
+              </div>
+            </div>
+
+            <!-- Tactile Fisheye Steep Ruler (Meter Recipe in Architectural Hairlines) -->
+            <div id="brewRulerWrap" class="bg-plaster border border-hairline px-5 py-4 select-none">
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] text-stoneLight mb-2">
+                <span>乾胎靜觀 (0s)</span>
+                <span id="brewRulerMidLabel" class="text-ink font-medium tabular-nums">滑動尺規制御浸潤時間</span>
+                <span id="brewRulerMaxLabel" class="tabular-nums">茶湯出湯 (45s)</span>
+              </div>
+              <div class="relative h-11 flex items-center">
+                <div id="brewRulerTicks" aria-hidden="true" class="w-full flex items-end justify-between h-8 px-1 pointer-events-none"></div>
+                <label for="brewScrubRange" class="sr-only">調整茶器浸潤與出湯進度百分比</label>
+                <input id="brewScrubRange" type="range" min="0" max="100" value="0" class="brew-range-overlay absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="max-w-[1400px] mx-auto px-6 md:px-12 py-20 md:py-28">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-hairline reveal-fade">
-        <div>
+    <section id="realmsSection" class="max-w-[1400px] mx-auto px-6 md:px-12 py-20 md:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b border-hairline reveal-fade">
+        <div class="lg:col-span-5">
           <p class="text-xs tracking-[0.24em] text-stoneLight">器室篇章</p>
           <h2 class="font-editorial text-2xl sm:text-3xl font-normal mt-2 text-ink">探索嵐山四境</h2>
+          <p class="text-xs text-stone max-w-md leading-relaxed mt-3">游標停駐或點選各獨立空間，預覽器室哲學、日常選品、泥料圖鑑與主理人茶席。</p>
         </div>
-        <p class="text-xs text-stone max-w-md leading-relaxed">進入各獨立空間，細讀器室哲學、器物選品、泥料圖鑑與季節窯展。</p>
+        <!-- Subtle Monograph Plate Preview -->
+        <div class="lg:col-span-7 hidden md:flex items-center justify-end gap-6">
+          <div class="text-right space-y-1">
+            <div id="realmPlateNo" class="font-cormorant italic text-sm tracking-[0.2em] text-celadon">Plate I — Spatial Philosophy</div>
+            <div id="realmPlateCaption" class="text-xs tracking-[0.16em] text-stoneLight">台北民生與京都西陣的茶席比例美學</div>
+          </div>
+          <div class="w-44 aspect-[16/10] bg-plasterDeep border border-hairline overflow-hidden shrink-0 relative">
+            <img id="realmPreviewImg" src="./images/hero.jpg" alt="嵐山四境篇章預覽" loading="lazy" class="realm-plate-img w-full h-full object-cover" />
+          </div>
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10">
-        <a href="philosophy.html" class="group block border-b border-hairline pb-8 reveal-fade">
-          <div class="text-xs tracking-[0.2em] text-stoneLight">壹・空間哲學</div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
+        <a href="philosophy.html" data-realm-img="./images/hero.jpg" data-realm-plate="Plate I — Spatial Philosophy" data-realm-caption="台北民生與京都西陣的茶席比例美學" class="realm-card is-active group block border-t-2 border-celadon border-b border-b-hairline pt-6 pb-8 reveal-fade transition-colors">
+          <div class="flex items-center justify-between text-xs tracking-[0.2em] text-stoneLight">
+            <span>壹・空間哲學</span>
+            <span class="font-cormorant italic text-sm opacity-70">01</span>
+          </div>
           <h3 class="font-editorial text-2xl text-ink mt-3 group-hover:text-celadon transition-colors">茶席比例與留白</h3>
           <p class="text-xs text-stone mt-3 leading-relaxed">台北民生與京都西陣的茶席比例美學，以及出廠試水與破損保固標準。</p>
           <span class="arch-link text-xs tracking-[0.18em] text-ink mt-6">前往閱讀</span>
         </a>
-        <a href="collection.html" class="group block border-b border-hairline pb-8 reveal-fade">
-          <div class="text-xs tracking-[0.2em] text-stoneLight">貳・器物選集</div>
+        <a href="collection.html" data-realm-img="./images/p6.jpg" data-realm-plate="Plate II — Curated Vessels" data-realm-caption="蓋碗、原礦朱泥壺與烏金石乾泡茶席" class="realm-card group block border-t border-hairline border-b border-b-hairline pt-6 pb-8 reveal-fade transition-colors">
+          <div class="flex items-center justify-between text-xs tracking-[0.2em] text-stoneLight">
+            <span>貳・器物選集</span>
+            <span class="font-cormorant italic text-sm opacity-70">02</span>
+          </div>
           <h3 class="font-editorial text-2xl text-ink mt-3 group-hover:text-celadon transition-colors">依情境挑選器物</h3>
           <p class="text-xs text-stone mt-3 leading-relaxed">蓋碗、朱泥壺、公道杯與乾泡石盤，依空間情境與容量自由挑選。</p>
           <span class="arch-link text-xs tracking-[0.18em] text-ink mt-6">瀏覽全系列</span>
         </a>
-        <a href="materials.html" class="group block border-b border-hairline pb-8 reveal-fade">
-          <div class="text-xs tracking-[0.2em] text-stoneLight">參・泥料圖鑑</div>
+        <a href="materials.html" data-realm-img="./images/tea_07_oolong_tea_shaking_cover.jpg" data-realm-plate="Plate III — Clay & Glaze Archive" data-realm-caption="胎土氣孔、導熱速率與茶湯喉韻對照" class="realm-card group block border-t border-hairline border-b border-b-hairline pt-6 pb-8 reveal-fade transition-colors">
+          <div class="flex items-center justify-between text-xs tracking-[0.2em] text-stoneLight">
+            <span>參・泥料圖鑑</span>
+            <span class="font-cormorant italic text-sm opacity-70">03</span>
+          </div>
           <h3 class="font-editorial text-2xl text-ink mt-3 group-hover:text-celadon transition-colors">土質、釉色與茶湯</h3>
           <p class="text-xs text-stone mt-3 leading-relaxed">懷汝天青、原礦朱泥、台灣老岩泥與高硼矽白瓷的導熱與養壺特性。</p>
           <span class="arch-link text-xs tracking-[0.18em] text-ink mt-6">探索材質庫</span>
         </a>
-        <a href="exhibition.html" class="group block border-b border-hairline pb-8 reveal-fade">
-          <div class="text-xs tracking-[0.2em] text-stoneLight">肆・主理人</div>
+        <a href="exhibition.html" data-realm-img="./images/curator.jpg" data-realm-plate="Plate IV — Curator & Exhibition" data-realm-caption="陳宇馨・走訪窯口與日常感官品茗課" class="realm-card group block border-t border-hairline border-b border-b-hairline pt-6 pb-8 reveal-fade transition-colors">
+          <div class="flex items-center justify-between text-xs tracking-[0.2em] text-stoneLight">
+            <span>肆・主理人</span>
+            <span class="font-cormorant italic text-sm opacity-70">04</span>
+          </div>
           <h3 class="font-editorial text-2xl text-ink mt-3 group-hover:text-celadon transition-colors">陳宇馨・感官品茗</h3>
           <p class="text-xs text-stone mt-3 leading-relaxed">走訪景德鎮與宜興窯口多年，以感官品茗結合器物比例，帶領茶友走入日常茶席。</p>
           <span class="arch-link text-xs tracking-[0.18em] text-ink mt-6">認識主理人</span>
@@ -450,7 +630,8 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
