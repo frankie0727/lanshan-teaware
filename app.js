@@ -1284,7 +1284,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!document.getElementById('adminModal')?.classList.contains('hidden')) closeAdminModal();
-    else if (document.getElementById('articleModal') && !document.getElementById('articleModal').classList.contains('hidden')) closeArticleModal();
     else if (!document.getElementById('productModal')?.classList.contains('hidden')) closeProductModal();
     else if (!document.getElementById('inquiryModal')?.classList.contains('hidden')) closeInquiryModal();
     else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();
@@ -1318,6 +1317,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderJournalNavMenus();
   renderArticleSubTabs();
   renderArticles();
+  renderArticleDetailPage();
   loadRemoteArticles();
   initThemeToggle();
   initLenisAndGSAP();
@@ -1468,6 +1468,7 @@ async function loadRemoteArticles() {
       renderJournalNavMenus();
       renderArticleSubTabs();
       renderArticles();
+      renderArticleDetailPage();
     }
   } catch (e) {}
 }
@@ -1495,7 +1496,7 @@ function renderArticles() {
     const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
     return `
       <article class="${span} group reveal-fade">
-        <button type="button" onclick="openArticleModal('${a.id}')" class="w-full text-left cursor-pointer block">
+        <a href="article.html?id=${encodeURIComponent(a.id)}" class="w-full text-left cursor-pointer block">
           <div class="reveal-curtain ${aspect} bg-plasterDeep overflow-hidden border border-hairline">
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
           </div>
@@ -1505,42 +1506,83 @@ function renderArticles() {
             <p class="text-xs sm:text-sm text-stone leading-relaxed line-clamp-2">${a.excerpt || ''}</p>
             <span class="arch-link text-xs tracking-[0.18em] text-ink pt-2">閱讀全文</span>
           </div>
-        </button>
+        </a>
       </article>
     `;
   }).join('');
   observeScrollAnimations();
 }
 
-function openArticleModal(id) {
-  const a = ARTICLES.find(x => x.id === id);
-  const modal = document.getElementById('articleModal');
-  const bodyEl = document.getElementById('articleModalBody');
-  if (!a || !modal || !bodyEl) return;
-  state.lastOpener = document.activeElement;
-  const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
-  const paragraphs = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p =>
-    `<p class="text-sm sm:text-base text-stone leading-[1.95]">${p.replace(/\n/g, '<br />')}</p>`
-  ).join('');
-  bodyEl.innerHTML = `
-    <div class="space-y-3 pt-2">
-      <div class="text-xs tracking-[0.18em] text-celadon tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</div>
-      <h2 id="articleModalTitle" class="font-editorial text-2xl sm:text-3xl font-normal text-ink leading-[1.35]">${a.title}</h2>
-    </div>
-    ${a.cover ? `<div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline"><img src="${a.cover}" alt="${a.title}" class="w-full h-full object-cover" /></div>` : ''}
-    <div class="space-y-5 pt-2">${paragraphs}</div>
-  `;
-  pauseSmoothScroll();
-  modal.classList.remove('hidden');
-  document.getElementById('closeArticleModalBtn')?.focus();
-}
+function renderArticleDetailPage() {
+  const container = document.getElementById('articleDetail');
+  if (!container) return;
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const idx = id ? ARTICLES.findIndex(x => x.id === id) : 0;
+  const a = idx >= 0 ? ARTICLES[idx] : null;
 
-function closeArticleModal() {
-  const modal = document.getElementById('articleModal');
-  if (!modal) return;
-  modal.classList.add('hidden');
-  resumeSmoothScroll();
-  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+  if (!a) {
+    container.innerHTML = `
+      <div class="py-20 text-center space-y-6 border-y border-hairline">
+        <p class="font-editorial text-2xl text-ink">未尋得此篇文章</p>
+        <a href="journal.html" class="arch-link text-xs tracking-[0.2em] text-celadon py-2">返回茶席誌</a>
+      </div>
+    `;
+    return;
+  }
+
+  document.title = `${a.title}｜茶席誌｜嵐山器室 LANSHAN ATELIER`;
+  const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
+  const backUrl = a.category
+    ? `journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
+    : 'journal.html';
+
+  const paragraphs = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p =>
+    `<p class="text-sm sm:text-base text-stone leading-[2]">${p.replace(/\n/g, '<br />')}</p>`
+  ).join('');
+
+  const prev = idx > 0 ? ARTICLES[idx - 1] : null;
+  const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+
+  container.innerHTML = `
+    <div class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.18em] text-stoneLight">
+        <a href="${backUrl}" class="arch-link text-ink hover:text-celadon py-1">← 返回${a.subCategory || a.category || '茶席誌'}</a>
+        <span class="tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</span>
+      </div>
+
+      <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.28] pt-2">
+        ${a.title}
+      </h1>
+
+      ${a.excerpt ? `<p class="text-sm sm:text-base text-stone leading-relaxed border-l-2 border-celadon pl-4 py-1">${a.excerpt}</p>` : ''}
+
+      ${a.cover ? `
+        <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline my-8">
+          <img src="${a.cover}" alt="${a.title}" class="w-full h-full object-cover" />
+        </div>
+      ` : ''}
+
+      <div class="space-y-6 pt-4">
+        ${paragraphs}
+      </div>
+
+      <nav aria-label="文章上下篇切換" class="mt-16 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs">
+        <div>
+          ${prev ? `
+            <div class="text-stoneLight tracking-[0.16em] mb-2">上一篇</div>
+            <a href="article.html?id=${encodeURIComponent(prev.id)}" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${prev.title}</a>
+          ` : ''}
+        </div>
+        <div class="sm:text-right">
+          ${next ? `
+            <div class="text-stoneLight tracking-[0.16em] mb-2">下一篇</div>
+            <a href="article.html?id=${encodeURIComponent(next.id)}" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${next.title}</a>
+          ` : ''}
+        </div>
+      </nav>
+    </div>
+  `;
 }
 
 function initThemeToggle() {
