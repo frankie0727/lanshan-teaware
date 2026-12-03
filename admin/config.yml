@@ -94,4 +94,4 @@ collections:
               - { label: "作者", name: "author", widget: "string", default: "陳宇馨" }
               - { label: "封面圖片", name: "cover", widget: "image" }
               - { label: "文章摘要", name: "excerpt", widget: "text" }
-              - { label: "文章內文", name: "body", widget: "text", hint: "可使用空行分段" }
+              - { label: "文章內文", name: "body", widget: "markdown", hint: "可使用工具列插入圖片、標題、引言或粗體文字" }

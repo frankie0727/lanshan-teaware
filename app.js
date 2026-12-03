@@ -1537,9 +1537,7 @@ function renderArticleDetailPage() {
     ? `journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
     : 'journal.html';
 
-  const paragraphs = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p =>
-    `<p class="text-sm sm:text-base text-stone leading-[2]">${p.replace(/\n/g, '<br />')}</p>`
-  ).join('');
+  const paragraphs = renderMarkdownBody(a.body || '');
 
   const prev = idx > 0 ? ARTICLES[idx - 1] : null;
   const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
@@ -1583,6 +1581,56 @@ function renderArticleDetailPage() {
       </nav>
     </div>
   `;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatInlineMarkdown(text) {
+  let out = escapeHtml(text);
+  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => {
+    const safeSrc = normalizeMediaPath(src);
+    const caption = title || alt;
+    return `<figure class="my-6 space-y-2"><img src="${safeSrc}" alt="${alt}" loading="lazy" class="w-full h-auto border border-hairline bg-plasterDeep" />${caption ? `<figcaption class="text-xs text-stoneLight tracking-wider">${caption}</figcaption>` : ''}</figure>`;
+  });
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[^)\s]+\.html[^)\s]*)\)/g, '<a href="$2" class="underline underline-offset-4 text-celadon hover:text-ink" target="_blank" rel="noopener noreferrer">$1</a>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-medium text-ink">$1</strong>');
+  out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return out;
+}
+
+function renderMarkdownBody(md) {
+  const blocks = String(md || '').replace(/\r\n/g, '\n').split(/\n\s*\n/).filter(b => b.trim());
+  return blocks.map(block => {
+    const trimmed = block.trim();
+    const imgOnly = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+    if (imgOnly) {
+      const alt = escapeHtml(imgOnly[1]);
+      const safeSrc = escapeHtml(normalizeMediaPath(imgOnly[2]));
+      const caption = escapeHtml(imgOnly[3] || imgOnly[1]);
+      return `<figure class="my-8 space-y-2"><img src="${safeSrc}" alt="${alt}" loading="lazy" class="w-full h-auto border border-hairline bg-plasterDeep" />${caption ? `<figcaption class="text-xs text-stoneLight tracking-wider">${caption}</figcaption>` : ''}</figure>`;
+    }
+    if (trimmed.startsWith('### ')) {
+      return `<h3 class="font-editorial text-xl sm:text-2xl text-ink pt-4">${formatInlineMarkdown(trimmed.slice(4))}</h3>`;
+    }
+    if (trimmed.startsWith('## ')) {
+      return `<h2 class="font-editorial text-2xl sm:text-3xl text-ink pt-6">${formatInlineMarkdown(trimmed.slice(3))}</h2>`;
+    }
+    if (trimmed.startsWith('> ')) {
+      const quoteText = trimmed.split('\n').map(l => l.replace(/^>\s?/, '')).join('<br />');
+      return `<blockquote class="border-l-2 border-celadon pl-5 py-1 text-sm sm:text-base text-stone italic leading-[1.9]">${formatInlineMarkdown(quoteText).replace(/&lt;br \/&gt;/g, '<br />')}</blockquote>`;
+    }
+    if (trimmed.split('\n').every(l => /^[-*]\s+/.test(l.trim()))) {
+      const items = trimmed.split('\n').map(l => `<li>${formatInlineMarkdown(l.trim().replace(/^[-*]\s+/, ''))}</li>`).join('');
+      return `<ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-stone leading-[1.9]">${items}</ul>`;
+    }
+    return `<p class="text-sm sm:text-base text-stone leading-[2]">${formatInlineMarkdown(trimmed).replace(/\n/g, '<br />')}</p>`;
+  }).join('');
 }
 
 function initThemeToggle() {
