@@ -1325,7 +1325,31 @@ document.addEventListener('DOMContentLoaded', () => {
   initVesselSequenceCanvas();
   initExhibitionWaterShader();
   initFloatingFilterPill();
+  initImageProtection();
 });
+
+function initImageProtection() {
+  let lastNotice = 0;
+  document.addEventListener('contextmenu', e => {
+    const target = e.target;
+    if (!target) return;
+    if (target.tagName === 'IMG' || target.tagName === 'CANVAS' || target.closest('.reveal-curtain, .compare-wrap, [data-water-shader]')) {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastNotice > 2500) {
+        lastNotice = now;
+        showToast('圖片版權為嵐山器室所有，僅供線上鑑賞');
+      }
+    }
+  });
+
+  document.addEventListener('dragstart', e => {
+    const target = e.target;
+    if (target && (target.tagName === 'IMG' || target.tagName === 'CANVAS')) {
+      e.preventDefault();
+    }
+  });
+}
 
 let ARTICLES = [
   {
