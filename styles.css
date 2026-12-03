@@ -336,3 +336,35 @@ header:not(.is-scrolled) {
     animation: none !important;
   }
 }
+
+.nav-dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.22s var(--ease-arch), transform 0.22s var(--ease-arch), visibility 0.22s;
+}
+
+.nav-dropdown:hover > .nav-dropdown-menu,
+.nav-dropdown:focus-within > .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-sub-menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.22s var(--ease-arch), transform 0.22s var(--ease-arch), visibility 0.22s;
+}
+
+.nav-sub-item:hover > .nav-sub-menu,
+.nav-sub-item:focus-within > .nav-sub-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}

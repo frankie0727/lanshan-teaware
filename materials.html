@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="tailwind-config.js"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body class="bg-plaster text-ink selection:bg-celadon selection:text-plaster" data-page="materials">
 
@@ -25,7 +25,10 @@
       <nav aria-label="主導覽" class="hidden md:flex items-center gap-10 text-xs tracking-[0.2em]">
         <a href="philosophy.html" class="nav-link arch-link py-2 ">空間哲學</a>
         <a href="collection.html" class="nav-link arch-link py-2 ">器物選集</a>
-        <a href="journal.html" class="nav-link arch-link py-2 ">茶席誌</a>
+        <div class="nav-dropdown relative">
+          <a href="journal.html" class="nav-link arch-link py-2 ">茶席誌</a>
+          <div id="journalNavMenu" class="nav-dropdown-menu absolute left-0 top-full pt-3 z-50 w-48"></div>
+        </div>
         <a href="exhibition.html" class="nav-link arch-link py-2 ">主理人</a>
       </nav>
 

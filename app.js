@@ -1290,6 +1290,17 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();
   });
 
+  if (document.getElementById('articleGrid')) {
+    const jParams = new URLSearchParams(location.search);
+    if (jParams.get('cat')) articleState.category = jParams.get('cat');
+    if (jParams.get('sub')) articleState.subCategory = jParams.get('sub');
+    document.querySelectorAll('.art-cat-pill').forEach(b => {
+      const active = b.dataset.artCat === articleState.category;
+      b.setAttribute('aria-pressed', String(active));
+      b.className = `art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+    });
+  }
+
   document.querySelectorAll('.art-cat-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       articleState.category = btn.dataset.artCat;
@@ -1304,6 +1315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  renderJournalNavMenus();
   renderArticleSubTabs();
   renderArticles();
   loadRemoteArticles();
@@ -1407,6 +1419,43 @@ function renderArticleSubTabs() {
   });
 }
 
+function renderJournalNavMenus() {
+  const menu = document.getElementById('journalNavMenu');
+  if (!menu) return;
+  const primaryCats = ['探索六大茶系', '器物誌', '茶席手記', '泥料研究', '主理人專欄'];
+  const itemsHtml = [
+    `<a href="journal.html" class="block px-4 py-2.5 text-ink hover:bg-plasterDeep transition-colors">全部文章</a>`,
+    ...primaryCats.map(cat => {
+      const subs = getSubCategoriesFor(cat);
+      const url = `journal.html?cat=${encodeURIComponent(cat)}`;
+      if (subs.length === 0) {
+        return `<a href="${url}" class="block px-4 py-2.5 text-ink hover:bg-plasterDeep transition-colors">${cat}</a>`;
+      }
+      return `
+        <div class="nav-sub-item relative">
+          <a href="${url}" class="flex items-center justify-between px-4 py-2.5 text-ink hover:bg-plasterDeep transition-colors">
+            <span>${cat}</span>
+            <span class="text-stoneLight text-[10px]">›</span>
+          </a>
+          <div class="nav-sub-menu absolute left-full top-0 pl-1.5 w-44 z-50">
+            <div class="bg-plaster text-ink border border-hairline shadow-lg py-1.5">
+              ${subs.map(sub => `
+                <a href="journal.html?cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(sub)}" class="block px-4 py-2 text-ink hover:bg-plasterDeep transition-colors">${sub}</a>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    })
+  ].join('');
+
+  menu.innerHTML = `
+    <div class="bg-plaster text-ink border border-hairline shadow-lg py-1.5 text-xs tracking-[0.14em]">
+      ${itemsHtml}
+    </div>
+  `;
+}
+
 async function loadRemoteArticles() {
   if (location.protocol === 'file:') return;
   try {
@@ -1416,6 +1465,7 @@ async function loadRemoteArticles() {
     const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
     if (list.length > 0) {
       ARTICLES = list.map(a => ({ ...a, cover: normalizeMediaPath(a.cover) }));
+      renderJournalNavMenus();
       renderArticleSubTabs();
       renderArticles();
     }
