@@ -1505,14 +1505,12 @@ function renderArticles() {
   }
   if (empty) empty.classList.add('hidden');
 
-  grid.innerHTML = list.map((a, idx) => {
-    const span = idx === 0 ? 'md:col-span-7' : (idx === 1 ? 'md:col-span-5 md:mt-12' : 'md:col-span-6');
-    const aspect = idx === 0 ? 'aspect-[16/10]' : 'aspect-[4/3]';
+  grid.innerHTML = list.map(a => {
     const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
     return `
-      <article class="${span} group reveal-fade">
+      <article class="group reveal-fade">
         <a href="article.html?id=${encodeURIComponent(a.id)}" class="w-full text-left cursor-pointer block">
-          <div class="reveal-curtain ${aspect} bg-plasterDeep overflow-hidden border border-hairline">
+          <div class="reveal-curtain aspect-square bg-plasterDeep overflow-hidden border border-hairline">
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
           </div>
           <div class="pt-5 space-y-2.5 border-b border-hairline pb-6">
