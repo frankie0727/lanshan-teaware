@@ -1670,6 +1670,17 @@ function renderEditorialSections(sections) {
         </figure>
       `;
     }
+    if (sec.type === 'figureWide') {
+      const safeSrc = normalizeMediaPath(sec.src);
+      return `
+        <figure class="my-14 sm:-mx-10 space-y-3">
+          <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
+            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed px-1">${escapeHtml(sec.caption || '')}</figcaption>
+        </figure>
+      `;
+    }
     if (sec.type === 'diptych') {
       const leftSrc = normalizeMediaPath(sec.left?.src || '');
       const rightSrc = normalizeMediaPath(sec.right?.src || '');
