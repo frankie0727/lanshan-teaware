@@ -467,7 +467,7 @@ function renderCart() {
       subtotal += p.price * item.qty;
       return `
         <div class="flex gap-4 items-center border-b border-hairline pb-5">
-          <img src="${p.img}" alt="${p.name}" class="w-16 h-16 object-cover bg-plasterDeep shrink-0" />
+          <img src="${normalizeMediaPath(p.img)}" alt="${p.name}" class="w-16 h-16 object-cover bg-plasterDeep shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="font-editorial text-sm text-ink truncate">${p.name}</div>
             <div class="text-xs text-stoneLight mt-0.5 tabular-nums">${p.ml > 0 ? p.ml + 'ml · ' : ''}${formatCurrency(p.price)}</div>
@@ -505,7 +505,7 @@ function openProductModal(id) {
   const isWished = state.wishlist.has(p.id);
   const mediaHtml = p.videoUrl
     ? `<video src="${p.videoUrl}" poster="${p.img}" autoplay loop muted playsinline class="w-full h-full object-cover aspect-square"></video>`
-    : `<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />`;
+    : `<img src="${normalizeMediaPath(p.img)}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />`;
   const model3dToggle = p.model3dUrl
     ? `<button id="toggleModel3dBtn" type="button" class="absolute bottom-4 left-4 z-10 px-4 py-2 bg-plaster/90 backdrop-blur-sm border border-hairline text-xs tracking-[0.16em] text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer min-h-[40px]">切換 3D 賞器</button>`
     : '';
@@ -703,16 +703,19 @@ function base64ToUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
+const ROOT_PREFIX = location.pathname.includes('/articles/') ? '../' : '';
+
 function normalizeMediaPath(src) {
   if (!src || typeof src !== 'string') return '';
-  if (src.startsWith('/images/')) return '.' + src;
+  if (src.startsWith('/images/')) return ROOT_PREFIX + src.slice(1);
+  if (ROOT_PREFIX && src.startsWith('./images/')) return ROOT_PREFIX + src.slice(2);
   return src;
 }
 
 async function loadRemoteCatalog() {
   if (location.protocol === 'file:') return;
   try {
-    const res = await fetch('./products.json?t=' + Date.now(), { cache: 'no-store' });
+    const res = await fetch(ROOT_PREFIX + 'products.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
     const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
@@ -1438,11 +1441,12 @@ function renderJournalNavMenus() {
   const menu = document.getElementById('journalNavMenu');
   if (!menu) return;
   const primaryCats = ['探索六大茶系', '器物誌', '茶席手記', '泥料研究', '主理人專欄'];
+  const jBase = `${ROOT_PREFIX}journal.html`;
   const itemsHtml = [
-    `<a href="journal.html" class="nav-glass-item block px-4 py-2.5 transition-colors">全部文章</a>`,
+    `<a href="${jBase}" class="nav-glass-item block px-4 py-2.5 transition-colors">全部文章</a>`,
     ...primaryCats.map(cat => {
       const subs = getSubCategoriesFor(cat);
-      const url = `journal.html?cat=${encodeURIComponent(cat)}`;
+      const url = `${jBase}?cat=${encodeURIComponent(cat)}`;
       if (subs.length === 0) {
         return `<a href="${url}" class="nav-glass-item block px-4 py-2.5 transition-colors">${cat}</a>`;
       }
@@ -1455,7 +1459,7 @@ function renderJournalNavMenus() {
           <div class="nav-sub-menu absolute left-full top-0 pl-1.5 w-44 z-50">
             <div class="nav-glass-panel py-1.5">
               ${subs.map(sub => `
-                <a href="journal.html?cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(sub)}" class="nav-glass-item block px-4 py-2 transition-colors">${sub}</a>
+                <a href="${jBase}?cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(sub)}" class="nav-glass-item block px-4 py-2 transition-colors">${sub}</a>
               `).join('')}
             </div>
           </div>
@@ -1474,7 +1478,7 @@ function renderJournalNavMenus() {
 async function loadRemoteArticles() {
   if (location.protocol === 'file:') return;
   try {
-    const res = await fetch('./articles.json?t=' + Date.now(), { cache: 'no-store' });
+    const res = await fetch(ROOT_PREFIX + 'articles.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
     const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
@@ -1509,7 +1513,7 @@ function renderArticles() {
     const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
     return `
       <article class="group reveal-fade">
-        <a href="article.html?id=${encodeURIComponent(a.id)}" class="w-full text-left cursor-pointer block">
+        <a href="articles/${encodeURIComponent(a.id)}.html" class="w-full text-left cursor-pointer block">
           <div class="reveal-curtain aspect-square bg-plasterDeep overflow-hidden border border-hairline">
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
           </div>
