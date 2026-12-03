@@ -84,8 +84,13 @@ collections:
               - label: "文章分類"
                 name: "category"
                 widget: "select"
-                options: ["茶席手記", "器物誌", "泥料研究", "主理人專欄"]
+                options: ["茶席手記", "器物誌", "泥料研究", "主理人專欄", "探索六大茶系"]
                 default: "茶席手記"
+              - label: "小分類（可自行新增）"
+                name: "subCategory"
+                widget: "string"
+                required: false
+                hint: "「探索六大茶系」可填：綠茶、白茶、黃茶、青茶／烏龍茶、紅茶、黑茶，或直接輸入新的小分類名稱（前台會自動產生分頁）"
               - { label: "作者", name: "author", widget: "string", default: "陳宇馨" }
               - { label: "封面圖片", name: "cover", widget: "image" }
               - { label: "文章摘要", name: "excerpt", widget: "text" }

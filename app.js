@@ -1293,15 +1293,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.art-cat-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       articleState.category = btn.dataset.artCat;
+      articleState.subCategory = 'all';
       document.querySelectorAll('.art-cat-pill').forEach(b => {
         const active = b.dataset.artCat === articleState.category;
         b.setAttribute('aria-pressed', String(active));
         b.className = `art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
       });
+      renderArticleSubTabs();
       renderArticles();
     });
   });
 
+  renderArticleSubTabs();
   renderArticles();
   loadRemoteArticles();
   initThemeToggle();
@@ -1318,6 +1321,7 @@ let ARTICLES = [
     title: '為什麼一只 145ml 的蓋碗，最能陪你走過四季茶湯？',
     date: '2026.11.28',
     category: '器物誌',
+    subCategory: '',
     author: '陳宇馨',
     cover: './images/tea_01.jpg',
     excerpt: '初入中式工夫茶席時，許多人會先被造型繁複的紫砂壺吸引；但真正每天早上都會伸手拿起的，往往是那只胎壁薄厚適中、出湯乾脆的白瓷或天青蓋碗。',
@@ -1328,14 +1332,80 @@ let ARTICLES = [
     title: '感官品茗筆記：當茶湯遇到老岩泥的雙重氣孔',
     date: '2026.12.01',
     category: '主理人專欄',
+    subCategory: '',
     author: '陳宇馨',
     cover: './images/tea_03.jpg',
     excerpt: '同一款二十年陳年老烏龍，分別以景德鎮薄胎白瓷與台灣三次還原燒老岩泥沖泡，入口的滑順度與喉韻竟呈現截然不同的空間感。',
     body: '感官品茗不只是用舌尖分辨苦澀與甘甜，更包含嗅覺、觸覺，以及茶湯滑過咽喉時的重量感。\n\n台灣天然老岩泥經過多次高溫還原燒成後，胎體內留有豐富的微細氣孔。當滾水注入壺中，礦物質與微孔結構會柔和地修飾水質中的銳利感，將老茶或炭焙茶容易出現的燥氣收攏。\n\n若你習慣在冬夜獨自泡一壺熟普或老烏龍，不妨試試側把老岩泥壺——它不只保溫持久，更會在歲月浸潤中養出如山岩雨後般的溫潤光澤。'
+  },
+  {
+    id: 'a3',
+    title: '不發酵的春日鮮爽：綠茶的器皿與水溫拿捏',
+    date: '2026.12.02',
+    category: '探索六大茶系',
+    subCategory: '綠茶',
+    author: '陳宇馨',
+    cover: './images/tea_04.jpg',
+    excerpt: '綠茶講究「清湯綠葉」與鮮爽豆香、海苔韻，器皿宜選用散熱明快的耐熱玻璃或薄胎白瓷，水溫控制在 80–85°C 最能避免悶熟苦澀。',
+    body: '綠茶屬於不發酵茶，保留了茶葉最原始的茶多酚與胺基酸。\n\n在「感官品茗」的實際沖泡中，若使用聚熱過強的厚胎紫砂壺或 100°C 沸水直沖，極易將嫩芽燙熟、釋出過多單寧苦澀。改以高硼矽玻璃公道杯或寬口薄胎白瓷蓋碗，並將熱水先降溫至 82°C 左右沿杯壁緩緩注水，便能完整呈現清甜鮮爽的春日氣息。'
+  },
+  {
+    id: 'a4',
+    title: '半發酵的百變花果香：青茶／烏龍茶與朱泥快沖節奏',
+    date: '2026.12.03',
+    category: '探索六大茶系',
+    subCategory: '青茶／烏龍茶',
+    author: '陳宇馨',
+    cover: './images/tea_02.jpg',
+    excerpt: '從輕發酵的文山包種、高山烏龍，到重焙火的凍頂與岩茶，青茶家族橫跨最寬廣的發酵度光譜，也是最能體現「選器如選衣」樂趣的茶系。',
+    body: '青茶／烏龍茶透過搖青與做青工藝，在葉緣形成紅邊、葉心保持翠綠，造就了極具層次的花香與果韻。\n\n沖泡清香型高山烏龍時，我們推薦 145ml 懷汝天青蓋碗，以 92°C 水溫忠實還原高揚香氣；若品飲重發酵或中重焙火的凍頂、鐵觀音與單叢，則可換上 120ml 宜興原礦朱泥水平壺，以 95°C 高溫快沖，逼出茶湯飽滿的膠質與回甘喉韻。'
   }
 ];
 
-const articleState = { category: 'all' };
+const DEFAULT_TEA_SUBS = ['綠茶', '白茶', '黃茶', '青茶／烏龍茶', '紅茶', '黑茶'];
+const articleState = { category: 'all', subCategory: 'all' };
+
+function getSubCategoriesFor(cat) {
+  const dynamic = ARTICLES
+    .filter(a => (cat === 'all' || a.category === cat) && a.subCategory && a.subCategory.trim())
+    .map(a => a.subCategory.trim());
+  const base = cat === '探索六大茶系' ? DEFAULT_TEA_SUBS : [];
+  return Array.from(new Set([...base, ...dynamic]));
+}
+
+function renderArticleSubTabs() {
+  const wrap = document.getElementById('teaSubTabs');
+  if (!wrap) return;
+  if (articleState.category === 'all') {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+  const subs = getSubCategoriesFor(articleState.category);
+  if (subs.length === 0) {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.classList.remove('hidden');
+  const allActive = articleState.subCategory === 'all';
+  wrap.innerHTML = [
+    `<span class="text-stoneLight mr-1">${articleState.category === '探索六大茶系' ? '六大茶系：' : '小分類：'}</span>`,
+    `<button type="button" data-art-sub="all" aria-pressed="${allActive}" class="art-sub-pill px-3 py-1.5 cursor-pointer transition-colors border ${allActive ? 'border-ink bg-ink text-plaster' : 'border-hairline text-stone hover:border-ink'}">全部</button>`,
+    ...subs.map(sub => {
+      const active = articleState.subCategory === sub;
+      return `<button type="button" data-art-sub="${sub}" aria-pressed="${active}" class="art-sub-pill px-3 py-1.5 cursor-pointer transition-colors border ${active ? 'border-celadon bg-celadon text-plaster' : 'border-hairline text-stone hover:border-ink'}">${sub}</button>`;
+    })
+  ].join('');
+
+  wrap.querySelectorAll('.art-sub-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      articleState.subCategory = btn.dataset.artSub;
+      renderArticleSubTabs();
+      renderArticles();
+    });
+  });
+}
 
 async function loadRemoteArticles() {
   if (location.protocol === 'file:') return;
@@ -1346,6 +1416,7 @@ async function loadRemoteArticles() {
     const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
     if (list.length > 0) {
       ARTICLES = list.map(a => ({ ...a, cover: normalizeMediaPath(a.cover) }));
+      renderArticleSubTabs();
       renderArticles();
     }
   } catch (e) {}
@@ -1355,7 +1426,11 @@ function renderArticles() {
   const grid = document.getElementById('articleGrid');
   if (!grid) return;
   const empty = document.getElementById('emptyArticleState');
-  const list = ARTICLES.filter(a => articleState.category === 'all' || a.category === articleState.category);
+  const list = ARTICLES.filter(a => {
+    if (articleState.category !== 'all' && a.category !== articleState.category) return false;
+    if (articleState.subCategory !== 'all' && (a.subCategory || '').trim() !== articleState.subCategory) return false;
+    return true;
+  });
 
   if (list.length === 0) {
     grid.innerHTML = '';
@@ -1367,6 +1442,7 @@ function renderArticles() {
   grid.innerHTML = list.map((a, idx) => {
     const span = idx === 0 ? 'md:col-span-7' : (idx === 1 ? 'md:col-span-5 md:mt-12' : 'md:col-span-6');
     const aspect = idx === 0 ? 'aspect-[16/10]' : 'aspect-[4/3]';
+    const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
     return `
       <article class="${span} group reveal-fade">
         <button type="button" onclick="openArticleModal('${a.id}')" class="w-full text-left cursor-pointer block">
@@ -1374,7 +1450,7 @@ function renderArticles() {
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
           </div>
           <div class="pt-5 space-y-2.5 border-b border-hairline pb-6">
-            <div class="text-xs tracking-[0.16em] text-stoneLight tabular-nums">${a.date || ''}・${a.category || ''}・${a.author || '嵐山器室'}</div>
+            <div class="text-xs tracking-[0.16em] text-stoneLight tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</div>
             <h2 class="font-editorial text-xl sm:text-2xl text-ink group-hover:text-celadon transition-colors leading-snug">${a.title}</h2>
             <p class="text-xs sm:text-sm text-stone leading-relaxed line-clamp-2">${a.excerpt || ''}</p>
             <span class="arch-link text-xs tracking-[0.18em] text-ink pt-2">閱讀全文</span>
@@ -1392,12 +1468,13 @@ function openArticleModal(id) {
   const bodyEl = document.getElementById('articleModalBody');
   if (!a || !modal || !bodyEl) return;
   state.lastOpener = document.activeElement;
+  const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
   const paragraphs = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p =>
     `<p class="text-sm sm:text-base text-stone leading-[1.95]">${p.replace(/\n/g, '<br />')}</p>`
   ).join('');
   bodyEl.innerHTML = `
     <div class="space-y-3 pt-2">
-      <div class="text-xs tracking-[0.18em] text-celadon tabular-nums">${a.date || ''}・${a.category || ''}・${a.author || '嵐山器室'}</div>
+      <div class="text-xs tracking-[0.18em] text-celadon tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</div>
       <h2 id="articleModalTitle" class="font-editorial text-2xl sm:text-3xl font-normal text-ink leading-[1.35]">${a.title}</h2>
     </div>
     ${a.cover ? `<div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline"><img src="${a.cover}" alt="${a.title}" class="w-full h-full object-cover" /></div>` : ''}
