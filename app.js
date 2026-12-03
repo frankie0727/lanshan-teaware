@@ -311,24 +311,15 @@ function renderProducts() {
   }
 
   if (empty) empty.classList.add('hidden');
-  const layoutPatterns = [
-    { span: 'md:col-span-7', aspect: 'aspect-[16/11]', offset: '' },
-    { span: 'md:col-span-5', aspect: 'aspect-[4/5]', offset: 'md:mt-16' },
-    { span: 'md:col-span-5', aspect: 'aspect-[4/5]', offset: '' },
-    { span: 'md:col-span-7', aspect: 'aspect-[16/11]', offset: 'md:mt-12' },
-    { span: 'md:col-span-6', aspect: 'aspect-[4/3]', offset: '' },
-    { span: 'md:col-span-6', aspect: 'aspect-[4/3]', offset: 'md:mt-10' }
-  ];
 
-  grid.innerHTML = list.map((p, idx) => {
-    const pat = layoutPatterns[idx % layoutPatterns.length];
+  grid.innerHTML = list.map(p => {
     const isWished = state.wishlist.has(p.id);
     const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
     const isInquiry = p.status === 'inquiry';
     const wishBtnVisibility = isWished ? 'opacity-100' : 'opacity-85 hover:opacity-100 focus:opacity-100';
     return `
-      <article class="${pat.span} ${pat.offset} group">
-        <div class="reveal-curtain relative ${pat.aspect} bg-plasterDeep overflow-hidden">
+      <article class="group">
+        <div class="reveal-curtain relative aspect-square bg-plasterDeep overflow-hidden">
           <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
             <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
             ${p.img2 ? `<img src="${p.img2}" alt="${p.name} 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
