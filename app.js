@@ -1550,9 +1550,9 @@ function renderArticleDetailPage() {
     ? `journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
     : 'journal.html';
 
-  const paragraphs = Array.isArray(a.sections) && a.sections.length
-    ? renderArticleSections(a.sections)
-    : renderMarkdownBody(a.body || '');
+  const bodyHtml = Array.isArray(a.sections) && a.sections.length > 0
+    ? renderEditorialSections(a.sections)
+    : `<div class="space-y-6">${renderMarkdownBody(a.body || '')}</div>`;
 
   const prev = idx > 0 ? ARTICLES[idx - 1] : null;
   const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
@@ -1561,23 +1561,26 @@ function renderArticleDetailPage() {
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.18em] text-stoneLight">
         <a href="${backUrl}" class="arch-link text-ink hover:text-celadon py-1">← 返回${a.subCategory || a.category || '茶席誌'}</a>
-        <span class="tabular-nums">${[a.date, catLabel, a.author || '嵐山器室', a.readTime].filter(Boolean).join('・')}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          ${a.readTime ? `<span class="text-stone">${a.readTime}</span>` : ''}
+          <span class="tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</span>
+        </div>
       </div>
 
-      <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.28] pt-2">
+      <h1 class="font-editorial text-3xl sm:text-[42px] font-normal text-ink leading-[1.32] pt-2">
         ${a.title}
       </h1>
 
-      ${a.excerpt ? `<p class="text-sm sm:text-base text-stone leading-relaxed border-l-2 border-celadon pl-4 py-1">${a.excerpt}</p>` : ''}
+      ${a.excerpt ? `<p class="text-sm sm:text-base text-stone leading-[1.95] border-l-2 border-celadon pl-5 py-1">${a.excerpt}</p>` : ''}
 
       ${a.cover ? `
-        <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline my-8">
+        <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline my-10">
           <img src="${a.cover}" alt="${a.title}" class="w-full h-full object-cover" />
         </div>
       ` : ''}
 
-      <div class="space-y-6 pt-4">
-        ${paragraphs}
+      <div class="pt-2">
+        ${bodyHtml}
       </div>
 
       <nav aria-label="文章上下篇切換" class="mt-16 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs">
@@ -1619,70 +1622,88 @@ function formatInlineMarkdown(text) {
   return out;
 }
 
-function formatProseHtml(text) {
-  return escapeHtml(String(text || ''))
-    .replace(/&lt;strong&gt;([\s\S]*?)&lt;\/strong&gt;/g, '<strong class="font-medium text-ink">$1</strong>')
-    .replace(/&lt;em&gt;([\s\S]*?)&lt;\/em&gt;/g, '<em>$1</em>');
-}
-
-function renderArticleSections(sections) {
+function renderEditorialSections(sections) {
   return sections.map(sec => {
-    if (!sec || !sec.type) return '';
     if (sec.type === 'prose') {
-      const list = Array.isArray(sec.paragraphs) ? sec.paragraphs : [];
-      return list.map((p, idx) => {
-        const dropClass = sec.dropCap && idx === 0
-          ? 'first-letter:font-editorial first-letter:text-4xl first-letter:float-left first-letter:mr-2.5 first-letter:leading-[0.9] first-letter:text-ink '
-          : '';
-        return `<p class="${dropClass}text-sm sm:text-base text-stone leading-[2]">${formatProseHtml(p)}</p>`;
-      }).join('');
-    }
-    if (sec.type === 'sectionHeading') {
       return `
-        <div class="pt-8 pb-2 border-t border-hairline mt-10">
-          <div class="text-[11px] tracking-[0.22em] text-celadon uppercase tabular-nums">${escapeHtml([sec.num, sec.en].filter(Boolean).join(' — '))}</div>
-          <h2 class="font-editorial text-2xl sm:text-3xl text-ink leading-[1.35] mt-2">${escapeHtml(sec.title || '')}</h2>
+        <div class="article-prose space-y-6">
+          ${sec.paragraphs.map((p, idx) => `<p class="${sec.dropCap && idx === 0 ? 'lead-drop' : ''}">${p}</p>`).join('')}
         </div>
       `;
     }
-    if (sec.type === 'figure') {
-      const safeSrc = escapeHtml(normalizeMediaPath(sec.src || ''));
-      const alt = escapeHtml(sec.alt || '');
-      const caption = escapeHtml(sec.caption || '');
+    if (sec.type === 'sectionHeading') {
       return `
-        <figure class="my-8 space-y-2.5">
-          <img src="${safeSrc}" alt="${alt}" loading="lazy" class="w-full h-auto border border-hairline bg-plasterDeep" />
-          ${caption ? `<figcaption class="text-xs text-stoneLight tracking-wider leading-relaxed">${caption}</figcaption>` : ''}
-        </figure>
+        <div class="mt-14 mb-7 pt-8 border-t border-hairline">
+          <div class="flex items-center gap-3 text-[11px] tracking-[0.24em] text-celadon uppercase">
+            <span class="font-cormorant italic text-sm font-medium">${sec.num}</span>
+            <span class="w-6 h-px bg-celadon/40"></span>
+            <span>${sec.en}</span>
+          </div>
+          <div class="mt-2.5 inline-block">
+            <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.45] font-normal tracking-wide">
+              ${sec.title}
+            </h3>
+            <svg class="w-56 sm:w-64 h-3 mt-1.5 text-clay/75" viewBox="0 0 260 12" fill="none" aria-hidden="true">
+              <path d="M1 7.2C24 6.1 58 4.8 96 5.1C138 5.4 182 6.9 224 5.8C239 5.4 251 4.9 259 4.5C251 5.3 238 6.1 223 6.6C180 7.9 136 6.6 95 6.3C57 6.0 24 7.0 1 7.6Z" fill="currentColor" />
+              <path d="M18 9.6C68 8.3 128 8.6 196 9.3" stroke="rgb(var(--rgb-celadon))" stroke-opacity="0.4" stroke-width="0.6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
       `;
     }
     if (sec.type === 'quote') {
-      return `<blockquote class="my-8 border-l-2 border-celadon pl-5 py-2 font-editorial text-lg sm:text-xl text-ink/90 leading-[1.8]">${escapeHtml(sec.text || '')}</blockquote>`;
+      return `<div class="article-prose"><blockquote>${sec.text}</blockquote></div>`;
+    }
+    if (sec.type === 'figure') {
+      const safeSrc = normalizeMediaPath(sec.src);
+      return `
+        <figure class="my-12 space-y-3">
+          <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
+            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.caption || '')}</figcaption>
+        </figure>
+      `;
     }
     if (sec.type === 'magazineVisualSplit') {
-      const renderCard = (item, accent) => {
-        if (!item) return '';
-        return `
-          <div class="bg-plaster border border-hairline p-6 space-y-4">
-            <div class="text-[11px] tracking-[0.2em] ${accent ? 'text-celadon' : 'text-stoneLight'} uppercase">${escapeHtml(item.tag || '')}</div>
-            <h3 class="font-editorial text-xl text-ink">${escapeHtml(item.title || '')}</h3>
-            <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-xs tabular-nums">
-              <div><div class="text-[10px] text-stoneLight tracking-wider mb-0.5">水溫</div><div class="text-ink font-medium">${escapeHtml(item.temp || '')}</div></div>
-              <div><div class="text-[10px] text-stoneLight tracking-wider mb-0.5">時間</div><div class="text-ink font-medium">${escapeHtml(item.time || '')}</div></div>
-              <div><div class="text-[10px] text-stoneLight tracking-wider mb-0.5">茶水比</div><div class="text-ink font-medium">${escapeHtml(item.ratio || '')}</div></div>
-            </div>
-            <p class="text-xs sm:text-sm text-stone leading-relaxed">${escapeHtml(item.desc || '')}</p>
-          </div>
-        `;
-      };
+      const leafSketch = `
+        <svg class="w-12 h-12 text-celadon/80 shrink-0" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 36C12 22 22 12 36 10C34 24 26 34 12 36Z" />
+          <path d="M12 36C19 29 26 22 35 11" />
+          <path d="M21 27C22 23 23 20 26 18" stroke-opacity="0.6" />
+          <path d="M18 30C22 29 25 28 28 25" stroke-opacity="0.6" />
+        </svg>
+      `;
       return `
-        <section class="my-10 border border-hairline bg-plasterDeep/50 p-6 sm:p-8 space-y-6">
-          ${sec.eyebrow ? `<div class="text-[11px] tracking-[0.22em] text-celadon uppercase">${escapeHtml(sec.eyebrow)}</div>` : ''}
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            ${renderCard(sec.hot, false)}
-            ${renderCard(sec.cold, true)}
+        <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
+          <div class="flex items-center gap-4">
+            ${leafSketch}
+            <div>
+              <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">RITUAL NOTES・茶席時間手札</div>
+              <div class="font-editorial text-lg text-ink mt-0.5">兩種溫度，各自盛開的碧螺春</div>
+            </div>
           </div>
-        </section>
+
+          <div class="space-y-7">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="font-editorial text-lg text-clay font-medium">其一・${escapeHtml(sec.hot?.title || '溫潤熱沖')}</span>
+                <span class="font-editorial text-sm text-ink tracking-[0.08em]">水溫 ${escapeHtml(sec.hot?.temp || '75–80°C')} ・ 置茶 ${escapeHtml(sec.hot?.ratio || '5g / 150ml')} ・ ${escapeHtml(sec.hot?.time || '首泡 45 秒')}</span>
+              </div>
+              <p class="text-sm text-stone leading-[2]">${sec.hot?.desc || ''}</p>
+            </div>
+
+            <div class="w-16 h-px bg-hairline"></div>
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="font-editorial text-lg text-celadon font-medium">其二・${escapeHtml(sec.cold?.title || '低溫冷萃')}</span>
+                <span class="font-editorial text-sm text-ink tracking-[0.08em]">${escapeHtml(sec.cold?.temp || '4°C 冷藏')} ・ 置茶 ${escapeHtml(sec.cold?.ratio || '2g / 200ml')} ・ ${escapeHtml(sec.cold?.time || '靜置 6–8 小時')}</span>
+              </div>
+              <p class="text-sm text-stone leading-[2]">${sec.cold?.desc || ''}</p>
+            </div>
+          </div>
+        </aside>
       `;
     }
     return '';

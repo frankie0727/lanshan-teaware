@@ -428,3 +428,36 @@ canvas {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.article-prose p {
+  font-size: 1rem;
+  line-height: 2.1;
+  color: var(--color-stone);
+  letter-spacing: 0.03em;
+}
+
+.article-prose p.lead-drop::first-letter {
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: 2.85rem;
+  float: left;
+  line-height: 1;
+  padding-right: 0.7rem;
+  padding-top: 0.25rem;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.article-prose strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.article-prose blockquote {
+  border-left: 2px solid var(--color-celadon);
+  padding: 0.4rem 0 0.4rem 1.5rem;
+  margin: 2.75rem 0;
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.95;
+  color: var(--color-ink);
+}
