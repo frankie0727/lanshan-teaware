@@ -1624,10 +1624,14 @@ function formatInlineMarkdown(text) {
 
 function renderEditorialSections(sections) {
   return sections.map(sec => {
+    if (!sec || !sec.type) return '';
     if (sec.type === 'prose') {
+      const list = Array.isArray(sec.paragraphs)
+        ? sec.paragraphs
+        : String(sec.content || '').split(/\n\s*\n/).filter(Boolean);
       return `
         <div class="article-prose space-y-6">
-          ${sec.paragraphs.map((p, idx) => `<p class="${sec.dropCap && idx === 0 ? 'lead-drop' : ''}">${p}</p>`).join('')}
+          ${list.map((p, idx) => `<p class="${sec.dropCap && idx === 0 ? 'lead-drop' : ''}">${p}</p>`).join('')}
         </div>
       `;
     }
@@ -1635,13 +1639,13 @@ function renderEditorialSections(sections) {
       return `
         <div class="mt-14 mb-7 pt-8 border-t border-hairline">
           <div class="flex items-center gap-3 text-[11px] tracking-[0.24em] text-celadon uppercase">
-            <span class="font-cormorant italic text-sm font-medium">${sec.num}</span>
+            <span class="font-cormorant italic text-sm font-medium">${escapeHtml(sec.num || '')}</span>
             <span class="w-6 h-px bg-celadon/40"></span>
-            <span>${sec.en}</span>
+            <span>${escapeHtml(sec.en || '')}</span>
           </div>
           <div class="mt-2.5 inline-block">
             <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.45] font-normal tracking-wide">
-              ${sec.title}
+              ${escapeHtml(sec.title || '')}
             </h3>
             <svg class="w-56 sm:w-64 h-3 mt-1.5 text-clay/75" viewBox="0 0 260 12" fill="none" aria-hidden="true">
               <path d="M1 7.2C24 6.1 58 4.8 96 5.1C138 5.4 182 6.9 224 5.8C239 5.4 251 4.9 259 4.5C251 5.3 238 6.1 223 6.6C180 7.9 136 6.6 95 6.3C57 6.0 24 7.0 1 7.6Z" fill="currentColor" />
@@ -1652,14 +1656,15 @@ function renderEditorialSections(sections) {
       `;
     }
     if (sec.type === 'quote') {
-      return `<div class="article-prose"><blockquote>${sec.text}</blockquote></div>`;
+      const quoteText = sec.text || sec.content || '';
+      return `<div class="article-prose"><blockquote>${quoteText}</blockquote></div>`;
     }
     if (sec.type === 'figure') {
       const safeSrc = normalizeMediaPath(sec.src);
       return `
         <figure class="my-12 space-y-3">
           <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
-            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || sec.caption || '')}" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.caption || '')}</figcaption>
         </figure>
@@ -1674,6 +1679,29 @@ function renderEditorialSections(sections) {
           <path d="M18 30C22 29 25 28 28 25" stroke-opacity="0.6" />
         </svg>
       `;
+      if (Array.isArray(sec.items) && sec.items.length > 0) {
+        const itemsHtml = sec.items.map((item, idx) => `
+          ${idx > 0 ? '<div class="w-16 h-px bg-hairline"></div>' : ''}
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span class="font-editorial text-lg ${idx % 2 === 0 ? 'text-clay' : 'text-celadon'} font-medium">${escapeHtml(item.label || '')}</span>
+            </div>
+            <p class="text-sm text-stone leading-[2]">${escapeHtml(item.detail || '')}</p>
+          </div>
+        `).join('');
+        return `
+          <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
+            <div class="flex items-center gap-4">
+              ${leafSketch}
+              <div>
+                <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">RITUAL NOTES・${escapeHtml(sec.title || '茶席時間手札')}</div>
+                <div class="font-editorial text-lg text-ink mt-0.5">${escapeHtml(sec.title || '茶席時間手札')}</div>
+              </div>
+            </div>
+            <div class="space-y-7">${itemsHtml}</div>
+          </aside>
+        `;
+      }
       return `
         <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
           <div class="flex items-center gap-4">
