@@ -1550,7 +1550,9 @@ function renderArticleDetailPage() {
     ? `journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
     : 'journal.html';
 
-  const paragraphs = renderMarkdownBody(a.body || '');
+  const paragraphs = Array.isArray(a.sections) && a.sections.length
+    ? renderArticleSections(a.sections)
+    : renderMarkdownBody(a.body || '');
 
   const prev = idx > 0 ? ARTICLES[idx - 1] : null;
   const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
@@ -1559,7 +1561,7 @@ function renderArticleDetailPage() {
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.18em] text-stoneLight">
         <a href="${backUrl}" class="arch-link text-ink hover:text-celadon py-1">← 返回${a.subCategory || a.category || '茶席誌'}</a>
-        <span class="tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</span>
+        <span class="tabular-nums">${[a.date, catLabel, a.author || '嵐山器室', a.readTime].filter(Boolean).join('・')}</span>
       </div>
 
       <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.28] pt-2">
@@ -1615,6 +1617,76 @@ function formatInlineMarkdown(text) {
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-medium text-ink">$1</strong>');
   out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   return out;
+}
+
+function formatProseHtml(text) {
+  return escapeHtml(String(text || ''))
+    .replace(/&lt;strong&gt;([\s\S]*?)&lt;\/strong&gt;/g, '<strong class="font-medium text-ink">$1</strong>')
+    .replace(/&lt;em&gt;([\s\S]*?)&lt;\/em&gt;/g, '<em>$1</em>');
+}
+
+function renderArticleSections(sections) {
+  return sections.map(sec => {
+    if (!sec || !sec.type) return '';
+    if (sec.type === 'prose') {
+      const list = Array.isArray(sec.paragraphs) ? sec.paragraphs : [];
+      return list.map((p, idx) => {
+        const dropClass = sec.dropCap && idx === 0
+          ? 'first-letter:font-editorial first-letter:text-4xl first-letter:float-left first-letter:mr-2.5 first-letter:leading-[0.9] first-letter:text-ink '
+          : '';
+        return `<p class="${dropClass}text-sm sm:text-base text-stone leading-[2]">${formatProseHtml(p)}</p>`;
+      }).join('');
+    }
+    if (sec.type === 'sectionHeading') {
+      return `
+        <div class="pt-8 pb-2 border-t border-hairline mt-10">
+          <div class="text-[11px] tracking-[0.22em] text-celadon uppercase tabular-nums">${escapeHtml([sec.num, sec.en].filter(Boolean).join(' — '))}</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-ink leading-[1.35] mt-2">${escapeHtml(sec.title || '')}</h2>
+        </div>
+      `;
+    }
+    if (sec.type === 'figure') {
+      const safeSrc = escapeHtml(normalizeMediaPath(sec.src || ''));
+      const alt = escapeHtml(sec.alt || '');
+      const caption = escapeHtml(sec.caption || '');
+      return `
+        <figure class="my-8 space-y-2.5">
+          <img src="${safeSrc}" alt="${alt}" loading="lazy" class="w-full h-auto border border-hairline bg-plasterDeep" />
+          ${caption ? `<figcaption class="text-xs text-stoneLight tracking-wider leading-relaxed">${caption}</figcaption>` : ''}
+        </figure>
+      `;
+    }
+    if (sec.type === 'quote') {
+      return `<blockquote class="my-8 border-l-2 border-celadon pl-5 py-2 font-editorial text-lg sm:text-xl text-ink/90 leading-[1.8]">${escapeHtml(sec.text || '')}</blockquote>`;
+    }
+    if (sec.type === 'magazineVisualSplit') {
+      const renderCard = (item, accent) => {
+        if (!item) return '';
+        return `
+          <div class="bg-plaster border border-hairline p-6 space-y-4">
+            <div class="text-[11px] tracking-[0.2em] ${accent ? 'text-celadon' : 'text-stoneLight'} uppercase">${escapeHtml(item.tag || '')}</div>
+            <h3 class="font-editorial text-xl text-ink">${escapeHtml(item.title || '')}</h3>
+            <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-xs tabular-nums">
+              <div><div class="text-[10px] text-stoneLight tracking-wider mb-0.5">水溫</div><div class="text-ink font-medium">${escapeHtml(item.temp || '')}</div></div>
+              <div><div class="text-[10px] text-stoneLight tracking-wider mb-0.5">時間</div><div class="text-ink font-medium">${escapeHtml(item.time || '')}</div></div>
+              <div><div class="text-[10px] text-stoneLight tracking-wider mb-0.5">茶水比</div><div class="text-ink font-medium">${escapeHtml(item.ratio || '')}</div></div>
+            </div>
+            <p class="text-xs sm:text-sm text-stone leading-relaxed">${escapeHtml(item.desc || '')}</p>
+          </div>
+        `;
+      };
+      return `
+        <section class="my-10 border border-hairline bg-plasterDeep/50 p-6 sm:p-8 space-y-6">
+          ${sec.eyebrow ? `<div class="text-[11px] tracking-[0.22em] text-celadon uppercase">${escapeHtml(sec.eyebrow)}</div>` : ''}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${renderCard(sec.hot, false)}
+            ${renderCard(sec.cold, true)}
+          </div>
+        </section>
+      `;
+    }
+    return '';
+  }).join('');
 }
 
 function renderMarkdownBody(md) {
