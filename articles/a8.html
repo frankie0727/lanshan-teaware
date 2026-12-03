@@ -25,7 +25,7 @@
 <body class="bg-plaster text-ink selection:bg-celadon selection:text-plaster" data-page="article">
 
   <header id="siteHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 is-scrolled is-solid-header">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-14 md:h-20 flex items-center justify-between gap-6">
       <a href="../index.html" class="flex items-baseline gap-3 group py-2">
         <span class="font-editorial text-lg tracking-[0.28em] font-medium">嵐山器室</span>
         <span class="hidden sm:inline font-cormorant italic text-sm tracking-[0.18em] opacity-80">Lanshan</span>
@@ -41,10 +41,10 @@
         <a href="../exhibition.html" class="nav-link arch-link py-2 ">主理人</a>
       </nav>
 
-      <div class="flex items-center gap-4 sm:gap-5 text-xs tracking-[0.16em]">
+      <div class="hidden md:flex items-center gap-5 text-xs tracking-[0.16em]">
         <button id="themeToggleBtn" type="button" aria-label="切換日夜茶室模式" aria-pressed="false" class="arch-link py-2 px-1 cursor-pointer min-h-[44px]">深色</button>
         <button id="toggleSearchBtn" type="button" class="arch-link py-2 px-1 cursor-pointer min-h-[44px]" aria-expanded="false" aria-controls="searchBarWrap">搜尋</button>
-        <button id="wishlistFilterBtn" type="button" aria-pressed="false" class="hidden sm:inline-flex items-center gap-1.5 py-2 px-1 cursor-pointer min-h-[44px] border-b border-transparent transition-colors">
+        <button id="wishlistFilterBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 py-2 px-1 cursor-pointer min-h-[44px] border-b border-transparent transition-colors">
           <span>收藏</span>
           <span id="wishlistCount" class="tabular-nums opacity-80">(0)</span>
         </button>
@@ -52,9 +52,15 @@
           <span>茶袋</span>
           <span id="cartCount" class="tabular-nums">(0)</span>
         </button>
-        <button id="mobileMenuBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden py-2 px-2 cursor-pointer min-h-[44px]">選單</button>
       </div>
     </div>
+
+    <nav aria-label="行動版主導覽" class="md:hidden max-w-[1400px] mx-auto px-6 pb-3 flex items-center justify-between gap-2 text-xs tracking-[0.12em]">
+      <a href="../philosophy.html" class="py-1.5">空間哲學</a>
+      <a href="../collection.html" class="py-1.5">器物選集</a>
+      <a href="../journal.html" class="py-1.5 font-medium text-celadon">茶席誌</a>
+      <a href="../exhibition.html" class="py-1.5">主理人</a>
+    </nav>
 
     <div id="searchBarWrap" class="hidden bg-plaster text-ink border-b border-hairline px-6 md:px-12 py-4">
       <form id="globalSearchForm" class="max-w-2xl mx-auto flex items-center gap-4">
