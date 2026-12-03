@@ -712,14 +712,25 @@ function base64ToUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
+function normalizeMediaPath(src) {
+  if (!src || typeof src !== 'string') return '';
+  if (src.startsWith('/images/')) return '.' + src;
+  return src;
+}
+
 async function loadRemoteCatalog() {
   if (location.protocol === 'file:') return;
   try {
     const res = await fetch('./products.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
-    if (Array.isArray(data) && data.length > 0) {
-      PRODUCTS = data;
+    const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+    if (list.length > 0) {
+      PRODUCTS = list.map(p => ({
+        ...p,
+        img: normalizeMediaPath(p.img),
+        img2: normalizeMediaPath(p.img2)
+      }));
       renderProducts();
       renderCart();
     }
@@ -909,8 +920,9 @@ async function testGitHubAndSync() {
     badge.className = 'text-xs px-3 py-1 bg-celadon text-plaster';
     try {
       const file = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
-      const remoteList = JSON.parse(base64ToUtf8(file.content));
-      if (Array.isArray(remoteList) && remoteList.length > 0) {
+      const parsed = JSON.parse(base64ToUtf8(file.content));
+      const remoteList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+      if (remoteList.length > 0) {
         PRODUCTS = remoteList;
         renderAdminProductList();
         renderProducts();
@@ -966,7 +978,7 @@ async function publishCatalogToGitHub() {
       method: 'PUT',
       body: JSON.stringify({
         message: 'chore: update products catalog via lanshan admin',
-        content: utf8ToBase64(JSON.stringify(PRODUCTS, null, 2)),
+        content: utf8ToBase64(JSON.stringify({ items: PRODUCTS }, null, 2)),
         branch,
         ...(jsonSha ? { sha: jsonSha } : {})
       })
@@ -1271,12 +1283,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!document.getElementById('adminModal').classList.contains('hidden')) closeAdminModal();
-    else if (!document.getElementById('productModal').classList.contains('hidden')) closeProductModal();
-    else if (!document.getElementById('inquiryModal').classList.contains('hidden')) closeInquiryModal();
-    else if (!document.getElementById('cartDrawerOverlay').classList.contains('hidden')) closeCart();
+    if (!document.getElementById('adminModal')?.classList.contains('hidden')) closeAdminModal();
+    else if (document.getElementById('articleModal') && !document.getElementById('articleModal').classList.contains('hidden')) closeArticleModal();
+    else if (!document.getElementById('productModal')?.classList.contains('hidden')) closeProductModal();
+    else if (!document.getElementById('inquiryModal')?.classList.contains('hidden')) closeInquiryModal();
+    else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();
   });
 
+  document.querySelectorAll('.art-cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      articleState.category = btn.dataset.artCat;
+      document.querySelectorAll('.art-cat-pill').forEach(b => {
+        const active = b.dataset.artCat === articleState.category;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = `art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+      });
+      renderArticles();
+    });
+  });
+
+  renderArticles();
+  loadRemoteArticles();
   initThemeToggle();
   initLenisAndGSAP();
   initHorizontalShowcase();
@@ -1284,6 +1311,110 @@ document.addEventListener('DOMContentLoaded', () => {
   initExhibitionWaterShader();
   initFloatingFilterPill();
 });
+
+let ARTICLES = [
+  {
+    id: 'a1',
+    title: '為什麼一只 145ml 的蓋碗，最能陪你走過四季茶湯？',
+    date: '2026.11.28',
+    category: '器物誌',
+    author: '陳宇馨',
+    cover: './images/tea_01.jpg',
+    excerpt: '初入中式工夫茶席時，許多人會先被造型繁複的紫砂壺吸引；但真正每天早上都會伸手拿起的，往往是那只胎壁薄厚適中、出湯乾脆的白瓷或天青蓋碗。',
+    body: '在台北民生本舖的感官品茗課堂上，我最常被問到的問題是：「第一件茶器應該買壺還是買蓋碗？」\n\n如果希望這只器物能陪你喝過春天的文山包種、夏天的白毫烏龍，到秋冬的高山重焙茶，135 至 150 毫升的蓋碗往往是最誠實的起點。\n\n瓷胎不吸味，能如實呈現每一泡茶湯的香氣高低與葉底舒展；而微撇的碗口弧度，則決定了手指執持時是否燙手、傾倒時水流能否俐落斷水。選器之前，先讓手掌與水位對話，器物自然會留在你的日常裡。'
+  },
+  {
+    id: 'a2',
+    title: '感官品茗筆記：當茶湯遇到老岩泥的雙重氣孔',
+    date: '2026.12.01',
+    category: '主理人專欄',
+    author: '陳宇馨',
+    cover: './images/tea_03.jpg',
+    excerpt: '同一款二十年陳年老烏龍，分別以景德鎮薄胎白瓷與台灣三次還原燒老岩泥沖泡，入口的滑順度與喉韻竟呈現截然不同的空間感。',
+    body: '感官品茗不只是用舌尖分辨苦澀與甘甜，更包含嗅覺、觸覺，以及茶湯滑過咽喉時的重量感。\n\n台灣天然老岩泥經過多次高溫還原燒成後，胎體內留有豐富的微細氣孔。當滾水注入壺中，礦物質與微孔結構會柔和地修飾水質中的銳利感，將老茶或炭焙茶容易出現的燥氣收攏。\n\n若你習慣在冬夜獨自泡一壺熟普或老烏龍，不妨試試側把老岩泥壺——它不只保溫持久，更會在歲月浸潤中養出如山岩雨後般的溫潤光澤。'
+  }
+];
+
+const articleState = { category: 'all' };
+
+async function loadRemoteArticles() {
+  if (location.protocol === 'file:') return;
+  try {
+    const res = await fetch('./articles.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+    if (list.length > 0) {
+      ARTICLES = list.map(a => ({ ...a, cover: normalizeMediaPath(a.cover) }));
+      renderArticles();
+    }
+  } catch (e) {}
+}
+
+function renderArticles() {
+  const grid = document.getElementById('articleGrid');
+  if (!grid) return;
+  const empty = document.getElementById('emptyArticleState');
+  const list = ARTICLES.filter(a => articleState.category === 'all' || a.category === articleState.category);
+
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+  if (empty) empty.classList.add('hidden');
+
+  grid.innerHTML = list.map((a, idx) => {
+    const span = idx === 0 ? 'md:col-span-7' : (idx === 1 ? 'md:col-span-5 md:mt-12' : 'md:col-span-6');
+    const aspect = idx === 0 ? 'aspect-[16/10]' : 'aspect-[4/3]';
+    return `
+      <article class="${span} group reveal-fade">
+        <button type="button" onclick="openArticleModal('${a.id}')" class="w-full text-left cursor-pointer block">
+          <div class="reveal-curtain ${aspect} bg-plasterDeep overflow-hidden border border-hairline">
+            <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
+          </div>
+          <div class="pt-5 space-y-2.5 border-b border-hairline pb-6">
+            <div class="text-xs tracking-[0.16em] text-stoneLight tabular-nums">${a.date || ''}・${a.category || ''}・${a.author || '嵐山器室'}</div>
+            <h2 class="font-editorial text-xl sm:text-2xl text-ink group-hover:text-celadon transition-colors leading-snug">${a.title}</h2>
+            <p class="text-xs sm:text-sm text-stone leading-relaxed line-clamp-2">${a.excerpt || ''}</p>
+            <span class="arch-link text-xs tracking-[0.18em] text-ink pt-2">閱讀全文</span>
+          </div>
+        </button>
+      </article>
+    `;
+  }).join('');
+  observeScrollAnimations();
+}
+
+function openArticleModal(id) {
+  const a = ARTICLES.find(x => x.id === id);
+  const modal = document.getElementById('articleModal');
+  const bodyEl = document.getElementById('articleModalBody');
+  if (!a || !modal || !bodyEl) return;
+  state.lastOpener = document.activeElement;
+  const paragraphs = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p =>
+    `<p class="text-sm sm:text-base text-stone leading-[1.95]">${p.replace(/\n/g, '<br />')}</p>`
+  ).join('');
+  bodyEl.innerHTML = `
+    <div class="space-y-3 pt-2">
+      <div class="text-xs tracking-[0.18em] text-celadon tabular-nums">${a.date || ''}・${a.category || ''}・${a.author || '嵐山器室'}</div>
+      <h2 id="articleModalTitle" class="font-editorial text-2xl sm:text-3xl font-normal text-ink leading-[1.35]">${a.title}</h2>
+    </div>
+    ${a.cover ? `<div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline"><img src="${a.cover}" alt="${a.title}" class="w-full h-full object-cover" /></div>` : ''}
+    <div class="space-y-5 pt-2">${paragraphs}</div>
+  `;
+  pauseSmoothScroll();
+  modal.classList.remove('hidden');
+  document.getElementById('closeArticleModalBtn')?.focus();
+}
+
+function closeArticleModal() {
+  const modal = document.getElementById('articleModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  resumeSmoothScroll();
+  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
+}
 
 function initThemeToggle() {
   const btn = document.getElementById('themeToggleBtn');
