@@ -1424,23 +1424,23 @@ function renderJournalNavMenus() {
   if (!menu) return;
   const primaryCats = ['探索六大茶系', '器物誌', '茶席手記', '泥料研究', '主理人專欄'];
   const itemsHtml = [
-    `<a href="journal.html" class="block px-4 py-2.5 text-ink hover:bg-plasterDeep transition-colors">全部文章</a>`,
+    `<a href="journal.html" class="nav-glass-item block px-4 py-2.5 transition-colors">全部文章</a>`,
     ...primaryCats.map(cat => {
       const subs = getSubCategoriesFor(cat);
       const url = `journal.html?cat=${encodeURIComponent(cat)}`;
       if (subs.length === 0) {
-        return `<a href="${url}" class="block px-4 py-2.5 text-ink hover:bg-plasterDeep transition-colors">${cat}</a>`;
+        return `<a href="${url}" class="nav-glass-item block px-4 py-2.5 transition-colors">${cat}</a>`;
       }
       return `
         <div class="nav-sub-item relative">
-          <a href="${url}" class="flex items-center justify-between px-4 py-2.5 text-ink hover:bg-plasterDeep transition-colors">
+          <a href="${url}" class="nav-glass-item flex items-center justify-between px-4 py-2.5 transition-colors">
             <span>${cat}</span>
-            <span class="text-stoneLight text-[10px]">›</span>
+            <span class="nav-glass-arrow text-[10px]">›</span>
           </a>
           <div class="nav-sub-menu absolute left-full top-0 pl-1.5 w-44 z-50">
-            <div class="bg-plaster text-ink border border-hairline shadow-lg py-1.5">
+            <div class="nav-glass-panel py-1.5">
               ${subs.map(sub => `
-                <a href="journal.html?cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(sub)}" class="block px-4 py-2 text-ink hover:bg-plasterDeep transition-colors">${sub}</a>
+                <a href="journal.html?cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(sub)}" class="nav-glass-item block px-4 py-2 transition-colors">${sub}</a>
               `).join('')}
             </div>
           </div>
@@ -1450,7 +1450,7 @@ function renderJournalNavMenus() {
   ].join('');
 
   menu.innerHTML = `
-    <div class="bg-plaster text-ink border border-hairline shadow-lg py-1.5 text-xs tracking-[0.14em]">
+    <div class="nav-glass-panel py-1.5 text-xs tracking-[0.14em]">
       ${itemsHtml}
     </div>
   `;

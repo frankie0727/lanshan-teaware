@@ -368,3 +368,36 @@ header:not(.is-scrolled) {
   pointer-events: auto;
   transform: translateX(0);
 }
+
+.nav-glass-panel {
+  background-color: rgb(var(--rgb-plaster) / 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 12px 32px rgba(24, 24, 22, 0.06);
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.nav-glass-item:hover {
+  background-color: rgb(var(--rgb-plaster-deep) / 0.72);
+}
+
+.nav-glass-arrow {
+  color: var(--color-stone-light);
+}
+
+header:not(.is-scrolled) .nav-glass-panel {
+  background-color: rgba(24, 24, 22, 0.72);
+  color: #F4F1EA;
+  border-color: rgba(244, 241, 234, 0.16);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+header:not(.is-scrolled) .nav-glass-item:hover {
+  background-color: rgba(244, 241, 234, 0.1);
+}
+
+header:not(.is-scrolled) .nav-glass-arrow {
+  color: rgba(244, 241, 234, 0.6);
+}
