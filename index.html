@@ -8,14 +8,6 @@
     .brush-clip { clip-path: inset(0 0 100% 0); }
     .brush-clip-h { clip-path: inset(0 100% 0 0); }
     .scroll-grade { filter: saturate(0.85) contrast(0.96) sepia(0.05); }
-    .seal-stamp {
-      display: inline-flex; align-items: center; justify-content: center;
-      writing-mode: vertical-rl;
-      border: 1.5px solid rgba(176, 64, 50, 0.76);
-      color: rgba(176, 64, 50, 0.88);
-      padding: 6px 4px; font-size: 11px; letter-spacing: 0.22em; line-height: 1.1; border-radius: 2px;
-      user-select: none;
-    }
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>嵐山器室 LANSHAN ATELIER｜當代東方茶器與空間選物</title>
@@ -100,42 +92,35 @@
   </header>
 
   <main>
-    <!-- 重新編排的首圖：直書書法展覽序幕，徹底跳脫原本底欄橫排 -->
-    <section id="hero" class="always-dark-section relative h-[100svh] min-h-[660px] max-h-[1080px] w-full overflow-hidden bg-obsidian text-plaster">
+    <!-- 重新編排的首圖：手機版採不裁切畫幅呈現，桌機版維持滿版直書書法序幕 -->
+    <section id="hero" class="always-dark-section relative pt-16 pb-10 md:pt-0 md:pb-0 md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-obsidian text-plaster">
       <h1 class="sr-only">以器造境，在留白處安頓一席茶湯 — 嵐山器室冬至茶席策展</h1>
-      <img src="./images/hero.jpg" alt="嵐山器室茶席空間實景" fetchpriority="high" decoding="async" data-parallax class="hero-img-zoom scroll-grade absolute inset-0 w-full h-full object-cover opacity-80" />
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/25 to-obsidian"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/55 via-transparent to-obsidian/65"></div>
+      <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:absolute md:inset-0 overflow-hidden">
+        <img src="./images/hero.jpg" alt="嵐山器室茶席空間實景" fetchpriority="high" decoding="async" data-parallax class="hero-img-zoom scroll-grade absolute inset-0 w-full h-full object-cover object-center opacity-85 md:opacity-80" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-obsidian"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/45 via-transparent to-obsidian/55"></div>
+      </div>
 
-      <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-28 pb-12 md:pb-16 flex flex-col justify-between">
-        <!-- 上方：極簡策展落款與英文斜體 -->
-        <div class="flex items-start justify-between">
-          <div class="space-y-1.5 text-plaster/75">
-            <p class="font-cormorant italic text-sm sm:text-base tracking-[0.28em]">Lanshan Spatial Atelier</p>
-            <p class="font-kai text-xs tracking-[0.28em] text-plaster/60">冬至茶席策展・二零二六</p>
-          </div>
-          <span class="seal-stamp font-kai" aria-hidden="true">嵐山</span>
-        </div>
-
+      <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 pt-6 md:pt-28 md:pb-16 flex flex-col justify-between">
         <!-- 中央偏右：直書毛筆主視覺「以器造境，在留白處安頓一席茶湯」 -->
-        <div class="flex items-center justify-center md:justify-end md:pr-8 my-auto">
-          <div class="flex items-start gap-6 sm:gap-10">
-            <p class="hidden sm:block vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/70 leading-[2.3] pt-8">
+        <div class="flex items-center justify-center md:justify-end md:pr-8 my-auto py-4 md:py-0">
+          <div class="flex items-start gap-5 sm:gap-10">
+            <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/70 leading-[2.3] pt-6 sm:pt-8">
               晨霧起　水未沸　先安一席靜氣
             </p>
-            <div id="heroBrushTitle" class="brush-clip w-48 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
+            <div id="heroBrushTitle" class="brush-clip w-40 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
               <img src="./images/hero_calligraphy.png" alt="以器造境，在留白處安頓一席茶湯" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
           </div>
         </div>
 
-        <!-- 下方：極輕量捲動引導線，無任何商業按鈕干擾畫面 -->
-        <div class="flex items-end justify-between text-plaster/65">
+        <!-- 下方：極輕量捲動引導線 -->
+        <div class="flex items-end justify-between text-plaster/65 pt-6 md:pt-0">
           <div class="flex items-center gap-4">
-            <span class="w-px h-10 bg-plaster/40 block"></span>
+            <span class="w-px h-8 md:h-10 bg-plaster/40 block"></span>
             <span class="font-cormorant italic text-xs tracking-[0.32em] uppercase">Scroll to Enter</span>
           </div>
-          <p class="hidden sm:block font-kai text-xs tracking-[0.24em] text-plaster/55">
+          <p class="font-kai text-xs tracking-[0.24em] text-plaster/55">
             茶前・茶中・茶後
           </p>
         </div>
@@ -146,19 +131,18 @@
     <div id="scrollPainting" class="relative bg-obsidian">
 
       <!-- 一境・喝茶前｜水聲未起，心先入靜 -->
-      <section class="ink-sec always-dark-section relative h-[96svh] min-h-[640px] w-full overflow-hidden bg-obsidian text-plaster">
-        <img src="./images/scroll_before_bg.jpg" alt="晨霧透進暗室石牆，炭火微燃與鐵壺靜候" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-0 w-full h-[118%] -top-[9%] object-cover opacity-90" />
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-obsidian via-obsidian/65 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#161411] via-[#161411]/55 to-transparent"></div>
+      <section class="ink-sec always-dark-section relative md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-obsidian text-plaster">
+        <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:absolute md:inset-0 overflow-hidden">
+          <img src="./images/scroll_before_bg.jpg" alt="晨霧透進暗室石牆，炭火微燃與鐵壺靜候" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-x-0 top-0 h-full md:h-[118%] md:-top-[9%] w-full object-cover object-[52%_center] opacity-90" />
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-56 bg-gradient-to-b from-obsidian via-obsidian/65 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-56 bg-gradient-to-t from-obsidian md:from-[#161411] via-obsidian/55 md:via-[#161411]/55 to-transparent"></div>
+        </div>
 
-        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-24 md:py-32 flex justify-end items-center">
+        <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 py-10 md:py-32 flex justify-center md:justify-end items-center">
           <div class="flex items-start gap-6 sm:gap-9">
-            <div class="flex flex-col items-center gap-6 pt-6 reveal-fade">
-              <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/75 leading-[2.2]">
-                拂塵備席　空杯靜候初沸
-              </p>
-              <span class="seal-stamp font-kai" aria-hidden="true">喝茶前</span>
-            </div>
+            <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/75 leading-[2.2] pt-6 reveal-fade">
+              拂塵備席　空杯靜候初沸
+            </p>
             <div class="brush-clip w-36 sm:w-48 lg:w-56 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
               <img src="./images/scroll_before_title.png" alt="水聲未起 心先入靜" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
@@ -167,13 +151,15 @@
       </section>
 
       <!-- 二境・喝茶中｜一盞煙升，萬事皆輕 -->
-      <section id="teaSmokeSection" class="ink-sec always-dark-section relative h-[96svh] min-h-[640px] w-full overflow-hidden bg-[#161411] text-plaster">
-        <img id="teaSmokeBg" src="./images/scroll_during_bg.jpg" alt="暖陽斜穿室內照亮嫋嫋茶煙與琥珀湯色" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-0 w-full h-[118%] -top-[9%] object-cover opacity-90" />
-        <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-90"></canvas>
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#161411] via-[#161411]/45 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#e2e2dd] via-[#e2e2dd]/40 to-transparent"></div>
+      <section id="teaSmokeSection" class="ink-sec always-dark-section relative md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#161411] text-plaster">
+        <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:absolute md:inset-0 overflow-hidden">
+          <img id="teaSmokeBg" src="./images/scroll_during_bg.jpg" alt="暖陽斜穿室內照亮嫋嫋茶煙與琥珀湯色" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-x-0 top-0 h-full md:h-[118%] md:-top-[9%] w-full object-cover object-center opacity-90" />
+          <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-90"></canvas>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-56 bg-gradient-to-b from-obsidian md:from-[#161411] via-[#161411]/45 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-64 bg-gradient-to-t from-[#161411] md:from-[#e2e2dd] via-[#161411]/45 md:via-[#e2e2dd]/40 to-transparent"></div>
+        </div>
 
-        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-28 md:py-36 flex justify-end items-start">
+        <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 py-10 md:py-36 flex justify-center md:justify-end items-start">
           <div class="flex items-start gap-6 sm:gap-8 pt-2">
             <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/75 pt-6 reveal-fade">
               暖陽斜入室　溫熱在當下
@@ -181,32 +167,37 @@
             <div class="brush-clip w-36 sm:w-48 lg:w-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
               <img src="./images/scroll_during_title.png" alt="一盞煙升 萬事皆輕" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
-            <span class="seal-stamp font-kai mt-6 reveal-fade" aria-hidden="true">喝茶中</span>
           </div>
         </div>
       </section>
 
       <!-- 三境・喝茶後｜茶盡杯空，餘香猶在山林。 -->
-      <section class="ink-sec relative h-[94svh] min-h-[620px] w-full overflow-hidden bg-[#e2e2dd] text-ink">
-        <img src="./images/scroll_after_bg.jpg" alt="空盞留在木欄邊望向無垠雲海與遠山" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-0 w-full h-[118%] -top-[9%] object-cover" />
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#e2e2dd] via-[#e2e2dd]/45 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-plaster via-plaster/30 to-transparent"></div>
+      <section class="ink-sec relative md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#e2e2dd] text-ink">
+        <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:absolute md:inset-0 overflow-hidden">
+          <img src="./images/scroll_after_bg.jpg" alt="空盞留在木欄邊望向無垠雲海與遠山" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-x-0 top-0 h-full md:h-[118%] md:-top-[9%] w-full object-cover object-center" />
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-56 bg-gradient-to-b from-[#e2e2dd] via-[#e2e2dd]/45 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-40 bg-gradient-to-t from-[#e2e2dd] md:from-plaster via-[#e2e2dd]/35 md:via-plaster/30 to-transparent"></div>
+        </div>
 
-        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-24 md:py-32 flex flex-col justify-between items-start">
-          <div class="max-w-xl space-y-6 pt-4">
-            <div class="brush-clip-h w-full max-w-lg mix-blend-multiply opacity-90">
+        <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 py-10 md:py-32 flex flex-col justify-between items-start gap-8">
+          <div class="max-w-xl space-y-5 md:pt-4">
+            <div class="brush-clip-h w-full max-w-md md:max-w-lg mix-blend-multiply opacity-90">
               <img src="./images/scroll_after_title.png" alt="茶盡杯空，餘香猶在山林。" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
-            <div class="flex items-center gap-6 pl-2 reveal-fade">
-              <p class="font-kai text-sm sm:text-base tracking-[0.26em] text-[#42463e]/85">
-                清風隨衣袖而行，留一盞餘韻在雲海之間。
-              </p>
-              <span class="seal-stamp font-kai shrink-0" aria-hidden="true">喝茶後</span>
-            </div>
+            <p class="font-kai text-sm sm:text-base tracking-[0.24em] text-[#42463e]/90 pl-1 reveal-fade">
+              清風隨衣袖而行，留一盞餘韻在雲海之間。
+            </p>
           </div>
-          <div class="pl-2 pt-8 flex flex-wrap items-center gap-8 text-xs tracking-[0.22em] text-[#42463e] reveal-fade">
-            <a href="collection.html" class="arch-link py-2">進入器物選集</a>
-            <a href="philosophy.html" class="arch-link py-2 text-[#42463e]/80 hover:text-ink">閱讀空間哲學</a>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2 reveal-fade">
+            <a href="collection.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-ink text-plaster border border-ink text-sm tracking-[0.2em] hover:bg-celadon hover:border-celadon transition-colors min-h-[48px]">
+              <span>進入器物選集</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="philosophy.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-plaster/85 backdrop-blur-sm text-ink border border-ink/45 text-sm tracking-[0.2em] hover:bg-plaster hover:border-ink transition-colors min-h-[48px]">
+              <span>閱讀空間哲學</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>
@@ -468,7 +459,7 @@
             });
           }
           const img = sec.querySelector('.ink-parallax');
-          if (img) {
+          if (img && window.innerWidth >= 768) {
             gsap.to(img, {
               yPercent: 14, ease: 'none',
               scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
@@ -481,9 +472,10 @@
       const smokeSection = document.getElementById('teaSmokeSection');
       const smokeBg = document.getElementById('teaSmokeBg');
       const smokeCanvas = document.getElementById('teaSmokeCanvas');
+      const smokeStage = smokeCanvas ? smokeCanvas.parentElement : null;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (smokeSection && smokeBg && smokeCanvas && !reduceMotion) {
+      if (smokeSection && smokeBg && smokeCanvas && smokeStage && !reduceMotion) {
         const ctx = smokeCanvas.getContext('2d');
         let width = 0;
         let height = 0;
@@ -493,7 +485,7 @@
         let lastTime = 0;
 
         const resizeSmoke = () => {
-          const rect = smokeSection.getBoundingClientRect();
+          const rect = smokeStage.getBoundingClientRect();
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           width = Math.max(1, rect.width);
           height = Math.max(1, rect.height);
@@ -503,15 +495,15 @@
         };
 
         const getCoverBox = () => {
-          const secRect = smokeSection.getBoundingClientRect();
+          const stageRect = smokeStage.getBoundingClientRect();
           const bgRect = smokeBg.getBoundingClientRect();
           const nw = smokeBg.naturalWidth || 1600;
           const nh = smokeBg.naturalHeight || 900;
           const scale = Math.max(bgRect.width / nw, bgRect.height / nh);
           const drawW = nw * scale;
           const drawH = nh * scale;
-          const drawX = (bgRect.left - secRect.left) + (bgRect.width - drawW) / 2;
-          const drawY = (bgRect.top - secRect.top) + (bgRect.height - drawH) / 2;
+          const drawX = (bgRect.left - stageRect.left) + (bgRect.width - drawW) / 2;
+          const drawY = (bgRect.top - stageRect.top) + (bgRect.height - drawH) / 2;
           return { drawX, drawY, drawW, drawH };
         };
 
