@@ -19,7 +19,7 @@ tailwind.config = {
         hairline: 'var(--color-hairline)'
       },
       fontFamily: {
-        serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
         display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
         sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
       }

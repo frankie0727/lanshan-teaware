@@ -81,12 +81,12 @@ body::before {
 }
 
 .font-editorial {
-  font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
   text-wrap: balance;
 }
 
 .font-cormorant {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
 }
 
 .tabular-nums {
@@ -437,7 +437,7 @@ canvas {
 }
 
 .article-prose p.lead-drop::first-letter {
-  font-family: "Noto Serif TC", Georgia, serif;
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
   font-size: 2.85rem;
   float: left;
   line-height: 1;
@@ -456,7 +456,7 @@ canvas {
   border-left: 2px solid var(--color-celadon);
   padding: 0.4rem 0 0.4rem 1.5rem;
   margin: 2.75rem 0;
-  font-family: "Noto Serif TC", Georgia, serif;
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
   font-size: 1.15rem;
   line-height: 1.95;
   color: var(--color-ink);

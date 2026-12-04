@@ -68,6 +68,169 @@ const renderMdBody = (md) => {
   }).join('\n        ');
 };
 
+const renderEditorialSections = (sections) => {
+  return sections.map(sec => {
+    if (!sec || !sec.type) return '';
+    if (sec.type === 'prose') {
+      const list = Array.isArray(sec.paragraphs)
+        ? sec.paragraphs
+        : String(sec.content || '').split(/\n\s*\n/).filter(Boolean);
+      return `
+        <div class="article-prose space-y-6">
+          ${list.map((p, idx) => `<p class="${sec.dropCap && idx === 0 ? 'lead-drop' : ''}">${p}</p>`).join('')}
+        </div>
+      `;
+    }
+    if (sec.type === 'sectionHeading') {
+      return `
+        <div class="mt-14 mb-7 pt-8 border-t border-hairline">
+          <div class="flex items-center gap-3 text-[11px] tracking-[0.24em] text-celadon uppercase">
+            <span class="font-cormorant italic text-sm font-medium">${escapeHtml(sec.num || '')}</span>
+            <span class="w-6 h-px bg-celadon/40"></span>
+            <span>${escapeHtml(sec.en || '')}</span>
+          </div>
+          <div class="mt-2.5 inline-block">
+            <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.45] font-normal tracking-wide">
+              ${escapeHtml(sec.title || '')}
+            </h3>
+            <svg class="w-56 sm:w-64 h-3 mt-1.5 text-clay/75" viewBox="0 0 260 12" fill="none" aria-hidden="true">
+              <path d="M1 7.2C24 6.1 58 4.8 96 5.1C138 5.4 182 6.9 224 5.8C239 5.4 251 4.9 259 4.5C251 5.3 238 6.1 223 6.6C180 7.9 136 6.6 95 6.3C57 6.0 24 7.0 1 7.6Z" fill="currentColor" />
+              <path d="M18 9.6C68 8.3 128 8.6 196 9.3" stroke="rgb(var(--rgb-celadon))" stroke-opacity="0.4" stroke-width="0.6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+    if (sec.type === 'quote') {
+      const quoteText = sec.text || sec.content || '';
+      return `<div class="article-prose"><blockquote>${quoteText}</blockquote></div>`;
+    }
+    if (sec.type === 'figure') {
+      const safeSrc = escapeHtml(toParentRel(sec.src));
+      return `
+        <figure class="my-12 space-y-3">
+          <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
+            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || sec.caption || '')}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.caption || '')}</figcaption>
+        </figure>
+      `;
+    }
+    if (sec.type === 'figureWide') {
+      const safeSrc = escapeHtml(toParentRel(sec.src));
+      return `
+        <figure class="my-14 sm:-mx-10 space-y-3">
+          <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
+            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed px-1">${escapeHtml(sec.caption || '')}</figcaption>
+        </figure>
+      `;
+    }
+    if (sec.type === 'diptych') {
+      const leftSrc = escapeHtml(toParentRel(sec.left?.src || ''));
+      const rightSrc = escapeHtml(toParentRel(sec.right?.src || ''));
+      return `
+        <div class="my-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <figure class="space-y-2.5">
+            <div class="aspect-[4/3] bg-plasterDeep overflow-hidden border border-hairline">
+              <img src="${leftSrc}" alt="${escapeHtml(sec.left?.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.left?.caption || '')}</figcaption>
+          </figure>
+          <figure class="space-y-2.5">
+            <div class="aspect-[4/3] bg-plasterDeep overflow-hidden border border-hairline">
+              <img src="${rightSrc}" alt="${escapeHtml(sec.right?.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.right?.caption || '')}</figcaption>
+          </figure>
+        </div>
+      `;
+    }
+    if (sec.type === 'timelineNotes') {
+      return `
+        <aside class="my-14 space-y-8">
+          <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">${escapeHtml(sec.eyebrow || 'CHRONICLE')}</div>
+          <div class="relative pl-7 sm:pl-9 border-l border-hairline space-y-8">
+            ${(sec.milestones || []).map(m => `
+              <div class="relative space-y-1.5">
+                <span class="absolute -left-[33px] sm:-left-[41px] top-2 w-2 h-2 rounded-full bg-celadon ring-4 ring-plaster"></span>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="font-editorial text-lg text-ink font-medium">${escapeHtml(m.stage || '')}</span>
+                  <span class="font-editorial text-xs text-clay tracking-[0.1em]">${escapeHtml(m.subtitle || '')}</span>
+                </div>
+                <p class="text-sm text-stone leading-[1.95]">${escapeHtml(m.desc || '')}</p>
+              </div>
+            `).join('')}
+          </div>
+        </aside>
+      `;
+    }
+    if (sec.type === 'magazineVisualSplit') {
+      const leafSketch = `
+        <svg class="w-12 h-12 text-celadon/80 shrink-0" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 36C12 22 22 12 36 10C34 24 26 34 12 36Z" />
+          <path d="M12 36C19 29 26 22 35 11" />
+          <path d="M21 27C22 23 23 20 26 18" stroke-opacity="0.6" />
+          <path d="M18 30C22 29 25 28 28 25" stroke-opacity="0.6" />
+        </svg>
+      `;
+      if (Array.isArray(sec.items) && sec.items.length > 0) {
+        const itemsHtml = sec.items.map((item, idx) => `
+          ${idx > 0 ? '<div class="w-16 h-px bg-hairline"></div>' : ''}
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span class="font-editorial text-lg ${idx % 2 === 0 ? 'text-clay' : 'text-celadon'} font-medium">${escapeHtml(item.label || '')}</span>
+            </div>
+            <p class="text-sm text-stone leading-[2]">${escapeHtml(item.detail || '')}</p>
+          </div>
+        `).join('');
+        return `
+          <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
+            <div class="flex items-center gap-4">
+              ${leafSketch}
+              <div>
+                <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">RITUAL NOTES・${escapeHtml(sec.title || '茶席時間手札')}</div>
+                <div class="font-editorial text-lg text-ink mt-0.5">${escapeHtml(sec.title || '茶席時間手札')}</div>
+              </div>
+            </div>
+            <div class="space-y-7">${itemsHtml}</div>
+          </aside>
+        `;
+      }
+      return `
+        <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
+          <div class="flex items-center gap-4">
+            ${leafSketch}
+            <div>
+              <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">RITUAL NOTES・茶席時間手札</div>
+              <div class="font-editorial text-lg text-ink mt-0.5">兩種溫度，各自盛開的碧螺春</div>
+            </div>
+          </div>
+          <div class="space-y-7">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="font-editorial text-lg text-clay font-medium">其一・${escapeHtml(sec.hot?.title || '溫潤熱沖')}</span>
+                <span class="font-editorial text-sm text-ink tracking-[0.08em]">水溫 ${escapeHtml(sec.hot?.temp || '75–80°C')} ・ 置茶 ${escapeHtml(sec.hot?.ratio || '5g / 150ml')} ・ ${escapeHtml(sec.hot?.time || '首泡 45 秒')}</span>
+              </div>
+              <p class="text-sm text-stone leading-[2]">${sec.hot?.desc || ''}</p>
+            </div>
+            <div class="w-16 h-px bg-hairline"></div>
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="font-editorial text-lg text-celadon font-medium">其二・${escapeHtml(sec.cold?.title || '低溫冷萃')}</span>
+                <span class="font-editorial text-sm text-ink tracking-[0.08em]">${escapeHtml(sec.cold?.temp || '4°C 冷藏')} ・ 置茶 ${escapeHtml(sec.cold?.ratio || '2g / 200ml')} ・ ${escapeHtml(sec.cold?.time || '靜置 6–8 小時')}</span>
+              </div>
+              <p class="text-sm text-stone leading-[2]">${sec.cold?.desc || ''}</p>
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+    return '';
+  }).join('');
+};
+
 // 1. Generate robots.txt
 const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${baseUrl}/sitemap.xml\n`;
 fs.writeFileSync(path.join(root, 'robots.txt'), robotsTxt, 'utf8');
@@ -148,17 +311,24 @@ articles.forEach((a, idx) => {
   <meta property="og:image" content="${escapeHtml(ogImage)}" />
   <script type="application/ld+json">${jsonLd}</script>`;
 
+  const bodyHtml = Array.isArray(a.sections) && a.sections.length > 0
+    ? renderEditorialSections(a.sections)
+    : `<div class="space-y-6">${renderMdBody(a.body || '')}</div>`;
+
   const articleBodyHtml = `
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.18em] text-stoneLight">
         <a href="${backUrl}" class="arch-link text-ink hover:text-celadon py-1">← 返回${escapeHtml(a.subCategory || a.category || '茶席誌')}</a>
-        <span class="tabular-nums">${escapeHtml(a.date || '')}・${escapeHtml(catLabel)}・${escapeHtml(a.author || config.author)}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          ${a.readTime ? `<span class="text-stone">${escapeHtml(a.readTime)}</span>` : ''}
+          <span class="tabular-nums">${escapeHtml(a.date || '')}・${escapeHtml(catLabel)}・${escapeHtml(a.author || config.author)}</span>
+        </div>
       </div>
-      <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.28] pt-2">${escapeHtml(a.title)}</h1>
-      ${a.excerpt ? `<p class="text-sm sm:text-base text-stone leading-relaxed border-l-2 border-celadon pl-4 py-1">${escapeHtml(a.excerpt)}</p>` : ''}
-      ${a.cover ? `<div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline my-8"><img src="${escapeHtml(toParentRel(a.cover))}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover" /></div>` : ''}
-      <div class="space-y-6 pt-4">
-        ${renderMdBody(a.body || '')}
+      <h1 class="font-editorial text-3xl sm:text-[42px] font-normal text-ink leading-[1.32] pt-2">${escapeHtml(a.title)}</h1>
+      ${a.excerpt ? `<p class="text-sm sm:text-base text-stone leading-[1.95] border-l-2 border-celadon pl-5 py-1">${escapeHtml(a.excerpt)}</p>` : ''}
+      ${a.cover ? `<div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline my-10"><img src="${escapeHtml(toParentRel(a.cover))}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover" /></div>` : ''}
+      <div class="pt-2">
+        ${bodyHtml}
       </div>
       <nav aria-label="文章上下篇切換" class="mt-16 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs">
         <div>
