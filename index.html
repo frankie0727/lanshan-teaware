@@ -2,12 +2,11 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400&display=swap" rel="stylesheet" />
   <style>
-    .font-kai { font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif; }
     .brush-clip { clip-path: inset(0 0 100% 0); }
     .brush-clip-h { clip-path: inset(0 100% 0 0); }
     .scroll-grade { filter: saturate(0.85) contrast(0.96) sepia(0.05); }
+    .ink-text-shadow { text-shadow: 0 2px 24px rgba(14, 14, 12, 0.72); }
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>嵐山器室 LANSHAN ATELIER｜當代東方茶器與空間選物</title>
@@ -23,7 +22,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="tailwind-config.js"></script>
   <link rel="stylesheet" href="styles.css?v=4" />
 </head>
@@ -92,24 +91,30 @@
   </header>
 
   <main>
-    <!-- 重新編排的首圖：手機版採不裁切畫幅呈現，桌機版維持滿版直書書法序幕 -->
+    <!-- 重新編排的首圖：手機版採不裁切畫幅呈現，桌機版維持滿版直書策展排版 -->
     <section id="hero" class="always-dark-section relative pt-16 pb-10 md:pt-0 md:pb-0 md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-obsidian text-plaster">
-      <h1 class="sr-only">以器造境，在留白處安頓一席茶湯 — 嵐山器室冬至茶席策展</h1>
       <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:absolute md:inset-0 overflow-hidden">
         <img src="./images/hero.jpg?v=20261205" alt="嵐山器室茶席空間實景" fetchpriority="high" decoding="async" data-parallax class="hero-img-zoom scroll-grade absolute inset-0 w-full h-full object-cover object-center opacity-85 md:opacity-80" />
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-obsidian"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/45 via-transparent to-obsidian/55"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/45 via-transparent to-obsidian/65"></div>
       </div>
 
       <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 pt-6 md:pt-28 md:pb-16 flex flex-col justify-between">
-        <!-- 中央偏右：直書毛筆主視覺「以器造境，在留白處安頓一席茶湯」 -->
-        <div class="flex items-center justify-center md:justify-end md:pr-8 my-auto py-4 md:py-0">
-          <div class="flex items-start gap-5 sm:gap-10">
-            <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/70 leading-[2.3] pt-6 sm:pt-8">
-              晨霧起　水未沸　先安一席靜氣
-            </p>
-            <div id="heroBrushTitle" class="brush-clip w-40 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
-              <img src="./images/hero_calligraphy.png" alt="以器造境，在留白處安頓一席茶湯" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+        <!-- 中央偏右：直書錯落宋體主標「以器造境，在留白處安頓一席茶湯」 -->
+        <div class="flex items-center justify-center md:justify-end md:pr-6 my-auto py-4 md:py-0">
+          <div class="flex items-start gap-6 sm:gap-10">
+            <div class="flex flex-col items-center gap-4 pt-6 sm:pt-10">
+              <span class="font-cormorant italic text-[11px] tracking-[0.28em] text-plaster/55">PROLOGUE</span>
+              <span class="w-px h-8 bg-plaster/25 block"></span>
+              <p class="vertical-jp font-editorial font-light text-xs sm:text-sm tracking-[0.38em] text-plaster/75 leading-[2.2]">
+                晨霧起　水未沸　先安一席靜氣
+              </p>
+            </div>
+            <div id="heroBrushTitle" class="brush-clip ink-text-shadow">
+              <h1 class="vertical-jp font-editorial font-light text-[26px] sm:text-4xl lg:text-[42px] tracking-[0.32em] leading-[1.65] text-plaster flex gap-3 sm:gap-5">
+                <span>以器造境，</span>
+                <span class="pt-8 sm:pt-14">在留白處安頓一席茶湯</span>
+              </h1>
             </div>
           </div>
         </div>
@@ -120,7 +125,7 @@
             <span class="w-px h-8 md:h-10 bg-plaster/40 block"></span>
             <span class="font-cormorant italic text-xs tracking-[0.32em] uppercase">Scroll to Enter</span>
           </div>
-          <p class="font-kai text-xs tracking-[0.24em] text-plaster/55">
+          <p class="font-editorial font-light text-xs tracking-[0.28em] text-plaster/55">
             茶前・茶中・茶後
           </p>
         </div>
@@ -139,12 +144,19 @@
         </div>
 
         <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 py-10 md:py-32 flex justify-center md:justify-end items-center">
-          <div class="flex items-start gap-6 sm:gap-9">
-            <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/75 leading-[2.2] pt-6 reveal-fade">
-              拂塵備席　空杯靜候初沸
-            </p>
-            <div class="brush-clip w-36 sm:w-48 lg:w-56 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
-              <img src="./images/scroll_before_title.png" alt="水聲未起 心先入靜" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          <div class="flex items-start gap-6 sm:gap-10">
+            <div class="flex flex-col items-center gap-4 pt-6 reveal-fade">
+              <span class="font-cormorant italic text-[11px] tracking-[0.28em] text-plaster/55">01 / BEFORE TEA</span>
+              <span class="w-px h-7 bg-plaster/25 block"></span>
+              <p class="vertical-jp font-editorial font-light text-xs sm:text-sm tracking-[0.36em] text-plaster/75 leading-[2.2]">
+                拂塵備席　空杯靜候初沸
+              </p>
+            </div>
+            <div class="brush-clip ink-text-shadow">
+              <h2 class="vertical-jp font-editorial font-light text-2xl sm:text-3xl lg:text-[38px] tracking-[0.34em] leading-[1.65] text-plaster flex gap-3 sm:gap-4">
+                <span>水聲未起，</span>
+                <span class="pt-7 sm:pt-10">心先入靜</span>
+              </h2>
             </div>
           </div>
         </div>
@@ -156,45 +168,59 @@
           <img id="teaSmokeBg" src="./images/scroll_during_bg.jpg?v=20261205" alt="暖陽斜穿室內照亮嫋嫋茶煙與琥珀湯色" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-x-0 top-0 h-full md:h-[118%] md:-top-[9%] w-full object-cover object-center opacity-90" />
           <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-90"></canvas>
           <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-56 bg-gradient-to-b from-obsidian md:from-[#161411] via-[#161411]/45 to-transparent"></div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-64 bg-gradient-to-t from-[#161411] md:from-[#e2e2dd] via-[#161411]/45 md:via-[#e2e2dd]/40 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-64 bg-gradient-to-t from-[#2d2c28] via-[#2d2c28]/55 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 py-10 md:py-36 flex justify-center md:justify-end items-start">
-          <div class="flex items-start gap-6 sm:gap-8 pt-2">
-            <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/75 pt-6 reveal-fade">
-              暖陽斜入室　溫熱在當下
-            </p>
-            <div class="brush-clip w-36 sm:w-48 lg:w-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
-              <img src="./images/scroll_during_title.png" alt="一盞煙升 萬事皆輕" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          <div class="flex items-start gap-6 sm:gap-10 pt-2">
+            <div class="flex flex-col items-center gap-4 pt-6 reveal-fade">
+              <span class="font-cormorant italic text-[11px] tracking-[0.28em] text-plaster/55">02 / DURING TEA</span>
+              <span class="w-px h-7 bg-plaster/25 block"></span>
+              <p class="vertical-jp font-editorial font-light text-xs sm:text-sm tracking-[0.36em] text-plaster/75 leading-[2.2]">
+                暖陽斜入室　溫熱在當下
+              </p>
+            </div>
+            <div class="brush-clip ink-text-shadow">
+              <h2 class="vertical-jp font-editorial font-light text-2xl sm:text-3xl lg:text-[38px] tracking-[0.34em] leading-[1.65] text-plaster flex gap-3 sm:gap-4">
+                <span>一盞煙升，</span>
+                <span class="pt-7 sm:pt-10">萬事皆輕</span>
+              </h2>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 三境・喝茶後｜茶盡杯空，餘香猶在山林。 -->
-      <section class="ink-sec relative md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#e2e2dd] text-ink">
+      <!-- 三境・喝茶後｜柔霧暖灰漸層收尾，不刺眼且延續晨嵐餘韻 -->
+      <section class="ink-sec always-dark-section relative md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#484742] text-plaster">
         <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:absolute md:inset-0 overflow-hidden">
-          <img src="./images/scroll_after_bg.jpg?v=20261205" alt="空盞留在木欄邊望向無垠雲海與遠山" loading="lazy" decoding="async" class="ink-parallax scroll-grade absolute inset-x-0 top-0 h-full md:h-[118%] md:-top-[9%] w-full object-cover object-center" />
-          <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-56 bg-gradient-to-b from-[#e2e2dd] via-[#e2e2dd]/45 to-transparent"></div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-40 bg-gradient-to-t from-[#e2e2dd] md:from-plaster via-[#e2e2dd]/35 md:via-plaster/30 to-transparent"></div>
+          <img src="./images/scroll_after_bg.jpg?v=20261205" alt="空盞留在木欄邊望向無垠雲海與遠山" loading="lazy" decoding="async" class="ink-parallax absolute inset-x-0 top-0 h-full md:h-[118%] md:-top-[9%] w-full object-cover object-center brightness-[0.68] contrast-[0.95] saturate-[0.8]" />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#2d2c28]/70 via-[#3f3e39]/35 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-56 bg-gradient-to-b from-[#2d2c28] via-[#2d2c28]/60 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-44 bg-gradient-to-t from-[#3a3935] via-[#3a3935]/40 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-[1400px] mx-auto md:h-full px-6 md:px-14 py-10 md:py-32 flex flex-col justify-between items-start gap-8">
-          <div class="max-w-xl space-y-5 md:pt-4">
-            <div class="brush-clip-h w-full max-w-md md:max-w-lg mix-blend-multiply opacity-90">
-              <img src="./images/scroll_after_title.png" alt="茶盡杯空，餘香猶在山林。" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          <div class="max-w-2xl space-y-5 md:pt-4">
+            <div class="brush-clip-h space-y-4 ink-text-shadow">
+              <div class="flex items-center gap-3">
+                <span class="font-cormorant italic text-xs tracking-[0.28em] text-[#F4F1EA]/65">03 / AFTER TEA</span>
+                <span class="w-8 h-px bg-[#F4F1EA]/30 block"></span>
+              </div>
+              <h2 class="font-editorial font-light text-2xl sm:text-4xl lg:text-[40px] tracking-[0.22em] text-[#F4F1EA] leading-[1.5]">
+                茶盡杯空，餘香猶在山林。
+              </h2>
             </div>
-            <p class="font-kai text-sm sm:text-base tracking-[0.24em] text-[#42463e]/90 pl-1 reveal-fade">
+            <p class="font-editorial font-light text-sm sm:text-base tracking-[0.24em] text-[#F4F1EA]/85 reveal-fade">
               清風隨衣袖而行，留一盞餘韻在雲海之間。
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-4 pt-2 reveal-fade">
-            <a href="collection.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-ink text-plaster border border-ink text-sm tracking-[0.2em] hover:bg-celadon hover:border-celadon transition-colors min-h-[48px]">
+            <a href="collection.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-[#F4F1EA] text-[#181816] border border-[#F4F1EA] text-sm tracking-[0.2em] hover:bg-celadon hover:text-[#F4F1EA] hover:border-celadon transition-colors min-h-[48px]">
               <span>進入器物選集</span>
               <span aria-hidden="true">→</span>
             </a>
-            <a href="philosophy.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-plaster/85 backdrop-blur-sm text-ink border border-ink/45 text-sm tracking-[0.2em] hover:bg-plaster hover:border-ink transition-colors min-h-[48px]">
+            <a href="philosophy.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-[#181816]/45 backdrop-blur-sm text-[#F4F1EA] border border-[#F4F1EA]/50 text-sm tracking-[0.2em] hover:bg-[#181816]/75 hover:border-[#F4F1EA] transition-colors min-h-[48px]">
               <span>閱讀空間哲學</span>
               <span aria-hidden="true">→</span>
             </a>
