@@ -511,8 +511,8 @@
         const particles = [];
 
         const spawn = (p, initial = false) => {
-          p.normX = 0.48 + Math.random() * 0.05; // 茶杯口緣 X 48%–53%
-          p.normY = 0.655 + Math.random() * 0.015; // 茶杯口緣 Y 65.5%–67%
+          p.normX = 0.46 + Math.random() * 0.08; // 茶杯口緣 X 46%–54%
+          p.normY = 0.60 + Math.random() * 0.025; // 茶杯口緣 Y 60%–62.5%
           p.age = initial ? Math.random() * 7 : 0;
           p.life = 5.8 + Math.random() * 3.4;
           p.speedY = 0.068 + Math.random() * 0.032; // 每秒上升比例
