@@ -120,8 +120,8 @@
             <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/75 leading-[2.3] pt-8">
               晨霧起　水未沸　先安一席靜氣
             </p>
-            <div id="heroBrushTitle" class="brush-clip w-44 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
-              <img src="./images/hero_calligraphy.png" alt="以器造境，在留白處安頓一席茶湯" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+            <div id="heroBrushTitle" class="relative w-44 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
+              <img src="./images/hero_calligraphy.png?v=20261205_f" alt="以器造境，在留白處安頓一席茶湯" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
           </div>
         </div>
@@ -153,9 +153,9 @@
             <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/80 leading-[2.2] pt-6 reveal-fade">
               拂塵備席　空杯靜候初沸
             </p>
-            <div class="brush-clip w-36 sm:w-48 lg:w-56 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+            <div id="beforeBrushTitle" class="relative w-36 sm:w-48 lg:w-56 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
               <h2 class="sr-only">水聲未起，心先入靜</h2>
-              <img src="./images/scroll_before_title.png" alt="水聲未起 心先入靜" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+              <img src="./images/scroll_before_title.png?v=20261205_f" alt="水聲未起 心先入靜" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
           </div>
         </div>
@@ -173,9 +173,9 @@
             <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/80 pt-6 reveal-fade">
               暖陽斜入室　溫熱在當下
             </p>
-            <div class="brush-clip w-36 sm:w-48 lg:w-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+            <div id="duringBrushTitle" class="relative w-36 sm:w-48 lg:w-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
               <h2 class="sr-only">一盞煙升，萬事皆輕</h2>
-              <img src="./images/scroll_during_title.png" alt="一盞煙升 萬事皆輕" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+              <img src="./images/scroll_during_title.png?v=20261205_f" alt="一盞煙升 萬事皆輕" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
           </div>
         </div>
@@ -191,9 +191,9 @@
 
         <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex flex-col justify-between items-start gap-8">
           <div class="max-w-xl space-y-5 md:pt-4">
-            <div class="brush-clip-h w-full max-w-md md:max-w-lg">
+            <div id="afterBrushTitle" class="relative w-full max-w-md md:max-w-lg drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
               <h2 class="sr-only">茶盡杯空，餘香猶在山林。</h2>
-              <img src="./images/scroll_after_title.png" alt="茶盡杯空，餘香猶在山林。" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none invert mix-blend-screen opacity-95" />
+              <img src="./images/scroll_after_title.png?v=20261205_f" alt="茶盡杯空，餘香猶在山林。" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
             </div>
             <p class="font-kai text-sm sm:text-base tracking-[0.24em] text-plaster/85 pl-1 reveal-fade">
               清風隨衣袖而行，留一盞餘韻在雲海之間。
@@ -442,20 +442,91 @@
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
 
-        // 首圖直書書法進場刷開
-        const heroBrush = document.getElementById('heroBrushTitle');
-        if (heroBrush) {
-          gsap.to(heroBrush, {
-            clipPath: 'inset(0 0 0% 0)',
-            duration: 2.0,
-            delay: 0.4,
-            ease: 'power2.out'
+        // 書法 PNG 逐字浮現（依筆順方向一字一字刷開）
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const charMaps = {
+          heroBrushTitle: {
+            horizontal: false, delay: 0.35, stagger: 0.14,
+            boxes: [
+              [2.0, 0.0, 84.3, 72.7], [20.1, 0.0, 60.7, 72.7], [40.7, 0.0, 40.3, 72.7], [61.2, 0.0, 20.0, 72.7],
+              [0.6, 36.4, 80.1, 36.0], [21.9, 36.4, 59.6, 36.0], [42.6, 36.4, 41.6, 36.0], [59.9, 36.4, 20.1, 36.0],
+              [0.0, 73.7, 82.5, 0.0], [18.4, 73.7, 65.1, 0.0], [38.3, 73.7, 56.7, 0.0], [45.3, 73.7, 36.0, 0.0], [63.4, 73.7, 17.6, 0.0], [82.4, 73.7, 0.0, 0.0]
+            ]
+          },
+          beforeBrushTitle: {
+            horizontal: false, delay: 0.1, stagger: 0.18,
+            boxes: [
+              [0.0, 0.0, 78.8, 57.3], [23.7, 0.0, 47.8, 57.3], [52.7, 0.0, 24.9, 57.3], [77.0, 0.0, 0.0, 57.3],
+              [3.9, 55.2, 82.3, 0.0], [23.0, 55.2, 52.9, 0.0], [54.8, 55.2, 30.7, 0.0], [73.7, 55.2, 0.0, 0.0]
+            ]
+          },
+          duringBrushTitle: {
+            horizontal: false, delay: 0.1, stagger: 0.18,
+            boxes: [
+              [7.8, 0.0, 85.4, 56.7], [22.8, 0.0, 51.3, 56.7], [52.3, 0.0, 26.4, 56.7], [75.3, 0.0, 0.0, 56.7],
+              [0.0, 58.2, 74.3, 0.0], [26.0, 58.2, 48.7, 0.0], [51.8, 58.2, 24.7, 0.0], [76.3, 58.2, 1.2, 0.0]
+            ]
+          },
+          afterBrushTitle: {
+            horizontal: true, delay: 0.1, stagger: 0.15,
+            boxes: [
+              [0.0, 73.6, 51.6, 8.2], [0.0, 56.8, 51.6, 26.9], [0.0, 37.7, 51.6, 44.3], [0.0, 21.1, 51.6, 63.7], [0.0, 15.7, 51.6, 80.5],
+              [58.4, 81.1, 0.0, 0.0], [58.4, 66.8, 0.0, 18.9], [58.4, 50.7, 0.0, 33.7], [58.4, 36.3, 0.0, 49.8], [58.4, 22.2, 0.0, 64.3], [58.4, 4.5, 0.0, 77.9], [58.4, 0.0, 0.0, 95.9]
+            ]
+          }
+        };
+
+        if (!prefersReduced) {
+          Object.entries(charMaps).forEach(([id, cfg]) => {
+            const wrap = document.getElementById(id);
+            const baseImg = wrap ? wrap.querySelector('img') : null;
+            if (!wrap || !baseImg) return;
+
+            baseImg.style.opacity = '0';
+            const layers = cfg.boxes.map(([t, r, b, l]) => {
+              const img = document.createElement('img');
+              img.src = baseImg.src;
+              img.alt = '';
+              img.setAttribute('aria-hidden', 'true');
+              img.className = 'absolute inset-0 w-full h-full block select-none pointer-events-none';
+              const startClip = cfg.horizontal
+                ? `inset(${t}% ${(100 - l).toFixed(1)}% ${b}% ${l}%)`
+                : `inset(${t}% ${r}% ${(100 - t).toFixed(1)}% ${l}%)`;
+              const endClip = `inset(${t}% ${r}% ${b}% ${l}%)`;
+              img.dataset.endClip = endClip;
+              gsap.set(img, {
+                clipPath: startClip,
+                opacity: 0,
+                y: cfg.horizontal ? 0 : -6,
+                x: cfg.horizontal ? -6 : 0
+              });
+              wrap.appendChild(img);
+              return img;
+            });
+
+            const sec = wrap.closest('section');
+            const tl = gsap.timeline(
+              id === 'heroBrushTitle'
+                ? { delay: cfg.delay }
+                : { scrollTrigger: { trigger: sec || wrap, start: 'top 72%', once: true }, delay: cfg.delay }
+            );
+
+            layers.forEach((layer, idx) => {
+              tl.to(layer, {
+                clipPath: layer.dataset.endClip,
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 0.55,
+                ease: 'power2.out'
+              }, idx * cfg.stagger);
+            });
           });
         }
 
         // 首圖電影級緩慢拉遠鏡頭
         const heroZoomImg = document.getElementById('heroZoomImg');
-        if (heroZoomImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (heroZoomImg && !prefersReduced) {
           gsap.fromTo(heroZoomImg,
             { scale: 1.15 },
             { scale: 1.0, duration: 9.5, ease: 'power2.out' }
@@ -463,22 +534,8 @@
         }
 
         document.querySelectorAll('.ink-sec').forEach((sec) => {
-          const clipV = sec.querySelector('.brush-clip');
-          if (clipV) {
-            gsap.to(clipV, {
-              clipPath: 'inset(0 0 0% 0)', duration: 1.8, ease: 'power2.out',
-              scrollTrigger: { trigger: sec, start: 'top 68%', once: true }
-            });
-          }
-          const clipH = sec.querySelector('.brush-clip-h');
-          if (clipH) {
-            gsap.to(clipH, {
-              clipPath: 'inset(0 0% 0 0)', duration: 1.9, ease: 'power2.out',
-              scrollTrigger: { trigger: sec, start: 'top 68%', once: true }
-            });
-          }
           const zoomImg = sec.querySelector('.ink-zoom-out');
-          if (zoomImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (zoomImg && !prefersReduced) {
             gsap.fromTo(zoomImg,
               { scale: 1.14 },
               {
