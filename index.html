@@ -2,17 +2,30 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Yuji+Mai&family=LXGW+WenKai+TC:wght@300;400&display=swap" rel="stylesheet" />
   <style>
-    .font-kai { font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif; }
+    .font-brush { font-family: 'Ma Shan Zheng', 'Yuji Mai', 'LXGW WenKai TC', serif; }
     .brush-clip { clip-path: inset(0 0 100% 0); }
     .brush-clip-h { clip-path: inset(0 100% 0 0); }
-    .scroll-grade { filter: saturate(0.92) contrast(0.98) sepia(0.03); }
+    .scroll-grade { filter: saturate(0.94) contrast(0.98) sepia(0.03); }
     header:not(.is-scrolled) {
       color: #23211E;
-      background-color: rgba(244, 241, 234, 0.72);
+      background-color: rgba(244, 241, 234, 0.42);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(35, 33, 30, 0.08);
+    }
+    @keyframes mistDrift {
+      0%, 100% { transform: translate3d(-3%, 0, 0) scale(1.02); opacity: 0.45; }
+      50% { transform: translate3d(4%, -2%, 0) scale(1.08); opacity: 0.72; }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translate3d(-4%, 1%, 0) scale(1.04); opacity: 0.38; }
+      50% { transform: translate3d(5%, -1.5%, 0) scale(1.1); opacity: 0.62; }
+    }
+    .mist-layer { animation: mistDrift 14s ease-in-out infinite; }
+    .cloud-layer { animation: cloudDrift 18s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mist-layer, .cloud-layer { animation: none; }
     }
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -98,123 +111,117 @@
   </header>
 
   <main>
-    <!-- 首圖：方案 B「圖文分離」純淨畫廊排版，照片 100% 原色呈現不壓暗、不壓字 -->
-    <section id="hero" class="relative bg-[#F4F1EA] text-[#23211E] pt-24 pb-14 md:pt-28 md:pb-20 border-b border-[#23211E]/10">
-      <div class="max-w-[1400px] mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- 左側主圖：純淨無遮罩畫框 -->
-        <div class="lg:col-span-8">
-          <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#EAE5DA]">
-            <img src="./images/hero.jpg?v=20261205_b" alt="嵐山器室日光茶席空間實景" fetchpriority="high" decoding="async" class="scroll-grade w-full h-full object-cover object-center" />
-          </div>
-        </div>
+    <!-- 首圖：滿版日光茶席 + 電影級拉遠鏡頭 + 晨光微塵浮動（全區純毛筆字） -->
+    <section id="hero" class="relative h-[88svh] min-h-[580px] md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-[#EAE5DA] text-[#1E1C19]">
+      <img id="heroZoomImg" src="./images/hero.jpg?v=20261205_c" alt="嵐山器室日光茶席空間實景" fetchpriority="high" decoding="async" class="scroll-grade absolute inset-0 w-full h-full object-cover object-[35%_center] md:object-center will-change-transform" />
+      <canvas id="heroDustCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-85"></canvas>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#EAE5DA]/45 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EAE5DA] via-[#EAE5DA]/35 to-transparent"></div>
 
-        <!-- 右側純淨宣紙留白區：直書詩意排版 -->
-        <div class="lg:col-span-4 flex flex-col justify-between items-center lg:items-end gap-10 py-2 lg:py-6">
-          <div class="flex items-start gap-6 sm:gap-8">
-            <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.34em] text-[#4F4D47] leading-[2.2] pt-8 sm:pt-10">
+      <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-24 pb-10 md:pt-28 md:pb-14 flex flex-col justify-between">
+        <!-- 中央偏右：純毛筆直書主標 -->
+        <div class="flex items-center justify-end pr-2 md:pr-14 lg:pr-20 my-auto">
+          <div class="flex items-start gap-4 sm:gap-8 bg-[#EAE5DA]/55 md:bg-transparent backdrop-blur-[2px] md:backdrop-blur-none px-4 py-5 md:p-0 rounded-sm">
+            <p class="vertical-jp font-brush text-sm sm:text-base tracking-[0.28em] text-[#3F3C36] leading-[2.1] pt-6 sm:pt-10">
               晨霧起　水未沸　先安一席靜氣
             </p>
             <div id="heroBrushTitle" class="brush-clip">
-              <h1 class="vertical-jp font-kai font-normal text-[28px] sm:text-4xl lg:text-[42px] tracking-[0.26em] leading-[1.6] text-[#23211E] flex gap-3 sm:gap-4">
+              <h1 class="vertical-jp font-brush text-[32px] sm:text-5xl lg:text-[54px] tracking-[0.18em] leading-[1.45] text-[#1E1C19] flex gap-2 sm:gap-4">
                 <span>以器造境，</span>
                 <span class="pt-6 sm:pt-10">在留白處安頓一席茶湯</span>
               </h1>
             </div>
           </div>
+        </div>
 
-          <div class="w-full flex items-center justify-between lg:justify-end gap-8 text-[#4F4D47] pt-4 border-t border-[#23211E]/10">
-            <span class="font-cormorant italic text-xs tracking-[0.3em] uppercase">Scroll to Enter</span>
-            <p class="font-kai text-xs tracking-[0.26em]">茶前・茶中・茶後</p>
+        <!-- 下方：純毛筆捲動提示 -->
+        <div class="flex items-end justify-between text-[#3F3C36]">
+          <div class="flex items-center gap-3">
+            <span class="w-px h-8 bg-[#1E1C19]/35 block"></span>
+            <span class="font-brush text-sm tracking-[0.26em]">捲動入席</span>
           </div>
+          <p class="font-brush text-sm tracking-[0.26em]">茶前・茶中・茶後</p>
         </div>
       </div>
     </section>
 
-    <!-- 長卷容器：喝茶前 → 喝茶中 → 喝茶後（左右錯落畫廊排版，照片零遮罩） -->
-    <div id="scrollPainting" class="relative bg-[#F4F1EA] text-[#23211E]">
+    <!-- 長卷容器：滿版攝影 × 拉遠鏡頭 × 動態光影與茶煙（全區純毛筆字） -->
+    <div id="scrollPainting" class="relative bg-[#EAE5DA] text-[#1E1C19]">
 
-      <!-- 一境・喝茶前｜水聲未起，心先入靜 -->
-      <section class="ink-sec py-16 md:py-28 border-b border-[#23211E]/10">
-        <div class="max-w-[1400px] mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-4 order-2 lg:order-1 flex justify-center lg:justify-start">
-            <div class="flex items-start gap-6 sm:gap-8">
-              <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.32em] text-[#4F4D47] leading-[2.2] pt-6 reveal-fade">
-                拂塵備席　空杯靜候初沸
-              </p>
-              <div class="brush-clip">
-                <h2 class="vertical-jp font-kai font-normal text-2xl sm:text-3xl lg:text-[38px] tracking-[0.28em] leading-[1.65] text-[#23211E] flex gap-3 sm:gap-4">
-                  <span>水聲未起，</span>
-                  <span class="pt-6 sm:pt-9">心先入靜</span>
-                </h2>
-              </div>
-            </div>
-          </div>
+      <!-- 一境・喝茶前｜捲動拉遠鏡頭 + 戶外晨霧緩緩飄動 -->
+      <section class="ink-sec relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#EAE5DA]">
+        <img src="./images/scroll_before_bg.jpg?v=20261205_c" alt="晨光透入茶室，石盤鐵壺與空杯靜候初沸" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[35%_center] md:object-center will-change-transform" />
+        <!-- 流動晨霧層 -->
+        <div aria-hidden="true" class="mist-layer pointer-events-none absolute -inset-x-12 top-[12%] h-[48%] bg-[radial-gradient(ellipse_at_35%_50%,rgba(255,253,248,0.52),transparent_65%)] blur-xl"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-32 bg-gradient-to-b from-[#EAE5DA] via-[#EAE5DA]/35 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-32 bg-gradient-to-t from-[#E6E0D4] via-[#E6E0D4]/35 to-transparent"></div>
 
-          <div class="lg:col-span-8 order-1 lg:order-2">
-            <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#EAE5DA]">
-              <img src="./images/scroll_before_bg.jpg?v=20261205_b" alt="晨光透入茶室，石盤鐵壺與空杯靜候初沸" loading="lazy" decoding="async" class="scroll-grade w-full h-full object-cover object-center" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 二境・喝茶中｜一盞煙升，萬事皆輕 -->
-      <section id="teaSmokeSection" class="ink-sec py-16 md:py-28 border-b border-[#23211E]/10">
-        <div class="max-w-[1400px] mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-8">
-            <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#E6E0D4]">
-              <img id="teaSmokeBg" src="./images/scroll_during_bg.jpg?v=20261205_b" alt="晨光斜照青瓷茶盞與嫋嫋茶煙" loading="lazy" decoding="async" class="scroll-grade w-full h-full object-cover object-center" />
-              <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-95"></canvas>
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 flex justify-center lg:justify-end">
-            <div class="flex items-start gap-6 sm:gap-8">
-              <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.32em] text-[#4F4D47] leading-[2.2] pt-6 reveal-fade">
-                暖陽斜入室　溫熱在當下
-              </p>
-              <div class="brush-clip">
-                <h2 class="vertical-jp font-kai font-normal text-2xl sm:text-3xl lg:text-[38px] tracking-[0.28em] leading-[1.65] text-[#23211E] flex gap-3 sm:gap-4">
-                  <span>一盞煙升，</span>
-                  <span class="pt-6 sm:pt-9">萬事皆輕</span>
-                </h2>
-              </div>
+        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex justify-end items-center">
+          <div class="flex items-start gap-5 sm:gap-8 bg-[#EAE5DA]/55 md:bg-transparent backdrop-blur-[2px] md:backdrop-blur-none px-4 py-5 md:p-0 md:pr-8 rounded-sm">
+            <p class="vertical-jp font-brush text-sm sm:text-base tracking-[0.28em] text-[#3F3C36] leading-[2.1] pt-6 reveal-fade">
+              拂塵備席　空杯靜候初沸
+            </p>
+            <div class="brush-clip">
+              <h2 class="vertical-jp font-brush text-[30px] sm:text-4xl lg:text-[48px] tracking-[0.2em] leading-[1.5] text-[#1E1C19] flex gap-2 sm:gap-4">
+                <span>水聲未起，</span>
+                <span class="pt-6 sm:pt-9">心先入靜</span>
+              </h2>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 三境・喝茶後｜茶盡杯空，餘香猶在山林。 -->
-      <section class="ink-sec py-16 md:py-28">
-        <div class="max-w-[1400px] mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-5 order-2 lg:order-1 space-y-8">
-            <div class="space-y-4">
-              <div class="brush-clip-h">
-                <h2 class="font-kai font-normal text-2xl sm:text-3xl lg:text-[38px] tracking-[0.16em] text-[#23211E] leading-[1.5]">
-                  茶盡杯空，餘香猶在山林。
-                </h2>
-              </div>
-              <p class="font-kai text-sm sm:text-base tracking-[0.22em] text-[#4F4D47] leading-relaxed reveal-fade">
-                清風隨衣袖而行，留一盞餘韻在雲海之間。
-              </p>
-            </div>
+      <!-- 二境・喝茶中｜捲動拉遠鏡頭 + 嫋嫋茶煙升起 -->
+      <section id="teaSmokeSection" class="ink-sec relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#E6E0D4]">
+        <img id="teaSmokeBg" src="./images/scroll_during_bg.jpg?v=20261205_c" alt="晨光斜照青瓷茶盞與嫋嫋茶煙" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center will-change-transform" />
+        <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-95"></canvas>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-32 bg-gradient-to-b from-[#E6E0D4] via-[#E6E0D4]/35 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-32 bg-gradient-to-t from-[#E5E1D8] via-[#E5E1D8]/35 to-transparent"></div>
 
-            <div class="flex flex-wrap items-center gap-4 pt-2 reveal-fade">
-              <a href="collection.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-[#23211E] text-[#F4F1EA] border border-[#23211E] text-sm tracking-[0.2em] hover:bg-celadon hover:border-celadon transition-colors min-h-[48px]">
-                <span>進入器物選集</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="philosophy.html" class="inline-flex items-center gap-3 px-7 py-3.5 bg-transparent text-[#23211E] border border-[#23211E]/40 text-sm tracking-[0.2em] hover:border-[#23211E] hover:bg-[#EAE5DA] transition-colors min-h-[48px]">
-                <span>閱讀空間哲學</span>
-                <span aria-hidden="true">→</span>
-              </a>
+        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-16 pb-24 md:pt-20 md:pb-36 flex justify-end items-start">
+          <div class="flex items-start gap-5 sm:gap-8 bg-[#E6E0D4]/55 md:bg-transparent backdrop-blur-[2px] md:backdrop-blur-none px-4 py-5 md:p-0 md:pr-4 rounded-sm">
+            <p class="vertical-jp font-brush text-sm sm:text-base tracking-[0.28em] text-[#3F3C36] leading-[2.1] pt-6 reveal-fade">
+              暖陽斜入室　溫熱在當下
+            </p>
+            <div class="brush-clip">
+              <h2 class="vertical-jp font-brush text-[30px] sm:text-4xl lg:text-[48px] tracking-[0.2em] leading-[1.5] text-[#1E1C19] flex gap-2 sm:gap-4">
+                <span>一盞煙升，</span>
+                <span class="pt-6 sm:pt-9">萬事皆輕</span>
+              </h2>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div class="lg:col-span-7 order-1 lg:order-2">
-            <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#E5E1D8]">
-              <img src="./images/scroll_after_bg.jpg?v=20261205_b" alt="空盞留在木欄邊望向無垠雲海與遠山" loading="lazy" decoding="async" class="scroll-grade w-full h-full object-cover object-center" />
+      <!-- 三境・喝茶後｜捲動拉遠鏡頭 + 雲海緩緩飄移 -->
+      <section class="ink-sec relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#E5E1D8]">
+        <img src="./images/scroll_after_bg.jpg?v=20261205_c" alt="空盞留在木欄邊望向無垠雲海與遠山" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[65%_center] md:object-center will-change-transform" />
+        <!-- 流動雲海層 -->
+        <div aria-hidden="true" class="cloud-layer pointer-events-none absolute -inset-x-16 bottom-[18%] h-[42%] bg-[radial-gradient(ellipse_at_45%_55%,rgba(255,253,248,0.48),transparent_68%)] blur-2xl"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-32 bg-gradient-to-b from-[#E5E1D8] via-[#E5E1D8]/35 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-32 bg-gradient-to-t from-plaster via-plaster/35 to-transparent"></div>
+
+        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex flex-col justify-between items-start gap-8">
+          <div class="max-w-2xl space-y-4">
+            <div class="brush-clip-h">
+              <h2 class="font-brush text-[30px] sm:text-4xl lg:text-[48px] tracking-[0.14em] text-[#1E1C19] leading-[1.4]">
+                茶盡杯空，餘香猶在山林。
+              </h2>
             </div>
+            <p class="font-brush text-base sm:text-lg tracking-[0.2em] text-[#3F3C36] reveal-fade">
+              清風隨衣袖而行，留一盞餘韻在雲海之間。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2 reveal-fade">
+            <a href="collection.html" class="font-brush inline-flex items-center gap-3 px-7 py-3.5 bg-[#1E1C19] text-[#F4F1EA] border border-[#1E1C19] text-base tracking-[0.18em] hover:bg-celadon hover:border-celadon transition-colors min-h-[48px]">
+              <span>進入器物選集</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="philosophy.html" class="font-brush inline-flex items-center gap-3 px-7 py-3.5 bg-[#F4F1EA]/85 backdrop-blur-sm text-[#1E1C19] border border-[#1E1C19]/45 text-base tracking-[0.18em] hover:bg-[#F4F1EA] hover:border-[#1E1C19] transition-colors min-h-[48px]">
+              <span>閱讀空間哲學</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>
@@ -459,6 +466,15 @@
           });
         }
 
+        // 首圖電影級緩慢拉遠鏡頭
+        const heroZoomImg = document.getElementById('heroZoomImg');
+        if (heroZoomImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          gsap.fromTo(heroZoomImg,
+            { scale: 1.15 },
+            { scale: 1.0, duration: 9.5, ease: 'power2.out' }
+          );
+        }
+
         document.querySelectorAll('.ink-sec').forEach((sec) => {
           const clipV = sec.querySelector('.brush-clip');
           if (clipV) {
@@ -474,14 +490,79 @@
               scrollTrigger: { trigger: sec, start: 'top 68%', once: true }
             });
           }
-          const img = sec.querySelector('.ink-parallax');
-          if (img && window.innerWidth >= 768) {
-            gsap.to(img, {
-              yPercent: 14, ease: 'none',
-              scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
-            });
+          const zoomImg = sec.querySelector('.ink-zoom-out');
+          if (zoomImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(zoomImg,
+              { scale: 1.14 },
+              {
+                scale: 1.0,
+                ease: 'none',
+                scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
+              }
+            );
           }
         });
+      }
+
+      // 首圖晨光微塵浮動特效
+      const heroSection = document.getElementById('hero');
+      const heroDustCanvas = document.getElementById('heroDustCanvas');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroSection && heroDustCanvas && !reduceMotion) {
+        const dctx = heroDustCanvas.getContext('2d');
+        let dw = 0, dh = 0, ddpr = 1, dActive = false, dRaf = 0;
+        const resizeDust = () => {
+          const r = heroSection.getBoundingClientRect();
+          ddpr = Math.min(window.devicePixelRatio || 1, 2);
+          dw = Math.max(1, r.width);
+          dh = Math.max(1, r.height);
+          heroDustCanvas.width = Math.round(dw * ddpr);
+          heroDustCanvas.height = Math.round(dh * ddpr);
+          dctx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
+        };
+        const motes = Array.from({ length: 28 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.2 + Math.random() * 2.2,
+          vx: (Math.random() - 0.35) * 0.012,
+          vy: -0.008 - Math.random() * 0.014,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.35
+        }));
+        let dLast = 0;
+        const tickDust = (now) => {
+          if (!dActive) return;
+          const dt = Math.min(0.05, dLast ? (now - dLast) / 1000 : 0.016);
+          dLast = now;
+          dctx.clearRect(0, 0, dw, dh);
+          for (const m of motes) {
+            m.x = (m.x + m.vx * dt + 1) % 1;
+            m.y = (m.y + m.vy * dt + 1) % 1;
+            const pulse = 0.65 + 0.35 * Math.sin(now * 0.0012 + m.phase);
+            dctx.fillStyle = `rgba(255, 250, 236, ${(m.alpha * pulse).toFixed(3)})`;
+            dctx.beginPath();
+            dctx.arc(m.x * dw, m.y * dh, m.r, 0, Math.PI * 2);
+            dctx.fill();
+          }
+          dRaf = window.requestAnimationFrame(tickDust);
+        };
+        resizeDust();
+        window.addEventListener('resize', resizeDust);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                if (!dActive) { dActive = true; dLast = 0; dRaf = window.requestAnimationFrame(tickDust); }
+              } else {
+                dActive = false;
+                if (dRaf) window.cancelAnimationFrame(dRaf);
+              }
+            });
+          }, { threshold: 0.05 }).observe(heroSection);
+        } else {
+          dActive = true;
+          dRaf = window.requestAnimationFrame(tickDust);
+        }
       }
 
       // 二境・喝茶中：嫋嫋茶煙動態模擬（對齊茶杯口緣與日光煙縷軌跡）
@@ -489,7 +570,6 @@
       const smokeBg = document.getElementById('teaSmokeBg');
       const smokeCanvas = document.getElementById('teaSmokeCanvas');
       const smokeStage = smokeCanvas ? smokeCanvas.parentElement : null;
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (smokeSection && smokeBg && smokeCanvas && smokeStage && !reduceMotion) {
         const ctx = smokeCanvas.getContext('2d');
