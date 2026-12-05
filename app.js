@@ -689,8 +689,11 @@ function openProductModal(id) {
       }
     });
   }
-  document.getElementById('productModal').classList.remove('hidden');
-  document.getElementById('closeProductModalBtn').focus();
+  const modal = document.getElementById('productModal');
+  modal.classList.remove('hidden');
+  const panel = modal.querySelector('.modal-panel');
+  if (panel) panel.scrollTop = 0;
+  document.getElementById('closeProductModalBtn')?.focus({ preventScroll: true });
 }
 
 function closeProductModal() {
@@ -2128,13 +2131,19 @@ let lenisInstance = null;
 
 function pauseSmoothScroll() {
   if (lenisInstance) lenisInstance.stop();
+  document.body.style.overflow = 'hidden';
 }
 
 function resumeSmoothScroll() {
+  document.body.style.overflow = '';
   if (lenisInstance) lenisInstance.start();
 }
 
 function initLenisAndGSAP() {
+  document.querySelectorAll('.modal-panel, .drawer-panel').forEach(el => {
+    el.setAttribute('data-lenis-prevent', '');
+  });
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return;
 
@@ -2146,7 +2155,8 @@ function initLenisAndGSAP() {
     lenisInstance = new Lenis({
       duration: 1.15,
       easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
+      smoothWheel: true,
+      prevent: node => Boolean(node?.closest?.('.modal-panel, .drawer-panel, [data-lenis-prevent]'))
     });
 
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
