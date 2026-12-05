@@ -518,6 +518,50 @@ canvas {
   }
 }
 
+.gallery-index-row {
+  border-bottom: 1px solid var(--color-hairline);
+  transition: border-color 0.35s var(--ease-arch), background-color 0.35s var(--ease-arch);
+}
+
+.gallery-index-row .index-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--color-celadon);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.3s var(--ease-arch), transform 0.3s var(--ease-arch);
+}
+
+.gallery-index-row.is-active .index-dot,
+.gallery-index-row:hover .index-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-index-row .index-title {
+  color: var(--color-stone);
+  transition: color 0.3s var(--ease-arch), transform 0.35s var(--ease-arch);
+}
+
+.gallery-index-row.is-active .index-title,
+.gallery-index-row:hover .index-title {
+  color: var(--color-ink);
+  transform: translateX(4px);
+}
+
+.gallery-index-row .index-arrow {
+  opacity: 0.35;
+  transition: opacity 0.3s var(--ease-arch), transform 0.3s var(--ease-arch), color 0.3s var(--ease-arch);
+}
+
+.gallery-index-row.is-active .index-arrow,
+.gallery-index-row:hover .index-arrow {
+  opacity: 1;
+  color: var(--color-celadon);
+  transform: translateX(4px);
+}
+
 .article-prose p {
   font-size: 1rem;
   line-height: 2.1;
