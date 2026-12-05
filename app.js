@@ -295,65 +295,15 @@ function getFilteredProducts() {
   return list;
 }
 
-let activeCollectionPreviewId = null;
-
 function getProductGallery(p) {
   if (!p) return [];
   const raw = [...(Array.isArray(p.gallery) ? p.gallery : []), p.img, p.img2].filter(Boolean);
   return [...new Set(raw.map(normalizeMediaPath))];
 }
 
-function renderCollectionPreview(p) {
-  const pane = document.getElementById('collectionPreviewPane');
-  if (!pane) return;
-  if (!p) {
-    pane.innerHTML = '';
-    return;
-  }
-  activeCollectionPreviewId = p.id;
-  const isWished = state.wishlist.has(p.id);
-  const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
-  const isInquiry = p.status === 'inquiry';
-  const gallery = getProductGallery(p);
-  const img1 = gallery[0] || normalizeMediaPath(p.img);
-  const img2 = gallery[1] || '';
-  pane.innerHTML = `
-    <div class="group space-y-5">
-      <div class="relative aspect-[4/5] bg-plasterDeep overflow-hidden">
-        <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
-          <img src="${img1}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
-          ${img2 ? `<img src="${img2}" alt="${p.name} 茶湯情境" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
-          <span class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 bg-obsidian/70 backdrop-blur-sm text-plaster text-[11px] font-editorial tracking-[0.22em] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">賞器</span>
-        </button>
-        <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-10 h-10 flex items-center justify-center transition-opacity duration-300 cursor-pointer drop-shadow-[0_1px_6px_rgba(24,24,22,0.45)] ${isWished ? 'opacity-100' : 'opacity-75 hover:opacity-100'}">
-          <svg class="w-4 h-4 ${isWished ? 'text-clay fill-current' : 'text-plaster'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"/>
-          </svg>
-        </button>
-      </div>
-      <div class="space-y-3 border-b border-hairline pb-5">
-        <div class="text-xs tracking-[0.16em] text-stoneLight tabular-nums">${p.material} · ${mlBadge} · ${p.artisan}</div>
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 class="font-editorial text-2xl font-normal text-ink">${p.name}</h2>
-          <span class="font-cormorant text-xl text-ink tabular-nums shrink-0">${formatCurrency(p.price)}</span>
-        </div>
-        <div class="pt-1 flex items-center gap-6 text-xs tracking-[0.18em]">
-          <button type="button" onclick="openProductModal('${p.id}')" class="arch-link text-ink hover:text-celadon cursor-pointer py-1">查看茶卡</button>
-          ${isInquiry
-            ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="arch-link text-clay cursor-pointer py-1">預約賞器</button>`
-            : `<button type="button" onclick="addToCart('${p.id}')" class="arch-link text-ink hover:text-celadon cursor-pointer py-1">收入茶袋</button>`
-          }
-        </div>
-      </div>
-    </div>
-  `;
-}
-
 function renderProducts() {
   const grid = document.getElementById('productGrid');
   if (!grid) return;
-  const wrap = document.getElementById('collectionSplitWrap');
-  const pane = document.getElementById('collectionPreviewPane');
   const empty = document.getElementById('emptyShopState');
   const countLabel = document.getElementById('resultCountLabel');
   const list = getFilteredProducts();
@@ -362,56 +312,53 @@ function renderProducts() {
 
   if (list.length === 0) {
     grid.innerHTML = '';
-    if (pane) pane.innerHTML = '';
-    if (wrap) wrap.classList.add('hidden');
     if (empty) empty.classList.remove('hidden');
     return;
   }
 
-  if (wrap) wrap.classList.remove('hidden');
   if (empty) empty.classList.add('hidden');
 
-  const currentItem = list.find(p => p.id === activeCollectionPreviewId) || list[0];
-  renderCollectionPreview(currentItem);
-
-  grid.innerHTML = list.map((p, idx) => {
+  grid.innerHTML = list.map(p => {
+    const isWished = state.wishlist.has(p.id);
     const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
-    const num = String(idx + 1).padStart(2, '0');
-    const isActive = p.id === currentItem.id;
+    const isInquiry = p.status === 'inquiry';
+    const wishBtnVisibility = isWished ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus:opacity-100';
+    const gallery = getProductGallery(p);
+    const img1 = gallery[0] || normalizeMediaPath(p.img);
+    const img2 = gallery[1] || '';
     return `
-      <div class="gallery-index-row ${isActive ? 'is-active' : ''}" data-prod-id="${p.id}">
-        <button type="button" onclick="openProductModal('${p.id}')" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 text-left cursor-pointer group">
-          <div class="flex items-center gap-4 sm:gap-6 min-w-0">
-            <img src="${normalizeMediaPath(p.img)}" alt="${p.name}" loading="lazy" class="lg:hidden w-14 h-16 object-cover bg-plasterDeep shrink-0" />
-            <div class="flex items-center gap-2.5 shrink-0">
-              <span class="font-cormorant text-sm text-stoneLight tabular-nums w-6">${num}</span>
-              <span class="index-dot" aria-hidden="true"></span>
-            </div>
-            <div class="min-w-0">
-              <h3 class="index-title font-editorial text-lg sm:text-xl font-normal truncate">${p.name}</h3>
-              <div class="text-xs tracking-[0.14em] text-stoneLight mt-1 tabular-nums truncate">${p.material} · ${mlBadge}</div>
+      <article class="group">
+        <div class="reveal-curtain relative aspect-[4/5] bg-plasterDeep overflow-hidden">
+          <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
+            <img src="${img1}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
+            ${img2 ? `<img src="${img2}" alt="${p.name} 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
+            <span class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 bg-obsidian/70 backdrop-blur-sm text-plaster text-[11px] font-editorial tracking-[0.22em] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">賞器</span>
+          </button>
+          <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-10 h-10 flex items-center justify-center ${wishBtnVisibility} transition-opacity duration-300 cursor-pointer drop-shadow-[0_1px_6px_rgba(24,24,22,0.45)]">
+            <svg class="w-4 h-4 ${isWished ? 'text-clay fill-current' : 'text-plaster'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pt-5 space-y-2 border-b border-hairline pb-5">
+          <div class="text-xs tracking-[0.14em] text-stoneLight tabular-nums">${p.material}・${mlBadge}・${p.artisan}</div>
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-editorial text-xl font-normal text-ink">
+              <button type="button" onclick="openProductModal('${p.id}')" class="text-left hover:text-celadon transition-colors cursor-pointer">${p.name}</button>
+            </h3>
+            <div class="flex items-baseline gap-4 shrink-0">
+              <span class="font-cormorant text-lg text-ink tabular-nums">${formatCurrency(p.price)}</span>
+              ${isInquiry
+                ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="arch-link text-xs tracking-[0.14em] text-clay cursor-pointer py-1">預約賞器</button>`
+                : `<button type="button" onclick="addToCart('${p.id}')" class="arch-link text-xs tracking-[0.14em] text-ink hover:text-celadon cursor-pointer py-1">收入茶袋</button>`
+              }
             </div>
           </div>
-          <div class="flex items-center gap-4 sm:gap-6 shrink-0">
-            <span class="font-cormorant text-base sm:text-lg text-ink tabular-nums">${formatCurrency(p.price)}</span>
-            <span class="index-arrow text-sm text-stone" aria-hidden="true">→</span>
-          </div>
-        </button>
-      </div>
+        </div>
+      </article>
     `;
   }).join('');
-
-  grid.querySelectorAll('.gallery-index-row').forEach(row => {
-    const activate = () => {
-      const id = row.dataset.prodId;
-      const item = list.find(p => p.id === id);
-      if (!item) return;
-      grid.querySelectorAll('.gallery-index-row').forEach(r => r.classList.toggle('is-active', r === row));
-      if (activeCollectionPreviewId !== item.id) renderCollectionPreview(item);
-    };
-    row.addEventListener('mouseenter', activate);
-    row.addEventListener('focusin', activate);
-  });
 
   observeScrollAnimations();
 }
@@ -1410,6 +1357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       articleState.category = btn.dataset.artCat;
       articleState.subCategory = 'all';
+      articleState.page = 1;
       document.querySelectorAll('.art-cat-pill').forEach(b => {
         const active = b.dataset.artCat === articleState.category;
         b.setAttribute('aria-pressed', String(active));
@@ -1505,7 +1453,7 @@ let ARTICLES = [
 ];
 
 const DEFAULT_TEA_SUBS = ['綠茶', '白茶', '黃茶', '青茶／烏龍茶', '紅茶', '黑茶'];
-const articleState = { category: 'all', subCategory: 'all' };
+const articleState = { category: 'all', subCategory: 'all', page: 1, pageSize: 5 };
 
 const CATEGORY_CONFIG = {
   productCategories: [
@@ -1590,6 +1538,7 @@ function renderArticleCategoryTabs() {
     btn.addEventListener('click', () => {
       articleState.category = btn.dataset.artCat;
       articleState.subCategory = 'all';
+      articleState.page = 1;
       wrap.querySelectorAll('.art-cat-pill').forEach(b => {
         const active = b.dataset.artCat === articleState.category;
         b.setAttribute('aria-pressed', String(active));
@@ -1658,6 +1607,7 @@ function renderArticleSubTabs() {
   wrap.querySelectorAll('.art-sub-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       articleState.subCategory = btn.dataset.artSub;
+      articleState.page = 1;
       renderArticleSubTabs();
       renderArticles();
     });
@@ -1756,6 +1706,7 @@ function renderArticles() {
   if (!grid) return;
   const wrap = document.getElementById('journalSplitWrap');
   const pane = document.getElementById('journalPreviewPane');
+  const pagination = document.getElementById('articlePagination');
   const empty = document.getElementById('emptyArticleState');
   const list = ARTICLES.filter(a => {
     if (articleState.category !== 'all' && a.category !== articleState.category) return false;
@@ -1766,6 +1717,10 @@ function renderArticles() {
   if (list.length === 0) {
     grid.innerHTML = '';
     if (pane) pane.innerHTML = '';
+    if (pagination) {
+      pagination.innerHTML = '';
+      pagination.classList.add('hidden');
+    }
     if (wrap) wrap.classList.add('hidden');
     if (empty) empty.classList.remove('hidden');
     return;
@@ -1773,12 +1728,18 @@ function renderArticles() {
   if (wrap) wrap.classList.remove('hidden');
   if (empty) empty.classList.add('hidden');
 
-  const currentArticle = list.find(a => a.id === activeJournalPreviewId) || list[0];
+  const pageSize = articleState.pageSize || 5;
+  const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+  articleState.page = Math.min(Math.max(1, articleState.page || 1), totalPages);
+  const startIdx = (articleState.page - 1) * pageSize;
+  const pagedList = list.slice(startIdx, startIdx + pageSize);
+
+  const currentArticle = pagedList.find(a => a.id === activeJournalPreviewId) || pagedList[0];
   renderJournalPreview(currentArticle);
 
-  grid.innerHTML = list.map((a, idx) => {
+  grid.innerHTML = pagedList.map((a, idx) => {
     const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
-    const num = String(idx + 1).padStart(2, '0');
+    const num = String(startIdx + idx + 1).padStart(2, '0');
     const isActive = a.id === currentArticle.id;
     return `
       <article class="gallery-index-row ${isActive ? 'is-active' : ''}" data-art-id="${a.id}">
@@ -1803,10 +1764,37 @@ function renderArticles() {
     `;
   }).join('');
 
+  if (pagination) {
+    if (totalPages <= 1) {
+      pagination.innerHTML = '';
+      pagination.classList.add('hidden');
+    } else {
+      pagination.classList.remove('hidden');
+      const hasPrev = articleState.page > 1;
+      const hasNext = articleState.page < totalPages;
+      pagination.innerHTML = `
+        <button type="button" id="articlePrevPageBtn" ${hasPrev ? '' : 'disabled'} class="px-4 py-2.5 border border-hairline transition-colors ${hasPrev ? 'text-ink hover:border-ink hover:bg-plasterDeep cursor-pointer' : 'text-stoneLight/50 opacity-50 cursor-not-allowed'}">← 上一頁</button>
+        <span class="text-stoneLight tabular-nums">第 ${articleState.page} / ${totalPages} 頁（共 ${list.length} 篇）</span>
+        <button type="button" id="articleNextPageBtn" ${hasNext ? '' : 'disabled'} class="px-4 py-2.5 border border-hairline transition-colors ${hasNext ? 'text-ink hover:border-ink hover:bg-plasterDeep cursor-pointer' : 'text-stoneLight/50 opacity-50 cursor-not-allowed'}">下一頁 →</button>
+      `;
+      const goPage = (targetPage) => {
+        articleState.page = targetPage;
+        renderArticles();
+        document.getElementById('journal')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      document.getElementById('articlePrevPageBtn')?.addEventListener('click', () => {
+        if (articleState.page > 1) goPage(articleState.page - 1);
+      });
+      document.getElementById('articleNextPageBtn')?.addEventListener('click', () => {
+        if (articleState.page < totalPages) goPage(articleState.page + 1);
+      });
+    }
+  }
+
   grid.querySelectorAll('.gallery-index-row').forEach(row => {
     const activate = () => {
       const id = row.dataset.artId;
-      const art = list.find(a => a.id === id);
+      const art = pagedList.find(a => a.id === id);
       if (!art) return;
       grid.querySelectorAll('.gallery-index-row').forEach(r => r.classList.toggle('is-active', r === row));
       if (activeJournalPreviewId !== art.id) renderJournalPreview(art);
