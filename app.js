@@ -557,6 +557,13 @@ function openProductModal(id) {
     toggleBtn?.addEventListener('click', () => {
       showing3d = !showing3d;
       if (showing3d) {
+        if (!customElements.get('model-viewer') && !document.querySelector('script[data-model-viewer]')) {
+          const s = document.createElement('script');
+          s.type = 'module';
+          s.dataset.modelViewer = '1';
+          s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';
+          document.head.appendChild(s);
+        }
         slot.querySelector('img, video')?.classList.add('hidden');
         if (!slot.querySelector('model-viewer')) {
           const mv = document.createElement('model-viewer');
