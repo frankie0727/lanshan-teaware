@@ -5,7 +5,17 @@ backend:
 
 locale: zh_Hant
 media_folder: "images"
-public_folder: "/images"
+public_folder: "./images"
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
 
 collections:
   - name: "catalog"
@@ -67,31 +77,50 @@ collections:
 
   - name: "journal"
     label: "茶席誌・文章專欄"
-    description: "發表與管理嵐山器室的茶席手記、泥料研究與主理人專欄"
-    files:
-      - name: "articles"
-        label: "全部文章（articles.json）"
-        file: "articles.json"
-        fields:
-          - name: "items"
-            label: "文章列表"
-            widget: "list"
-            summary: "{{fields.date}}｜{{fields.title}}"
-            fields:
-              - { label: "文章編號 (ID)", name: "id", widget: "string", hint: "例如 a3" }
-              - { label: "文章標題", name: "title", widget: "string" }
-              - { label: "發布日期", name: "date", widget: "string", default: "2026.12.03", hint: "格式：YYYY.MM.DD" }
-              - label: "文章分類"
-                name: "category"
-                widget: "select"
-                options: ["茶席手記", "器物誌", "泥料研究", "主理人專欄", "探索六大茶系"]
-                default: "茶席手記"
-              - label: "小分類（可自行新增）"
-                name: "subCategory"
-                widget: "string"
-                required: false
-                hint: "「探索六大茶系」可填：綠茶、白茶、黃茶、青茶／烏龍茶、紅茶、黑茶，或直接輸入新的小分類名稱（前台會自動產生分頁）"
-              - { label: "作者", name: "author", widget: "string", default: "陳宇馨" }
-              - { label: "封面圖片", name: "cover", widget: "image" }
-              - { label: "文章摘要", name: "excerpt", widget: "text" }
-              - { label: "文章內文", name: "body", widget: "markdown", hint: "可使用工具列插入圖片、標題、引言或粗體文字" }
+    label_singular: "文章"
+    description: "發表與管理嵐山器室的茶席手記、泥料研究與主理人專欄（一文一檔、自動編排日期與編號）"
+    folder: "content/articles"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "articles/{{slug}}.html"
+    summary: "{{date}}｜{{title}}"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - label: "草稿未公開"
+        field: "draft"
+        pattern: true
+      - label: "探索六大茶系"
+        field: "category"
+        pattern: "探索六大茶系"
+      - label: "茶席手記"
+        field: "category"
+        pattern: "茶席手記"
+      - label: "器物誌"
+        field: "category"
+        pattern: "器物誌"
+      - label: "泥料研究"
+        field: "category"
+        pattern: "泥料研究"
+      - label: "主理人專欄"
+        field: "category"
+        pattern: "主理人專欄"
+    fields:
+      - { label: "文章標題", name: "title", widget: "string" }
+      - { label: "存為草稿（勾選後暫不公開上架）", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "發布日期", name: "date", widget: "datetime", format: "YYYY.MM.DD", date_format: "YYYY.MM.DD", time_format: false, default: "", hint: "留空或點選日曆選擇發布日期" }
+      - label: "文章分類"
+        name: "category"
+        widget: "select"
+        options: ["茶席手記", "器物誌", "泥料研究", "主理人專欄", "探索六大茶系"]
+        default: "茶席手記"
+      - label: "小分類（選填）"
+        name: "subCategory"
+        widget: "select"
+        required: false
+        options: ["", "綠茶", "白茶", "黃茶", "青茶／烏龍茶", "紅茶", "黑茶"]
+        default: ""
+        hint: "「探索六大茶系」可直接挑選對應茶類"
+      - { label: "作者", name: "author", widget: "string", default: "陳宇馨" }
+      - { label: "封面圖片", name: "cover", widget: "image", hint: "建議橫幅攝影，上傳時將自動最佳化壓縮" }
+      - { label: "文章摘要", name: "excerpt", widget: "text", hint: "顯示於茶席誌清單與搜尋引擎摘要（建議 40–100 字）" }
+      - { label: "文章內文", name: "body", widget: "markdown", hint: "可使用工具列插入圖片、標題、引言或粗體文字" }

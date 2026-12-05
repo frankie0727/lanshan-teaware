@@ -1,11 +1,121 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = process.cwd();
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site-config.json'), 'utf8'));
 const baseUrl = String(config.baseUrl || '').replace(/\/+$/, '');
-const articlesRaw = JSON.parse(fs.readFileSync(path.join(root, 'articles.json'), 'utf8'));
-const articles = Array.isArray(articlesRaw) ? articlesRaw : (articlesRaw.items || []);
+
+const normalizeImgRef = (rel) => {
+  const s = String(rel || '').trim();
+  if (!s || /^https?:\/\//i.test(s) || s.startsWith('data:')) return s;
+  return `./${s.replace(/^\.\//, '').replace(/^\/+/, '')}`;
+};
+
+const parseFrontmatterValue = (raw) => {
+  const v = String(raw || '').trim();
+  if (v === 'true') return true;
+  if (v === 'false') return false;
+  if (v === 'null' || v === '~') return '';
+  if (v.startsWith('"') && v.endsWith('"')) {
+    try { return JSON.parse(v); } catch { return v.slice(1, -1); }
+  }
+  if (v.startsWith("'") && v.endsWith("'")) {
+    return v.slice(1, -1).replace(/''/g, "'");
+  }
+  return v;
+};
+
+const parseMarkdownArticle = (rawText, filenameSlug) => {
+  const normalized = String(rawText || '').replace(/\r\n/g, '\n');
+  const m = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) return null;
+
+  const fmBlock = m[1];
+  const body = m[2].trim();
+  const meta = {};
+  const lines = fmBlock.split('\n');
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const kv = line.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
+    if (!kv) continue;
+    const key = kv[1];
+    const val = kv[2];
+    if (val === '|' || val === '|-' || val === '>' || val === '>-') {
+      const chunks = [];
+      while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1].trim() === '')) {
+        i++;
+        chunks.push(lines[i].replace(/^\s{2}/, ''));
+      }
+      meta[key] = chunks.join('\n').trim();
+    } else {
+      meta[key] = parseFrontmatterValue(val);
+    }
+  }
+
+  const id = String(meta.id || filenameSlug).trim();
+  const bodyNorm = body.replace(/\r\n/g, '\n').trim();
+  const dateRaw = String(meta.date || '').trim();
+  const dateFmt = /^\d{4}-\d{2}-\d{2}/.test(dateRaw)
+    ? dateRaw.slice(0, 10).replace(/-/g, '.')
+    : dateRaw;
+  const estMinutes = Math.max(1, Math.round(bodyNorm.replace(/\s+/g, '').length / 450));
+
+  return {
+    id,
+    title: String(meta.title || id).trim(),
+    draft: meta.draft === true,
+    date: dateFmt || new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+    category: String(meta.category || '茶席手記').trim(),
+    subCategory: String(meta.subCategory || '').trim(),
+    author: String(meta.author || config.author || '陳宇馨').trim(),
+    cover: normalizeImgRef(meta.cover || config.defaultImage),
+    excerpt: String(meta.excerpt || '').trim(),
+    body: bodyNorm,
+    readTime: String(meta.readTime || '').trim() || `約 ${estMinutes} 分鐘閱讀`
+  };
+};
+
+const contentArticlesDir = path.join(root, 'content', 'articles');
+const legacyPath = path.join(root, 'content', 'articles-legacy-sections.json');
+const legacyMap = fs.existsSync(legacyPath)
+  ? JSON.parse(fs.readFileSync(legacyPath, 'utf8'))
+  : {};
+
+let articles = [];
+if (fs.existsSync(contentArticlesDir)) {
+  const mdFiles = fs.readdirSync(contentArticlesDir).filter(f => f.endsWith('.md'));
+  if (mdFiles.length > 0) {
+    for (const fn of mdFiles) {
+      const slug = fn.replace(/\.md$/i, '');
+      const parsed = parseMarkdownArticle(fs.readFileSync(path.join(contentArticlesDir, fn), 'utf8'), slug);
+      if (!parsed || parsed.draft) continue;
+      const bodyHash = crypto.createHash('sha256').update(parsed.body, 'utf8').digest('hex');
+      const legacy = legacyMap[parsed.id];
+      if (legacy && legacy.bodyHash === bodyHash && Array.isArray(legacy.sections)) {
+        parsed.sections = legacy.sections;
+      }
+      const { draft, ...publicArticle } = parsed;
+      articles.push(publicArticle);
+    }
+    articles.sort((a, b) => {
+      const da = String(a.date || '').replace(/\./g, '');
+      const db = String(b.date || '').replace(/\./g, '');
+      if (db !== da) return db.localeCompare(da);
+      const na = parseInt(String(a.id).replace(/\D+/g, ''), 10);
+      const nb = parseInt(String(b.id).replace(/\D+/g, ''), 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    fs.writeFileSync(path.join(root, 'articles.json'), JSON.stringify({ items: articles }, null, 2) + '\n', 'utf8');
+  }
+}
+
+if (articles.length === 0) {
+  const articlesRaw = JSON.parse(fs.readFileSync(path.join(root, 'articles.json'), 'utf8'));
+  articles = Array.isArray(articlesRaw) ? articlesRaw : (articlesRaw.items || []);
+}
 
 const escapeHtml = (s) => String(s || '')
   .replace(/&/g, '&amp;')

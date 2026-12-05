@@ -9,5 +9,10 @@
 </head>
 <body>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    if (window.CMS && typeof window.CMS.registerPreviewStyle === 'function') {
+      window.CMS.registerPreviewStyle('./preview.css');
+    }
+  </script>
 </body>
 </html>

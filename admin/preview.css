@@ -1,0 +1,43 @@
+body {
+  background-color: #F7F5F0;
+  color: #1C1C1A;
+  font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+  line-height: 1.95;
+  padding: 2rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  color: #1C1C1A;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+h1 { font-size: 2rem; margin-bottom: 1rem; }
+h2 { font-size: 1.5rem; margin-top: 2.25rem; border-top: 1px solid rgba(28, 28, 26, 0.14); padding-top: 1.25rem; }
+h3 { font-size: 1.2rem; margin-top: 1.5rem; }
+
+p {
+  color: #4F4D47;
+  font-size: 1rem;
+  margin: 1rem 0;
+}
+
+blockquote {
+  border-left: 2px solid #3D4F45;
+  padding: 0.4rem 0 0.4rem 1.25rem;
+  margin: 1.75rem 0;
+  color: #1C1C1A;
+  font-style: italic;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5rem 0;
+  background: #ECE8DF;
+}
