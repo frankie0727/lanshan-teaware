@@ -481,6 +481,43 @@ canvas {
   }
 }
 
+.collection-lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  column-gap: 2.5rem;
+  row-gap: 4.5rem;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .collection-lookbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .collection-lookbook-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .collection-lookbook-grid > article:nth-child(3n+2) {
+    margin-top: 2.75rem;
+  }
+}
+
+.journal-magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  column-gap: 3rem;
+  row-gap: 4.25rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .journal-magazine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .article-prose p {
   font-size: 1rem;
   line-height: 2.1;
