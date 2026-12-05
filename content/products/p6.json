@@ -1,0 +1,29 @@
+{
+  "id": "p6",
+  "draft": false,
+  "gallery": [
+    "/images/p6.jpg",
+    "/images/tea_06.jpg"
+  ],
+  "name": "冬季圍爐・入門完整四件套",
+  "subtitle": "天青蓋碗＋玻璃公道杯＋雙白瓷杯＋乾泡盤",
+  "category": "蓋碗",
+  "material": "懷汝天青",
+  "craft": "精選成套禮盒",
+  "artisan": "嵐山器室企劃",
+  "ml": 145,
+  "price": 3680,
+  "status": "in_stock",
+  "scenarios": [
+    "beginner",
+    "gift"
+  ],
+  "teaPairing": "全茶類通用・送禮與自用首選",
+  "brewSpecs": {
+    "dose": "4件完整組",
+    "temp": "90–95°C",
+    "time": "附贈茶卡手冊"
+  },
+  "teaCard": "附贈冬季〈茶卡手冊〉與防撞松木禮盒，開箱即可擺出完整中式工夫茶席。",
+  "desc": "為想開始泡茶卻不知如何搭配的你所設計。成套選購較單買省下 NT$ 840，並附有詳細水溫與秒數入門指南。"
+}

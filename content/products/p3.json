@@ -1,0 +1,29 @@
+{
+  "id": "p3",
+  "draft": false,
+  "gallery": [
+    "/images/p3.jpg",
+    "/images/tea_03.jpg"
+  ],
+  "name": "山霧老岩泥側把壺",
+  "subtitle": "台灣天然岩礦・三次燒（焱）",
+  "category": "茶壺",
+  "material": "老岩泥",
+  "craft": "全手工孤品",
+  "artisan": "林知遠",
+  "ml": 130,
+  "price": 3850,
+  "status": "inquiry",
+  "scenarios": [
+    "gongfu",
+    "gift"
+  ],
+  "teaPairing": "熟普洱、陳年老茶、炭焙烏龍",
+  "brewSpecs": {
+    "dose": "7g",
+    "temp": "98°C",
+    "time": "首泡 50 秒"
+  },
+  "teaCard": "富含天然岩礦氣孔，能柔化水質、吸附雜味，使茶湯轉為醇厚甘甜。",
+  "desc": "《望氣》冬季聯展孤品。經三次還原燒成，表面呈現如山岩般深邃斑點肌理；側把重心符合人體工學，久握不痠。"
+}

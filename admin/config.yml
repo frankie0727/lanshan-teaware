@@ -19,61 +19,83 @@ media_libraries:
 
 collections:
   - name: "catalog"
-    label: "器物商品目錄"
-    description: "管理「器物選集」的所有茶器商品與沖泡茶卡"
-    files:
-      - name: "products"
-        label: "全部茶器商品（products.json）"
-        file: "products.json"
+    label: "器物商品管理"
+    label_singular: "器物商品"
+    description: "蝦皮式多圖商品上架管理：可一次上傳多張照片並拖曳排序，存檔後自動同步至器物選集"
+    folder: "content/products"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{name}} — NT$ {{price}}"
+    sortable_fields: ["price", "name", "category"]
+    view_filters:
+      - label: "暫存下架"
+        field: "draft"
+        pattern: true
+      - label: "預約孤品"
+        field: "status"
+        pattern: "inquiry"
+      - label: "蓋碗"
+        field: "category"
+        pattern: "蓋碗"
+      - label: "茶壺"
+        field: "category"
+        pattern: "茶壺"
+      - label: "杯皿"
+        field: "category"
+        pattern: "杯皿"
+      - label: "茶盤"
+        field: "category"
+        pattern: "茶盤"
+    fields:
+      - label: "商品照片（可一次多選上傳多張，拖曳調整順序）"
+        name: "gallery"
+        widget: "image"
+        multiple: true
+        hint: "第 1 張為主圖，第 2 張為滑過情境圖，其餘照片會顯示於商品詳情的多圖相簿"
+      - { label: "商品名稱", name: "name", widget: "string", hint: "例如：懷汝天青開片蓋碗" }
+      - { label: "價格 (NT$)", name: "price", widget: "number", value_type: "int" }
+      - label: "上架狀態"
+        name: "status"
+        widget: "select"
+        options:
+          - { label: "現貨（可加入茶袋）", value: "in_stock" }
+          - { label: "預約孤品（僅供預約洽詢）", value: "inquiry" }
+        default: "in_stock"
+      - { label: "暫存下架（勾選後不顯示於前台）", name: "draft", widget: "boolean", default: false, required: false }
+      - label: "器型分類"
+        name: "category"
+        widget: "select"
+        options: ["蓋碗", "茶壺", "杯皿", "茶盤"]
+        default: "蓋碗"
+      - { label: "副標題／工藝產地", name: "subtitle", widget: "string" }
+      - { label: "泥料／材質", name: "material", widget: "string" }
+      - { label: "製作工藝", name: "craft", widget: "string", default: "全手工" }
+      - { label: "作家／工作室", name: "artisan", widget: "string", default: "嵐山選品" }
+      - { label: "容量 (ml，無容量填 0)", name: "ml", widget: "number", value_type: "int", default: 140 }
+      - label: "空間情境標籤"
+        name: "scenarios"
+        widget: "select"
+        multiple: true
+        required: false
+        options:
+          - { label: "01 輕鬆入門", value: "beginner" }
+          - { label: "02 工夫茶席", value: "gongfu" }
+          - { label: "03 獨樂書桌", value: "solo" }
+          - { label: "04 節氣贈禮", value: "gift" }
+      - { label: "適配茶種", name: "teaPairing", widget: "string" }
+      - label: "沖泡參數"
+        name: "brewSpecs"
+        widget: "object"
         fields:
-          - name: "items"
-            label: "商品列表"
-            widget: "list"
-            summary: "{{fields.name}} — NT$ {{fields.price}}"
-            fields:
-              - { label: "商品編號 (ID)", name: "id", widget: "string", hint: "例如 p7（不可與現有重複）" }
-              - { label: "商品名稱", name: "name", widget: "string" }
-              - { label: "副標題／工藝產地", name: "subtitle", widget: "string" }
-              - label: "器型分類"
-                name: "category"
-                widget: "select"
-                options: ["蓋碗", "茶壺", "杯皿", "茶盤"]
-                default: "蓋碗"
-              - { label: "泥料／材質", name: "material", widget: "string" }
-              - { label: "製作工藝", name: "craft", widget: "string", default: "全手工" }
-              - { label: "作家／工作室", name: "artisan", widget: "string", default: "嵐山選品" }
-              - { label: "容量 (ml，無容量填 0)", name: "ml", widget: "number", value_type: "int", default: 140 }
-              - { label: "價格 (NT$)", name: "price", widget: "number", value_type: "int" }
-              - label: "上架狀態"
-                name: "status"
-                widget: "select"
-                options:
-                  - { label: "現貨（可加入茶袋）", value: "in_stock" }
-                  - { label: "預約孤品（僅供預約洽詢）", value: "inquiry" }
-                default: "in_stock"
-              - label: "空間情境標籤"
-                name: "scenarios"
-                widget: "select"
-                multiple: true
-                options:
-                  - { label: "01 輕鬆入門", value: "beginner" }
-                  - { label: "02 工夫茶席", value: "gongfu" }
-                  - { label: "03 獨樂書桌", value: "solo" }
-                  - { label: "04 節氣贈禮", value: "gift" }
-              - { label: "商品主圖", name: "img", widget: "image" }
-              - { label: "第二視角／茶湯情境圖（選填）", name: "img2", widget: "image", required: false }
-              - { label: "適配茶種", name: "teaPairing", widget: "string" }
-              - label: "沖泡參數"
-                name: "brewSpecs"
-                widget: "object"
-                fields:
-                  - { label: "置茶量／規格", name: "dose", widget: "string", default: "5g" }
-                  - { label: "建議水溫", name: "temp", widget: "string", default: "92°C" }
-                  - { label: "出湯節奏", name: "time", widget: "string", default: "首泡 45 秒" }
-              - { label: "隨器茶卡短評", name: "teaCard", widget: "text" }
-              - { label: "詳細器物介紹", name: "desc", widget: "text" }
-              - { label: "試水短片網址 (.mp4，選填)", name: "videoUrl", widget: "string", required: false }
-              - { label: "3D 模型網址 (.glb，選填)", name: "model3dUrl", widget: "string", required: false }
+          - { label: "置茶量／規格", name: "dose", widget: "string", default: "5g" }
+          - { label: "建議水溫", name: "temp", widget: "string", default: "92°C" }
+          - { label: "出湯節奏", name: "time", widget: "string", default: "首泡 45 秒" }
+      - { label: "隨器茶卡短評", name: "teaCard", widget: "text" }
+      - { label: "詳細器物介紹", name: "desc", widget: "text" }
+      - { label: "試水短片網址 (.mp4，選填)", name: "videoUrl", widget: "string", required: false }
+      - { label: "3D 模型網址 (.glb，選填)", name: "model3dUrl", widget: "string", required: false }
 
   - name: "journal"
     label: "茶席誌・文章專欄"

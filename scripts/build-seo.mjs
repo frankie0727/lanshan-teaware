@@ -117,6 +117,36 @@ if (articles.length === 0) {
   articles = Array.isArray(articlesRaw) ? articlesRaw : (articlesRaw.items || []);
 }
 
+const contentProductsDir = path.join(root, 'content', 'products');
+if (fs.existsSync(contentProductsDir)) {
+  const prodFiles = fs.readdirSync(contentProductsDir).filter(f => f.endsWith('.json'));
+  if (prodFiles.length > 0) {
+    const products = [];
+    for (const fn of prodFiles) {
+      const slug = fn.replace(/\.json$/i, '');
+      const rawProd = JSON.parse(fs.readFileSync(path.join(contentProductsDir, fn), 'utf8'));
+      if (!rawProd || rawProd.draft === true) continue;
+      const rawGallery = Array.isArray(rawProd.gallery) ? rawProd.gallery : [rawProd.img, rawProd.img2];
+      const gallery = [...new Set(rawGallery.filter(Boolean).map(normalizeImgRef))];
+      const { draft, gallery: _g, img: _i, img2: _i2, ...rest } = rawProd;
+      products.push({
+        id: String(rawProd.id || slug).trim(),
+        ...rest,
+        img: gallery[0] || '',
+        img2: gallery[1] || '',
+        gallery
+      });
+    }
+    products.sort((a, b) => {
+      const na = parseInt(String(a.id).replace(/\D+/g, ''), 10);
+      const nb = parseInt(String(b.id).replace(/\D+/g, ''), 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    fs.writeFileSync(path.join(root, 'products.json'), JSON.stringify({ items: products }, null, 2) + '\n', 'utf8');
+  }
+}
+
 const escapeHtml = (s) => String(s || '')
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;')

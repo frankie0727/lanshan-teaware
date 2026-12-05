@@ -297,6 +297,12 @@ function getFilteredProducts() {
 
 let activeCollectionPreviewId = null;
 
+function getProductGallery(p) {
+  if (!p) return [];
+  const raw = [...(Array.isArray(p.gallery) ? p.gallery : []), p.img, p.img2].filter(Boolean);
+  return [...new Set(raw.map(normalizeMediaPath))];
+}
+
 function renderCollectionPreview(p) {
   const pane = document.getElementById('collectionPreviewPane');
   if (!pane) return;
@@ -308,12 +314,15 @@ function renderCollectionPreview(p) {
   const isWished = state.wishlist.has(p.id);
   const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
   const isInquiry = p.status === 'inquiry';
+  const gallery = getProductGallery(p);
+  const img1 = gallery[0] || normalizeMediaPath(p.img);
+  const img2 = gallery[1] || '';
   pane.innerHTML = `
     <div class="group space-y-5">
       <div class="relative aspect-[4/5] bg-plasterDeep overflow-hidden">
         <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
-          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
-          ${p.img2 ? `<img src="${p.img2}" alt="${p.name} 茶湯情境" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
+          <img src="${img1}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
+          ${img2 ? `<img src="${img2}" alt="${p.name} 茶湯情境" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
           <span class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 bg-obsidian/70 backdrop-blur-sm text-plaster text-[11px] font-editorial tracking-[0.22em] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">賞器</span>
         </button>
         <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-10 h-10 flex items-center justify-center transition-opacity duration-300 cursor-pointer drop-shadow-[0_1px_6px_rgba(24,24,22,0.45)] ${isWished ? 'opacity-100' : 'opacity-75 hover:opacity-100'}">
@@ -373,7 +382,7 @@ function renderProducts() {
       <div class="gallery-index-row ${isActive ? 'is-active' : ''}" data-prod-id="${p.id}">
         <button type="button" onclick="openProductModal('${p.id}')" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 text-left cursor-pointer group">
           <div class="flex items-center gap-4 sm:gap-6 min-w-0">
-            <img src="${p.img}" alt="${p.name}" loading="lazy" class="lg:hidden w-14 h-16 object-cover bg-plasterDeep shrink-0" />
+            <img src="${normalizeMediaPath(p.img)}" alt="${p.name}" loading="lazy" class="lg:hidden w-14 h-16 object-cover bg-plasterDeep shrink-0" />
             <div class="flex items-center gap-2.5 shrink-0">
               <span class="font-cormorant text-sm text-stoneLight tabular-nums w-6">${num}</span>
               <span class="index-dot" aria-hidden="true"></span>
@@ -556,16 +565,37 @@ function openProductModal(id) {
   const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
   const isInquiry = p.status === 'inquiry';
   const isWished = state.wishlist.has(p.id);
+  const gallery = getProductGallery(p);
+  const mainImg = gallery[0] || normalizeMediaPath(p.img);
   const mediaHtml = p.videoUrl
-    ? `<video src="${p.videoUrl}" poster="${p.img}" autoplay loop muted playsinline class="w-full h-full object-cover aspect-square"></video>`
-    : `<img src="${normalizeMediaPath(p.img)}" alt="${p.name}" class="w-full h-full object-cover aspect-square" />`;
+    ? `<video src="${p.videoUrl}" poster="${mainImg}" autoplay loop muted playsinline class="w-full h-full object-cover aspect-square"></video>`
+    : `<img id="modalMainImg" src="${mainImg}" alt="${p.name}" class="w-full h-full object-cover aspect-square transition-opacity duration-300" />`;
+  const arrowHtml = !p.videoUrl && gallery.length > 1
+    ? `
+      <button id="modalPrevImgBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-plaster/85 backdrop-blur-sm border border-hairline flex items-center justify-center text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer">‹</button>
+      <button id="modalNextImgBtn" type="button" aria-label="下一張照片" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-plaster/85 backdrop-blur-sm border border-hairline flex items-center justify-center text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer">›</button>
+    `
+    : '';
+  const thumbsHtml = !p.videoUrl && gallery.length > 1
+    ? `<div id="modalThumbStrip" class="grid grid-cols-5 gap-2 p-3 bg-plaster border-t border-hairline">
+        ${gallery.map((src, i) => `
+          <button type="button" data-thumb-idx="${i}" aria-label="檢視第 ${i + 1} 張照片" class="modal-thumb-btn aspect-square overflow-hidden border transition-colors cursor-pointer ${i === 0 ? 'border-ink opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}">
+            <img src="${src}" alt="${p.name} 圖 ${i + 1}" class="w-full h-full object-cover" />
+          </button>
+        `).join('')}
+      </div>`
+    : '';
   const model3dToggle = p.model3dUrl
     ? `<button id="toggleModel3dBtn" type="button" class="absolute bottom-4 left-4 z-10 px-4 py-2 bg-plaster/90 backdrop-blur-sm border border-hairline text-xs tracking-[0.16em] text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer min-h-[40px]">切換 3D 賞器</button>`
     : '';
   document.getElementById('productModalBody').innerHTML = `
-    <div id="modalMediaSlot" class="relative bg-plasterDeep">
-      ${mediaHtml}
-      ${model3dToggle}
+    <div class="bg-plasterDeep flex flex-col">
+      <div id="modalMediaSlot" class="relative bg-plasterDeep flex-1">
+        ${mediaHtml}
+        ${arrowHtml}
+        ${model3dToggle}
+      </div>
+      ${thumbsHtml}
     </div>
     <div class="p-8 sm:p-10 flex flex-col justify-between space-y-6">
       <div class="space-y-4">
@@ -603,6 +633,24 @@ function openProductModal(id) {
     </div>
   `;
   pauseSmoothScroll();
+  if (!p.videoUrl && gallery.length > 1) {
+    let activeIdx = 0;
+    const mainImgEl = document.getElementById('modalMainImg');
+    const thumbBtns = Array.from(document.querySelectorAll('.modal-thumb-btn'));
+    const selectPhoto = (idx) => {
+      activeIdx = (idx + gallery.length) % gallery.length;
+      if (mainImgEl) mainImgEl.src = gallery[activeIdx];
+      thumbBtns.forEach((btn, i) => {
+        btn.classList.toggle('border-ink', i === activeIdx);
+        btn.classList.toggle('opacity-100', i === activeIdx);
+        btn.classList.toggle('border-transparent', i !== activeIdx);
+        btn.classList.toggle('opacity-60', i !== activeIdx);
+      });
+    };
+    thumbBtns.forEach((btn, i) => btn.addEventListener('click', () => selectPhoto(i)));
+    document.getElementById('modalPrevImgBtn')?.addEventListener('click', () => selectPhoto(activeIdx - 1));
+    document.getElementById('modalNextImgBtn')?.addEventListener('click', () => selectPhoto(activeIdx + 1));
+  }
   if (p.model3dUrl) {
     const toggleBtn = document.getElementById('toggleModel3dBtn');
     const slot = document.getElementById('modalMediaSlot');

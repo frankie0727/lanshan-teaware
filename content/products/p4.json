@@ -1,0 +1,29 @@
+{
+  "id": "p4",
+  "draft": false,
+  "gallery": [
+    "/images/p4.jpg",
+    "/images/tea_04.jpg"
+  ],
+  "name": "直紋高硼矽公道杯組（附二白瓷杯）",
+  "subtitle": "手工吹製耐熱玻璃・薄胎甜白瓷",
+  "category": "杯皿",
+  "material": "玻璃白瓷",
+  "craft": "口吹手工",
+  "artisan": "嵐山選品",
+  "ml": 220,
+  "price": 1280,
+  "status": "in_stock",
+  "scenarios": [
+    "beginner",
+    "gift"
+  ],
+  "teaPairing": "全茶類適用・觀湯色首選",
+  "brewSpecs": {
+    "dose": "公道 220ml",
+    "temp": "耐熱 150°C",
+    "time": "雙杯 50ml×2"
+  },
+  "teaCard": "鷹嘴設計斷水乾脆，直紋光影能清晰欣賞琥珀與金黃茶湯。",
+  "desc": "分茶均勻、避免茶葉久浸苦澀的茶席核心配件。搭配兩只景德鎮薄胎白瓷杯，唇感貼合溫潤，聚香效果優異。"
+}

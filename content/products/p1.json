@@ -1,0 +1,30 @@
+{
+  "id": "p1",
+  "draft": false,
+  "gallery": [
+    "/images/p1.jpg",
+    "/images/tea_01.jpg"
+  ],
+  "name": "懷汝天青開片蓋碗",
+  "subtitle": "景德鎮手拉坯・宋式汝窯釉",
+  "category": "蓋碗",
+  "material": "懷汝天青",
+  "craft": "半手工拉坯",
+  "artisan": "蘇晴工作室",
+  "ml": 145,
+  "price": 1680,
+  "status": "in_stock",
+  "scenarios": [
+    "beginner",
+    "solo",
+    "gift"
+  ],
+  "teaPairing": "高山烏龍、文山包種、白茶",
+  "brewSpecs": {
+    "dose": "5g",
+    "temp": "92°C",
+    "time": "首泡 45 秒"
+  },
+  "teaCard": "蓋碗口徑微撇不燙手，釉面細密開片隨茶湯浸潤呈現金絲質感。",
+  "desc": "以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，最能真實反映清香型烏龍與白茶的高揚花果氣。"
+}

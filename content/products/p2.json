@@ -1,0 +1,29 @@
+{
+  "id": "p2",
+  "draft": false,
+  "gallery": [
+    "/images/p2.jpg",
+    "/images/tea_02.jpg"
+  ],
+  "name": "小品圓潤朱泥水平壺",
+  "subtitle": "宜興黃龍山原礦・全手工拍打",
+  "category": "茶壺",
+  "material": "宜興朱泥",
+  "craft": "全手工",
+  "artisan": "許仲明",
+  "ml": 120,
+  "price": 4200,
+  "status": "in_stock",
+  "scenarios": [
+    "gongfu",
+    "solo"
+  ],
+  "teaPairing": "鐵觀音、凍頂烏龍、鳳凰單叢",
+  "brewSpecs": {
+    "dose": "6g",
+    "temp": "95°C",
+    "time": "7 秒斷水"
+  },
+  "teaCard": "高收縮率朱泥結晶度高，聚熱逼香效果極佳，適合快沖節奏。",
+  "desc": "120ml 精巧容量專為 1–2 人工夫茶席設計。壺嘴與壺把平衡順手，出貨前均完成實際試水，確保出水圓潤不流口水。"
+}

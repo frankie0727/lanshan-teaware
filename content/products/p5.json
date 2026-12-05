@@ -1,0 +1,30 @@
+{
+  "id": "p5",
+  "draft": false,
+  "gallery": [
+    "/images/p5.jpg",
+    "/images/tea_05.jpg"
+  ],
+  "name": "烏金石乾泡茶盤・竹則組",
+  "subtitle": "啞光天然板岩・手工孟宗竹茶則",
+  "category": "茶盤",
+  "material": "烏金石竹",
+  "craft": "天然石材研磨",
+  "artisan": "嵐山選品",
+  "ml": 0,
+  "price": 1560,
+  "status": "in_stock",
+  "scenarios": [
+    "beginner",
+    "solo",
+    "gift"
+  ],
+  "teaPairing": "適用各式 100–200ml 茶壺與蓋碗",
+  "brewSpecs": {
+    "dose": "28×16cm",
+    "temp": "免接排水",
+    "time": "附壺承＋茶則"
+  },
+  "teaCard": "免接排水管，一條茶巾即可完成簡潔乾泡茶席。",
+  "desc": "摒棄傳統厚重木雕茶盤，以輕薄俐落的天然啞光板岩取代，無論放在客廳矮几或書房工作桌，都能瞬間營造靜謐茶氣場。"
+}

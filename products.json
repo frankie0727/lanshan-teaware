@@ -1,162 +1,186 @@
 {
   "items": [
-  {
-    "id": "p1",
-    "name": "懷汝天青開片蓋碗",
-    "subtitle": "景德鎮手拉坯・宋式汝窯釉",
-    "category": "蓋碗",
-    "material": "懷汝天青",
-    "craft": "半手工拉坯",
-    "artisan": "蘇晴工作室",
-    "ml": 145,
-    "price": 1680,
-    "status": "in_stock",
-    "scenarios": [
-      "beginner",
-      "solo",
-      "gift"
-    ],
-    "img": "./images/p1.jpg",
-    "img2": "./images/tea_01.jpg",
-    "teaPairing": "高山烏龍、文山包種、白茶",
-    "brewSpecs": {
-      "dose": "5g",
-      "temp": "92°C",
-      "time": "首泡 45 秒"
+    {
+      "id": "p1",
+      "name": "懷汝天青開片蓋碗",
+      "subtitle": "景德鎮手拉坯・宋式汝窯釉",
+      "category": "蓋碗",
+      "material": "懷汝天青",
+      "craft": "半手工拉坯",
+      "artisan": "蘇晴工作室",
+      "ml": 145,
+      "price": 1680,
+      "status": "in_stock",
+      "scenarios": [
+        "beginner",
+        "solo",
+        "gift"
+      ],
+      "teaPairing": "高山烏龍、文山包種、白茶",
+      "brewSpecs": {
+        "dose": "5g",
+        "temp": "92°C",
+        "time": "首泡 45 秒"
+      },
+      "teaCard": "蓋碗口徑微撇不燙手，釉面細密開片隨茶湯浸潤呈現金絲質感。",
+      "desc": "以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，最能真實反映清香型烏龍與白茶的高揚花果氣。",
+      "img": "./images/p1.jpg",
+      "img2": "./images/tea_01.jpg",
+      "gallery": [
+        "./images/p1.jpg",
+        "./images/tea_01.jpg"
+      ]
     },
-    "teaCard": "蓋碗口徑微撇不燙手，釉面細密開片隨茶湯浸潤呈現金絲質感。",
-    "desc": "以宋代天青色為藍本，碗壁厚度適中、重心穩當。瓷質不吸茶香，最能真實反映清香型烏龍與白茶的高揚花果氣。"
-  },
-  {
-    "id": "p2",
-    "name": "小品圓潤朱泥水平壺",
-    "subtitle": "宜興黃龍山原礦・全手工拍打",
-    "category": "茶壺",
-    "material": "宜興朱泥",
-    "craft": "全手工",
-    "artisan": "許仲明",
-    "ml": 120,
-    "price": 4200,
-    "status": "in_stock",
-    "scenarios": [
-      "gongfu",
-      "solo"
-    ],
-    "img": "./images/p2.jpg",
-    "img2": "./images/tea_02.jpg",
-    "teaPairing": "鐵觀音、凍頂烏龍、鳳凰單叢",
-    "brewSpecs": {
-      "dose": "6g",
-      "temp": "95°C",
-      "time": "7 秒斷水"
+    {
+      "id": "p2",
+      "name": "小品圓潤朱泥水平壺",
+      "subtitle": "宜興黃龍山原礦・全手工拍打",
+      "category": "茶壺",
+      "material": "宜興朱泥",
+      "craft": "全手工",
+      "artisan": "許仲明",
+      "ml": 120,
+      "price": 4200,
+      "status": "in_stock",
+      "scenarios": [
+        "gongfu",
+        "solo"
+      ],
+      "teaPairing": "鐵觀音、凍頂烏龍、鳳凰單叢",
+      "brewSpecs": {
+        "dose": "6g",
+        "temp": "95°C",
+        "time": "7 秒斷水"
+      },
+      "teaCard": "高收縮率朱泥結晶度高，聚熱逼香效果極佳，適合快沖節奏。",
+      "desc": "120ml 精巧容量專為 1–2 人工夫茶席設計。壺嘴與壺把平衡順手，出貨前均完成實際試水，確保出水圓潤不流口水。",
+      "img": "./images/p2.jpg",
+      "img2": "./images/tea_02.jpg",
+      "gallery": [
+        "./images/p2.jpg",
+        "./images/tea_02.jpg"
+      ]
     },
-    "teaCard": "高收縮率朱泥結晶度高，聚熱逼香效果極佳，適合快沖節奏。",
-    "desc": "120ml 精巧容量專為 1–2 人工夫茶席設計。壺嘴與壺把平衡順手，出貨前均完成實際試水，確保出水圓潤不流口水。"
-  },
-  {
-    "id": "p3",
-    "name": "山霧老岩泥側把壺",
-    "subtitle": "台灣天然岩礦・三次燒（焱）",
-    "category": "茶壺",
-    "material": "老岩泥",
-    "craft": "全手工孤品",
-    "artisan": "林知遠",
-    "ml": 130,
-    "price": 3850,
-    "status": "inquiry",
-    "scenarios": [
-      "gongfu",
-      "gift"
-    ],
-    "img": "./images/p3.jpg",
-    "img2": "./images/tea_03.jpg",
-    "teaPairing": "熟普洱、陳年老茶、炭焙烏龍",
-    "brewSpecs": {
-      "dose": "7g",
-      "temp": "98°C",
-      "time": "首泡 50 秒"
+    {
+      "id": "p3",
+      "name": "山霧老岩泥側把壺",
+      "subtitle": "台灣天然岩礦・三次燒（焱）",
+      "category": "茶壺",
+      "material": "老岩泥",
+      "craft": "全手工孤品",
+      "artisan": "林知遠",
+      "ml": 130,
+      "price": 3850,
+      "status": "inquiry",
+      "scenarios": [
+        "gongfu",
+        "gift"
+      ],
+      "teaPairing": "熟普洱、陳年老茶、炭焙烏龍",
+      "brewSpecs": {
+        "dose": "7g",
+        "temp": "98°C",
+        "time": "首泡 50 秒"
+      },
+      "teaCard": "富含天然岩礦氣孔，能柔化水質、吸附雜味，使茶湯轉為醇厚甘甜。",
+      "desc": "《望氣》冬季聯展孤品。經三次還原燒成，表面呈現如山岩般深邃斑點肌理；側把重心符合人體工學，久握不痠。",
+      "img": "./images/p3.jpg",
+      "img2": "./images/tea_03.jpg",
+      "gallery": [
+        "./images/p3.jpg",
+        "./images/tea_03.jpg"
+      ]
     },
-    "teaCard": "富含天然岩礦氣孔，能柔化水質、吸附雜味，使茶湯轉為醇厚甘甜。",
-    "desc": "《望氣》冬季聯展孤品。經三次還原燒成，表面呈現如山岩般深邃斑點肌理；側把重心符合人體工學，久握不痠。"
-  },
-  {
-    "id": "p4",
-    "name": "直紋高硼矽公道杯組（附二白瓷杯）",
-    "subtitle": "手工吹製耐熱玻璃・薄胎甜白瓷",
-    "category": "杯皿",
-    "material": "玻璃白瓷",
-    "craft": "口吹手工",
-    "artisan": "嵐山選品",
-    "ml": 220,
-    "price": 1280,
-    "status": "in_stock",
-    "scenarios": [
-      "beginner",
-      "gift"
-    ],
-    "img": "./images/p4.jpg",
-    "img2": "./images/tea_04.jpg",
-    "teaPairing": "全茶類適用・觀湯色首選",
-    "brewSpecs": {
-      "dose": "公道 220ml",
-      "temp": "耐熱 150°C",
-      "time": "雙杯 50ml×2"
+    {
+      "id": "p4",
+      "name": "直紋高硼矽公道杯組（附二白瓷杯）",
+      "subtitle": "手工吹製耐熱玻璃・薄胎甜白瓷",
+      "category": "杯皿",
+      "material": "玻璃白瓷",
+      "craft": "口吹手工",
+      "artisan": "嵐山選品",
+      "ml": 220,
+      "price": 1280,
+      "status": "in_stock",
+      "scenarios": [
+        "beginner",
+        "gift"
+      ],
+      "teaPairing": "全茶類適用・觀湯色首選",
+      "brewSpecs": {
+        "dose": "公道 220ml",
+        "temp": "耐熱 150°C",
+        "time": "雙杯 50ml×2"
+      },
+      "teaCard": "鷹嘴設計斷水乾脆，直紋光影能清晰欣賞琥珀與金黃茶湯。",
+      "desc": "分茶均勻、避免茶葉久浸苦澀的茶席核心配件。搭配兩只景德鎮薄胎白瓷杯，唇感貼合溫潤，聚香效果優異。",
+      "img": "./images/p4.jpg",
+      "img2": "./images/tea_04.jpg",
+      "gallery": [
+        "./images/p4.jpg",
+        "./images/tea_04.jpg"
+      ]
     },
-    "teaCard": "鷹嘴設計斷水乾脆，直紋光影能清晰欣賞琥珀與金黃茶湯。",
-    "desc": "分茶均勻、避免茶葉久浸苦澀的茶席核心配件。搭配兩只景德鎮薄胎白瓷杯，唇感貼合溫潤，聚香效果優異。"
-  },
-  {
-    "id": "p5",
-    "name": "烏金石乾泡茶盤・竹則組",
-    "subtitle": "啞光天然板岩・手工孟宗竹茶則",
-    "category": "茶盤",
-    "material": "烏金石竹",
-    "craft": "天然石材研磨",
-    "artisan": "嵐山選品",
-    "ml": 0,
-    "price": 1560,
-    "status": "in_stock",
-    "scenarios": [
-      "beginner",
-      "solo",
-      "gift"
-    ],
-    "img": "./images/p5.jpg",
-    "img2": "./images/tea_05.jpg",
-    "teaPairing": "適用各式 100–200ml 茶壺與蓋碗",
-    "brewSpecs": {
-      "dose": "28×16cm",
-      "temp": "免接排水",
-      "time": "附壺承＋茶則"
+    {
+      "id": "p5",
+      "name": "烏金石乾泡茶盤・竹則組",
+      "subtitle": "啞光天然板岩・手工孟宗竹茶則",
+      "category": "茶盤",
+      "material": "烏金石竹",
+      "craft": "天然石材研磨",
+      "artisan": "嵐山選品",
+      "ml": 0,
+      "price": 1560,
+      "status": "in_stock",
+      "scenarios": [
+        "beginner",
+        "solo",
+        "gift"
+      ],
+      "teaPairing": "適用各式 100–200ml 茶壺與蓋碗",
+      "brewSpecs": {
+        "dose": "28×16cm",
+        "temp": "免接排水",
+        "time": "附壺承＋茶則"
+      },
+      "teaCard": "免接排水管，一條茶巾即可完成簡潔乾泡茶席。",
+      "desc": "摒棄傳統厚重木雕茶盤，以輕薄俐落的天然啞光板岩取代，無論放在客廳矮几或書房工作桌，都能瞬間營造靜謐茶氣場。",
+      "img": "./images/p5.jpg",
+      "img2": "./images/tea_05.jpg",
+      "gallery": [
+        "./images/p5.jpg",
+        "./images/tea_05.jpg"
+      ]
     },
-    "teaCard": "免接排水管，一條茶巾即可完成簡潔乾泡茶席。",
-    "desc": "摒棄傳統厚重木雕茶盤，以輕薄俐落的天然啞光板岩取代，無論放在客廳矮几或書房工作桌，都能瞬間營造靜謐茶氣場。"
-  },
-  {
-    "id": "p6",
-    "name": "冬季圍爐・入門完整四件套",
-    "subtitle": "天青蓋碗＋玻璃公道杯＋雙白瓷杯＋乾泡盤",
-    "category": "蓋碗",
-    "material": "懷汝天青",
-    "craft": "精選成套禮盒",
-    "artisan": "嵐山器室企劃",
-    "ml": 145,
-    "price": 3680,
-    "status": "in_stock",
-    "scenarios": [
-      "beginner",
-      "gift"
-    ],
-    "img": "./images/p6.jpg",
-    "img2": "./images/tea_06.jpg",
-    "teaPairing": "全茶類通用・送禮與自用首選",
-    "brewSpecs": {
-      "dose": "4件完整組",
-      "temp": "90–95°C",
-      "time": "附贈茶卡手冊"
-    },
-    "teaCard": "附贈冬季〈茶卡手冊〉與防撞松木禮盒，開箱即可擺出完整中式工夫茶席。",
-    "desc": "為想開始泡茶卻不知如何搭配的你所設計。成套選購較單買省下 NT$ 840，並附有詳細水溫與秒數入門指南。"
-  }
+    {
+      "id": "p6",
+      "name": "冬季圍爐・入門完整四件套",
+      "subtitle": "天青蓋碗＋玻璃公道杯＋雙白瓷杯＋乾泡盤",
+      "category": "蓋碗",
+      "material": "懷汝天青",
+      "craft": "精選成套禮盒",
+      "artisan": "嵐山器室企劃",
+      "ml": 145,
+      "price": 3680,
+      "status": "in_stock",
+      "scenarios": [
+        "beginner",
+        "gift"
+      ],
+      "teaPairing": "全茶類通用・送禮與自用首選",
+      "brewSpecs": {
+        "dose": "4件完整組",
+        "temp": "90–95°C",
+        "time": "附贈茶卡手冊"
+      },
+      "teaCard": "附贈冬季〈茶卡手冊〉與防撞松木禮盒，開箱即可擺出完整中式工夫茶席。",
+      "desc": "為想開始泡茶卻不知如何搭配的你所設計。成套選購較單買省下 NT$ 840，並附有詳細水溫與秒數入門指南。",
+      "img": "./images/p6.jpg",
+      "img2": "./images/tea_06.jpg",
+      "gallery": [
+        "./images/p6.jpg",
+        "./images/tea_06.jpg"
+      ]
+    }
   ]
 }
