@@ -1,0 +1,23 @@
+{
+  "productCategories": [
+    { "name": "蓋碗", "label": "蓋碗" },
+    { "name": "茶壺", "label": "茶壺" },
+    { "name": "杯皿", "label": "公道與品茗杯" },
+    { "name": "茶盤", "label": "乾泡茶盤" }
+  ],
+  "articleCategories": [
+    { "name": "探索六大茶系" },
+    { "name": "器物誌" },
+    { "name": "茶席手記" },
+    { "name": "泥料研究" },
+    { "name": "主理人專欄" }
+  ],
+  "articleSubCategories": [
+    { "name": "綠茶" },
+    { "name": "白茶" },
+    { "name": "黃茶" },
+    { "name": "青茶／烏龍茶" },
+    { "name": "紅茶" },
+    { "name": "黑茶" }
+  ]
+}

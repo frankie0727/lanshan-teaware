@@ -1139,6 +1139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateFilterUI();
   observeScrollAnimations();
   loadRemoteCatalog();
+  loadRemoteCategories();
 
   if (location.hash === '#admin') openAdminModal();
   window.addEventListener('hashchange', () => {
@@ -1503,11 +1504,126 @@ let ARTICLES = [
 const DEFAULT_TEA_SUBS = ['綠茶', '白茶', '黃茶', '青茶／烏龍茶', '紅茶', '黑茶'];
 const articleState = { category: 'all', subCategory: 'all' };
 
+const CATEGORY_CONFIG = {
+  productCategories: [
+    { name: '蓋碗', label: '蓋碗' },
+    { name: '茶壺', label: '茶壺' },
+    { name: '杯皿', label: '公道與品茗杯' },
+    { name: '茶盤', label: '乾泡茶盤' }
+  ],
+  articleCategories: [
+    { name: '探索六大茶系' },
+    { name: '器物誌' },
+    { name: '茶席手記' },
+    { name: '泥料研究' },
+    { name: '主理人專欄' }
+  ],
+  articleSubCategories: [
+    { name: '綠茶' },
+    { name: '白茶' },
+    { name: '黃茶' },
+    { name: '青茶／烏龍茶' },
+    { name: '紅茶' },
+    { name: '黑茶' }
+  ]
+};
+
+function renderProductCategoryTabs() {
+  const wrap = document.getElementById('productCategoryTabs');
+  const list = CATEGORY_CONFIG.productCategories || [];
+  if (wrap && list.length) {
+    wrap.innerHTML = [
+      '<button type="button" data-cat="all" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">全部器物</button>',
+      ...list.map(c => `<button type="button" data-cat="${c.name}" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">${c.label || c.name}</button>`)
+    ].join('');
+    wrap.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.cat;
+        updateFilterUI();
+        renderProducts();
+      });
+    });
+  }
+
+  const pill = document.getElementById('floatingFilterPill');
+  if (pill && list.length) {
+    const scrollToCollection = () => {
+      const section = document.getElementById('collection');
+      if (!section) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, section.offsetTop - 20), behavior: reduced ? 'auto' : 'smooth' });
+    };
+    pill.innerHTML = [
+      '<button type="button" data-float-cat="all" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">全部</button>',
+      ...list.map(c => `<button type="button" data-float-cat="${c.name}" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">${c.name}</button>`),
+      '<span class="text-hairline px-1">|</span>',
+      '<button type="button" id="floatTopBtn" class="px-3 py-2 text-celadon hover:text-ink cursor-pointer transition-colors">情境</button>'
+    ].join('');
+    pill.querySelectorAll('.float-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.floatCat;
+        updateFilterUI();
+        renderProducts();
+        scrollToCollection();
+      });
+    });
+    document.getElementById('floatTopBtn')?.addEventListener('click', scrollToCollection);
+  }
+  updateFilterUI();
+}
+
+function renderArticleCategoryTabs() {
+  const wrap = document.getElementById('articleCategoryTabs');
+  const list = CATEGORY_CONFIG.articleCategories || [];
+  if (!wrap || !list.length) return;
+  const cats = [{ name: 'all', label: '全部文章' }, ...list.map(c => ({ name: c.name, label: c.label || c.name }))];
+  wrap.innerHTML = cats.map(c => {
+    const active = articleState.category === c.name;
+    const cls = `art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+    return `<button type="button" data-art-cat="${c.name}" aria-pressed="${active}" class="${cls}">${c.label}</button>`;
+  }).join('');
+
+  wrap.querySelectorAll('.art-cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      articleState.category = btn.dataset.artCat;
+      articleState.subCategory = 'all';
+      wrap.querySelectorAll('.art-cat-pill').forEach(b => {
+        const active = b.dataset.artCat === articleState.category;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = `art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b ${active ? 'border-ink text-ink font-medium' : 'border-transparent text-stoneLight hover:text-ink'}`;
+      });
+      renderArticleSubTabs();
+      renderArticles();
+    });
+  });
+}
+
+async function loadRemoteCategories() {
+  try {
+    const res = await fetch(`./categories.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data.productCategories) && data.productCategories.length) {
+      CATEGORY_CONFIG.productCategories = data.productCategories.filter(c => c && c.name);
+    }
+    if (Array.isArray(data.articleCategories) && data.articleCategories.length) {
+      CATEGORY_CONFIG.articleCategories = data.articleCategories.filter(c => c && c.name);
+    }
+    if (Array.isArray(data.articleSubCategories)) {
+      CATEGORY_CONFIG.articleSubCategories = data.articleSubCategories.filter(c => c && c.name);
+    }
+    renderProductCategoryTabs();
+    renderArticleCategoryTabs();
+    renderArticleSubTabs();
+  } catch (e) {}
+}
+
 function getSubCategoriesFor(cat) {
   const dynamic = ARTICLES
     .filter(a => (cat === 'all' || a.category === cat) && a.subCategory && a.subCategory.trim())
     .map(a => a.subCategory.trim());
-  const base = cat === '探索六大茶系' ? DEFAULT_TEA_SUBS : [];
+  const configuredSubs = (CATEGORY_CONFIG.articleSubCategories || []).map(c => c.name);
+  const base = cat === '探索六大茶系' ? (configuredSubs.length ? configuredSubs : DEFAULT_TEA_SUBS) : [];
   return Array.from(new Set([...base, ...dynamic]));
 }
 
