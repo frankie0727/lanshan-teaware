@@ -328,7 +328,7 @@ function renderProducts() {
     const img2 = gallery[1] || '';
     return `
       <article class="group">
-        <div class="reveal-curtain relative aspect-[4/5] bg-plasterDeep overflow-hidden">
+        <div class="reveal-curtain relative aspect-square bg-plasterDeep overflow-hidden">
           <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
             <img src="${img1}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
             ${img2 ? `<img src="${img2}" alt="${p.name} 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
@@ -341,14 +341,14 @@ function renderProducts() {
           </button>
         </div>
 
-        <div class="pt-5 space-y-2 border-b border-hairline pb-5">
-          <div class="text-xs tracking-[0.14em] text-stoneLight tabular-nums">${p.material}・${mlBadge}・${p.artisan}</div>
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="font-editorial text-xl font-normal text-ink">
+        <div class="pt-3.5 space-y-1.5 border-b border-hairline pb-4">
+          <div class="text-xs tracking-[0.12em] text-stoneLight tabular-nums truncate">${p.material}・${mlBadge}・${p.artisan}</div>
+          <div class="flex items-baseline justify-between gap-3">
+            <h3 class="font-editorial text-lg font-normal text-ink truncate">
               <button type="button" onclick="openProductModal('${p.id}')" class="text-left hover:text-celadon transition-colors cursor-pointer">${p.name}</button>
             </h3>
-            <div class="flex items-baseline gap-4 shrink-0">
-              <span class="font-cormorant text-lg text-ink tabular-nums">${formatCurrency(p.price)}</span>
+            <div class="flex items-baseline gap-3 shrink-0">
+              <span class="font-cormorant text-base text-ink tabular-nums">${formatCurrency(p.price)}</span>
               ${isInquiry
                 ? `<button type="button" onclick="openInquiryModal('${p.name}（${mlBadge}）')" class="arch-link text-xs tracking-[0.14em] text-clay cursor-pointer py-1">預約賞器</button>`
                 : `<button type="button" onclick="addToCart('${p.id}')" class="arch-link text-xs tracking-[0.14em] text-ink hover:text-celadon cursor-pointer py-1">收入茶袋</button>`
@@ -516,7 +516,10 @@ function openProductModal(id) {
   const mainImg = gallery[0] || normalizeMediaPath(p.img);
   const mediaHtml = p.videoUrl
     ? `<video src="${p.videoUrl}" poster="${mainImg}" autoplay loop muted playsinline class="w-full h-full object-cover aspect-square"></video>`
-    : `<img id="modalMainImg" src="${mainImg}" alt="${p.name}" class="w-full h-full object-cover aspect-square transition-opacity duration-300" />`;
+    : `<img id="modalMainImg" src="${mainImg}" alt="${p.name}" tabindex="0" role="button" aria-label="點擊放大瀏覽 ${p.name} 圖片" class="w-full h-full object-cover aspect-square transition-opacity duration-300 cursor-zoom-in" />`;
+  const zoomBtnHtml = !p.videoUrl
+    ? `<button id="modalZoomBtn" type="button" aria-label="放大瀏覽圖片" class="absolute bottom-4 right-4 z-10 px-3 py-1.5 bg-plaster/90 backdrop-blur-sm border border-hairline text-[11px] tracking-[0.16em] text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer">點擊放大</button>`
+    : '';
   const arrowHtml = !p.videoUrl && gallery.length > 1
     ? `
       <button id="modalPrevImgBtn" type="button" aria-label="上一張照片" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-plaster/85 backdrop-blur-sm border border-hairline flex items-center justify-center text-ink hover:bg-ink hover:text-plaster transition-colors cursor-pointer">‹</button>
@@ -540,6 +543,7 @@ function openProductModal(id) {
       <div id="modalMediaSlot" class="relative bg-plasterDeep flex-1">
         ${mediaHtml}
         ${arrowHtml}
+        ${zoomBtnHtml}
         ${model3dToggle}
       </div>
       ${thumbsHtml}
@@ -580,23 +584,35 @@ function openProductModal(id) {
     </div>
   `;
   pauseSmoothScroll();
-  if (!p.videoUrl && gallery.length > 1) {
-    let activeIdx = 0;
+  let activeIdx = 0;
+  if (!p.videoUrl) {
     const mainImgEl = document.getElementById('modalMainImg');
-    const thumbBtns = Array.from(document.querySelectorAll('.modal-thumb-btn'));
-    const selectPhoto = (idx) => {
-      activeIdx = (idx + gallery.length) % gallery.length;
-      if (mainImgEl) mainImgEl.src = gallery[activeIdx];
-      thumbBtns.forEach((btn, i) => {
-        btn.classList.toggle('border-ink', i === activeIdx);
-        btn.classList.toggle('opacity-100', i === activeIdx);
-        btn.classList.toggle('border-transparent', i !== activeIdx);
-        btn.classList.toggle('opacity-60', i !== activeIdx);
-      });
-    };
-    thumbBtns.forEach((btn, i) => btn.addEventListener('click', () => selectPhoto(i)));
-    document.getElementById('modalPrevImgBtn')?.addEventListener('click', () => selectPhoto(activeIdx - 1));
-    document.getElementById('modalNextImgBtn')?.addEventListener('click', () => selectPhoto(activeIdx + 1));
+    const zoomImages = gallery.length ? gallery : [mainImg];
+    if (gallery.length > 1) {
+      const thumbBtns = Array.from(document.querySelectorAll('.modal-thumb-btn'));
+      const selectPhoto = (idx) => {
+        activeIdx = (idx + gallery.length) % gallery.length;
+        if (mainImgEl) mainImgEl.src = gallery[activeIdx];
+        thumbBtns.forEach((btn, i) => {
+          btn.classList.toggle('border-ink', i === activeIdx);
+          btn.classList.toggle('opacity-100', i === activeIdx);
+          btn.classList.toggle('border-transparent', i !== activeIdx);
+          btn.classList.toggle('opacity-60', i !== activeIdx);
+        });
+      };
+      thumbBtns.forEach((btn, i) => btn.addEventListener('click', () => selectPhoto(i)));
+      document.getElementById('modalPrevImgBtn')?.addEventListener('click', () => selectPhoto(activeIdx - 1));
+      document.getElementById('modalNextImgBtn')?.addEventListener('click', () => selectPhoto(activeIdx + 1));
+    }
+    const triggerZoom = () => openImageLightbox(zoomImages, activeIdx, p.name);
+    mainImgEl?.addEventListener('click', triggerZoom);
+    mainImgEl?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerZoom();
+      }
+    });
+    document.getElementById('modalZoomBtn')?.addEventListener('click', triggerZoom);
   }
   if (p.model3dUrl) {
     const toggleBtn = document.getElementById('toggleModel3dBtn');
@@ -641,6 +657,63 @@ function openProductModal(id) {
   const panel = modal.querySelector('.modal-panel');
   if (panel) panel.scrollTop = 0;
   document.getElementById('closeProductModalBtn')?.focus({ preventScroll: true });
+}
+
+function openImageLightbox(images, startIndex = 0, title = '') {
+  const list = Array.isArray(images) && images.length ? images : [];
+  if (!list.length) return;
+  let idx = Math.min(Math.max(0, startIndex), list.length - 1);
+  let box = document.getElementById('imageLightbox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'imageLightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', '放大瀏覽商品圖片');
+    box.className = 'hidden fixed inset-0 z-[90] bg-obsidian/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8';
+    box.innerHTML = `
+      <button id="closeLightboxBtn" type="button" aria-label="關閉放大檢視" class="absolute top-4 right-4 z-10 w-11 h-11 bg-plaster/15 hover:bg-plaster/30 text-plaster border border-plaster/25 flex items-center justify-center cursor-pointer transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <button id="lightboxPrevBtn" type="button" aria-label="上一張" class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-plaster/15 hover:bg-plaster/30 text-plaster border border-plaster/25 flex items-center justify-center text-xl cursor-pointer transition-colors">‹</button>
+      <button id="lightboxNextBtn" type="button" aria-label="下一張" class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-plaster/15 hover:bg-plaster/30 text-plaster border border-plaster/25 flex items-center justify-center text-xl cursor-pointer transition-colors">›</button>
+      <div class="relative max-w-[92vw] max-h-[88dvh] flex flex-col items-center justify-center gap-3">
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[82dvh] object-contain select-none shadow-2xl" />
+        <div id="lightboxCaption" class="text-xs tracking-[0.18em] text-plaster/80 tabular-nums"></div>
+      </div>
+    `;
+    document.body.appendChild(box);
+    box.addEventListener('click', e => {
+      if (e.target === box) closeImageLightbox();
+    });
+    document.getElementById('closeLightboxBtn')?.addEventListener('click', closeImageLightbox);
+  }
+
+  const imgEl = document.getElementById('lightboxImg');
+  const capEl = document.getElementById('lightboxCaption');
+  const prevBtn = document.getElementById('lightboxPrevBtn');
+  const nextBtn = document.getElementById('lightboxNextBtn');
+  const render = () => {
+    if (imgEl) {
+      imgEl.src = list[idx];
+      imgEl.alt = title ? `${title}（${idx + 1} / ${list.length}）` : `商品圖片 ${idx + 1}`;
+    }
+    if (capEl) capEl.textContent = list.length > 1 ? `${title ? title + ' · ' : ''}${idx + 1} / ${list.length}` : title;
+  };
+  if (prevBtn && nextBtn) {
+    const multi = list.length > 1;
+    prevBtn.classList.toggle('hidden', !multi);
+    nextBtn.classList.toggle('hidden', !multi);
+    prevBtn.onclick = () => { idx = (idx - 1 + list.length) % list.length; render(); };
+    nextBtn.onclick = () => { idx = (idx + 1) % list.length; render(); };
+  }
+  render();
+  box.classList.remove('hidden');
+  document.getElementById('closeLightboxBtn')?.focus({ preventScroll: true });
+}
+
+function closeImageLightbox() {
+  document.getElementById('imageLightbox')?.classList.add('hidden');
 }
 
 function closeProductModal() {
@@ -1336,7 +1409,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!document.getElementById('adminModal')?.classList.contains('hidden')) closeAdminModal();
+    if (!document.getElementById('imageLightbox')?.classList.contains('hidden')) closeImageLightbox();
+    else if (!document.getElementById('adminModal')?.classList.contains('hidden')) closeAdminModal();
     else if (!document.getElementById('productModal')?.classList.contains('hidden')) closeProductModal();
     else if (!document.getElementById('inquiryModal')?.classList.contains('hidden')) closeInquiryModal();
     else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();

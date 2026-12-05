@@ -243,6 +243,10 @@ header:not(.is-scrolled) {
   touch-action: pan-y;
 }
 
+#productModal .modal-panel {
+  max-width: min(72rem, 94vw);
+}
+
 .drawer-panel {
   transition: transform 0.45s var(--ease-arch);
   overscroll-behavior: contain;
@@ -492,8 +496,8 @@ canvas {
 .collection-lookbook-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  column-gap: 2.5rem;
-  row-gap: 4.5rem;
+  column-gap: 1.75rem;
+  row-gap: 2.5rem;
   align-items: start;
 }
 
@@ -506,9 +510,6 @@ canvas {
 @media (min-width: 960px) {
   .collection-lookbook-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .collection-lookbook-grid > article:nth-child(3n+2) {
-    margin-top: 2.75rem;
   }
 }
 
