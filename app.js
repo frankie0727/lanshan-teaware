@@ -1733,7 +1733,7 @@ function renderJournalPreview(a) {
   const href = `articles/${encodeURIComponent(a.id)}.html`;
   pane.innerHTML = `
     <a href="${href}" class="group block space-y-5 cursor-pointer">
-      <div class="aspect-[4/5] bg-plasterDeep overflow-hidden">
+      <div class="aspect-square bg-plasterDeep overflow-hidden">
         <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
       </div>
       <div class="space-y-3 border-b border-hairline pb-5">
