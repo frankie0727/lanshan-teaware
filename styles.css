@@ -1,16 +1,16 @@
 :root {
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
-  --rgb-plaster: 255 255 255;
-  --rgb-plaster-deep: 245 244 240;
+  --rgb-plaster: 247 245 240;
+  --rgb-plaster-deep: 236 232 223;
   --rgb-obsidian: 24 24 22;
   --rgb-ink: 28 28 26;
   --rgb-stone: 79 77 71;
   --rgb-stone-light: 94 91 84;
   --rgb-celadon: 61 79 69;
   --rgb-clay: 140 88 67;
-  --color-plaster: #FFFFFF;
-  --color-plaster-deep: #F5F4F0;
+  --color-plaster: #F7F5F0;
+  --color-plaster-deep: #ECE8DF;
   --color-obsidian: #181816;
   --color-ink: #1C1C1A;
   --color-stone: #4F4D47;
@@ -181,6 +181,11 @@ body.is-loaded .delay-3 { transition-delay: 0.5s; }
   transform: scale(1);
 }
 
+.nav-link,
+.arch-link {
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+}
+
 .arch-link {
   position: relative;
   display: inline-flex;
@@ -236,8 +241,55 @@ header:not(.is-scrolled) {
   transition: transform 0.45s var(--ease-arch);
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 0.25s ease forwards;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 0.35s ease forwards;
+}
+
+@keyframes vtFadeOut {
+  to { opacity: 0.72; }
+}
+
+@keyframes vtFadeIn {
+  from { opacity: 0.72; }
+}
+
+.chapter-link {
+  transition: color 0.35s var(--ease-arch), opacity 0.35s var(--ease-arch);
+}
+
+.chapter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.4;
+  transition: transform 0.35s var(--ease-arch), opacity 0.35s var(--ease-arch);
+}
+
+.chapter-link.is-active {
+  color: #F4F1EA;
+  opacity: 1;
+}
+
+.chapter-link.is-active .chapter-dot {
+  opacity: 1;
+  transform: scale(1.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
   #introCurtain { display: none !important; }
   .hero-img-zoom,
   .reveal-fade,

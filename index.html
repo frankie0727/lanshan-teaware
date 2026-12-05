@@ -7,7 +7,7 @@
     .font-kai { font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif; }
     .brush-clip { clip-path: inset(0 0 100% 0); }
     .brush-clip-h { clip-path: inset(0 100% 0 0); }
-    .scroll-grade { filter: saturate(0.86) contrast(1.02) sepia(0.05); }
+    .scroll-grade { filter: saturate(0.84) contrast(1.03) sepia(0.08); }
     @keyframes mistDrift {
       0%, 100% { transform: translate3d(-3%, 0, 0) scale(1.02); opacity: 0.25; }
       50% { transform: translate3d(4%, -2%, 0) scale(1.08); opacity: 0.45; }
@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="tailwind-config.js"></script>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body class="bg-plaster text-ink selection:bg-celadon selection:text-plaster" data-page="index">
   <!-- Architectural Intro Curtain -->
@@ -141,12 +141,12 @@
     <div id="scrollPainting" class="relative bg-obsidian text-plaster">
 
       <!-- 一境・喝茶前｜暗灰石板槌目錫托 × 書法 PNG × 拉遠鏡頭 × 飄移薄霧 -->
-      <section class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-obsidian text-plaster">
-        <img src="./images/tea_13_tin_coaster_cover.jpg?v=20261205_e" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.78] will-change-transform" />
+      <section id="secBefore" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-obsidian text-plaster">
+        <img src="./images/tea_13_tin_coaster_cover.jpg?v=20261205_e" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.82] will-change-transform" />
         <div aria-hidden="true" class="mist-layer pointer-events-none absolute -inset-x-12 top-[15%] h-[45%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(244,241,234,0.22),transparent_68%)] blur-xl"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/75 via-transparent to-obsidian/30"></div>
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-32 md:h-48 bg-gradient-to-b from-obsidian via-obsidian/55 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-48 bg-gradient-to-t from-[#161411] via-[#161411]/55 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/70 via-transparent to-obsidian/25"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-36 bg-gradient-to-b from-obsidian via-obsidian/45 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-36 bg-gradient-to-t from-[#161411] via-[#161411]/45 to-transparent"></div>
 
         <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex justify-end items-start">
           <div class="flex items-start gap-5 sm:gap-9 pt-2">
@@ -182,12 +182,12 @@
       </section>
 
       <!-- 三境・喝茶後｜暮色山嵐木欄空盞 × 反白書法 PNG × 拉遠鏡頭 × 雲海飄移 -->
-      <section class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#1b1c1a] text-plaster">
-        <img src="./images/scroll_after_bg.jpg?v=20261205_e" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.58] contrast-[1.04] will-change-transform" />
+      <section id="secAfter" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#1b1c1a] text-plaster">
+        <img src="./images/scroll_after_bg.jpg?v=20261205_e" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.62] contrast-[1.04] will-change-transform" />
         <div aria-hidden="true" class="cloud-layer pointer-events-none absolute -inset-x-16 bottom-[16%] h-[42%] bg-[radial-gradient(ellipse_at_45%_55%,rgba(244,241,234,0.22),transparent_68%)] blur-2xl"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b1c1a]/75 via-[#1b1c1a]/30 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-32 md:h-48 bg-gradient-to-b from-[#1b1c1a] via-[#1b1c1a]/55 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-40 bg-gradient-to-t from-[#161614] via-[#161614]/45 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b1c1a]/70 via-[#1b1c1a]/25 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-36 bg-gradient-to-b from-[#1b1c1a] via-[#1b1c1a]/45 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-36 bg-gradient-to-t from-[#161614] via-[#161614]/40 to-transparent"></div>
 
         <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex flex-col justify-between items-start gap-8">
           <div class="max-w-xl space-y-5 md:pt-4">
@@ -214,6 +214,22 @@
       </section>
 
     </div>
+
+    <!-- 右側水墨章節導引 -->
+    <nav id="chapterNav" aria-label="長卷章節導引" class="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-5 text-[11px] font-kai tracking-[0.22em] text-plaster/55 transition-opacity duration-500">
+      <a href="#hero" data-chapter="hero" class="chapter-link is-active inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+        <span>序</span><span class="chapter-dot"></span>
+      </a>
+      <a href="#secBefore" data-chapter="secBefore" class="chapter-link inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+        <span>前</span><span class="chapter-dot"></span>
+      </a>
+      <a href="#teaSmokeSection" data-chapter="teaSmokeSection" class="chapter-link inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+        <span>中</span><span class="chapter-dot"></span>
+      </a>
+      <a href="#secAfter" data-chapter="secAfter" class="chapter-link inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+        <span>後</span><span class="chapter-dot"></span>
+      </a>
+    </nav>
   </main>
 
   <footer class="bg-plaster text-ink py-16 border-t border-hairline">
@@ -435,7 +451,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.gsap && window.ScrollTrigger) {
@@ -744,6 +760,30 @@
         } else {
           active = true;
           rafId = window.requestAnimationFrame(tickSmoke);
+        }
+        const chapters = ['hero', 'secBefore', 'teaSmokeSection', 'secAfter'];
+        const nav = document.getElementById('chapterNav');
+        const links = nav ? Array.from(nav.querySelectorAll('.chapter-link')) : [];
+        if (nav && links.length && 'IntersectionObserver' in window) {
+          const setCurrentChapter = (id) => {
+            links.forEach((a) => a.classList.toggle('is-active', a.dataset.chapter === id));
+          };
+          const chObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setCurrentChapter(entry.target.id);
+            });
+          }, { threshold: 0.45 });
+          chapters.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) chObs.observe(el);
+          });
+          const footerEl = document.querySelector('footer');
+          if (footerEl) {
+            new IntersectionObserver((entries) => {
+              nav.style.opacity = entries[0].isIntersecting ? '0' : '1';
+              nav.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'auto';
+            }, { threshold: 0.15 }).observe(footerEl);
+          }
         }
       }
     });

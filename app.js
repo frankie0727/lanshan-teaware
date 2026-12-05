@@ -323,6 +323,7 @@ function renderProducts() {
           <button type="button" onclick="openProductModal('${p.id}')" class="w-full h-full block cursor-pointer text-left" aria-label="鑑賞 ${p.name}">
             <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
             ${p.img2 ? `<img src="${p.img2}" alt="${p.name} 茶湯情境" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />` : ''}
+            <span class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 bg-obsidian/70 backdrop-blur-sm text-plaster text-[11px] font-editorial tracking-[0.22em] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">賞器</span>
           </button>
           <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="收藏 ${p.name}" aria-pressed="${isWished}" class="absolute top-3 right-3 w-11 h-11 bg-plaster/90 backdrop-blur-sm flex items-center justify-center ${wishBtnVisibility} transition-opacity duration-300 cursor-pointer">
             <svg class="w-4 h-4 ${isWished ? 'text-clay fill-current' : 'text-ink'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
