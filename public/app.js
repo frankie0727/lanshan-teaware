@@ -825,6 +825,24 @@ if (typeof window !== 'undefined' && window.__LANSHAN_DATA__) {
   if (Array.isArray(window.__LANSHAN_DATA__.products) && window.__LANSHAN_DATA__.products.length) {
     PRODUCTS = window.__LANSHAN_DATA__.products;
   }
+  if (Array.isArray(window.__LANSHAN_DATA__.materials)) {
+    window.__LANSHAN_DATA__.materials.forEach(m => {
+      if (!m || !m.key) return;
+      GUIDE_DATA[m.key] = {
+        ...(GUIDE_DATA[m.key] || {}),
+        tag: m.origin || '',
+        title: m.title || '',
+        summary: m.desc || '',
+        specs: [
+          { label: '適配茶種', val: m.pairing || '' },
+          { label: '養壺與保養', val: m.care || '' }
+        ],
+        filterCat: m.filterCat || '蓋碗',
+        img: m.drySrc || m.dryImage || '',
+        imgCompare: m.teaSrc || m.teaImage || ''
+      };
+    });
+  }
 }
 
 function normalizeMediaPath(src) {

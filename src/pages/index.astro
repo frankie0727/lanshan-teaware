@@ -1,27 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { resolveOptimizedImage } from '../lib/images';
+import { getHomePageContent } from '../lib/content';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = getHomePageContent();
 
-const heroBg = await resolveOptimizedImage('tea_12_chaozhou_cover.jpg', [768, 1440]);
-const heroCalligraphy = await resolveOptimizedImage('hero_calligraphy.png', [640, 1024]);
-const beforeBg = await resolveOptimizedImage('tea_13_tin_coaster_cover.jpg', [768, 1440]);
-const beforeTitle = await resolveOptimizedImage('scroll_before_title.png', [480, 800]);
-const duringBg = await resolveOptimizedImage('tea_12_pouring_three_cups.jpg', [768, 1440]);
-const duringTitle = await resolveOptimizedImage('scroll_during_title.png', [480, 800]);
-const afterBg = await resolveOptimizedImage('scroll_after_bg.jpg', [768, 1440]);
-const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1024]);
+const heroBg = await resolveOptimizedImage(home.heroBg, [768, 1440]);
+const heroCalligraphy = await resolveOptimizedImage(home.heroCalligraphy, [640, 1024]);
+const beforeBg = await resolveOptimizedImage(home.beforeBg, [768, 1440]);
+const beforeTitle = await resolveOptimizedImage(home.beforeTitleImg, [480, 800]);
+const duringBg = await resolveOptimizedImage(home.duringBg, [768, 1440]);
+const duringTitle = await resolveOptimizedImage(home.duringTitleImg, [480, 800]);
+const afterBg = await resolveOptimizedImage(home.afterBg, [768, 1440]);
+const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 ---
 <BaseLayout
-  title="嵐山器室 LANSHAN ATELIER｜當代東方茶器與空間選物"
-  description="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
+  title={home.seoTitle}
+  description={home.seoDescription}
   page="index"
   solidHeader={false}
   ogType="website"
-  ogTitle="嵐山器室 LANSHAN ATELIER｜當代東方茶器與空間選物"
-  ogDescription="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
-  ogImage="https://frankie0727.github.io/lanshan-teaware/images/tea_12_chaozhou_cover.jpg"
+  ogTitle={home.seoTitle}
+  ogDescription={home.seoDescription}
+  ogImage={`https://frankie0727.github.io/lanshan-teaware/images/${String(home.heroBg || '').replace(/^\/?images\//, '')}`}
   includeWenkai={true}
   includeSchema={true}
 >
@@ -65,7 +67,7 @@ const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1
       <div class="flex items-center justify-end pr-2 md:pr-10 my-auto">
         <div class="flex items-start gap-5 sm:gap-9">
           <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/75 leading-[2.3] pt-8">
-            晨霧起　水未沸　先安一席靜氣
+            {home.heroSubtitle}
           </p>
           <div id="heroBrushTitle" class="relative w-44 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
             <img src={heroCalligraphy.src} alt="以器造境，在留白處安頓一席茶湯" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
@@ -76,9 +78,9 @@ const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1
       <div class="flex items-end justify-between text-plaster/70">
         <div class="flex items-center gap-3">
           <span class="w-px h-8 bg-plaster/40 block"></span>
-          <span class="font-kai text-xs tracking-[0.28em]">捲動入席</span>
+          <span class="font-kai text-xs tracking-[0.28em]">{home.heroScrollHint}</span>
         </div>
-        <p class="font-kai text-xs tracking-[0.24em] text-plaster/60">茶前・茶中・茶後</p>
+        <p class="font-kai text-xs tracking-[0.24em] text-plaster/60">{home.heroStagesHint}</p>
       </div>
     </div>
   </section>
@@ -97,10 +99,10 @@ const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1
       <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex justify-end items-start">
         <div class="flex items-start gap-5 sm:gap-9 pt-2">
           <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/80 leading-[2.2] pt-6 reveal-fade">
-            拂塵備席　空杯靜候初沸
+            {home.beforeSubtitle}
           </p>
           <div id="beforeBrushTitle" class="relative w-36 sm:w-48 lg:w-56 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
-            <h2 class="sr-only">水聲未起，心先入靜</h2>
+            <h2 class="sr-only">{home.beforeSrTitle}</h2>
             <img src={beforeTitle.src} alt="水聲未起 心先入靜" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
           </div>
         </div>
@@ -117,10 +119,10 @@ const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1
       <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-14 pb-24 md:pt-20 md:pb-32 flex justify-end items-start">
         <div class="flex items-start gap-5 sm:gap-8">
           <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/80 pt-6 reveal-fade">
-            暖陽斜入室　溫熱在當下
+            {home.duringSubtitle}
           </p>
           <div id="duringBrushTitle" class="relative w-36 sm:w-48 lg:w-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
-            <h2 class="sr-only">一盞煙升，萬事皆輕</h2>
+            <h2 class="sr-only">{home.duringSrTitle}</h2>
             <img src={duringTitle.src} alt="一盞煙升 萬事皆輕" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
           </div>
         </div>
@@ -138,21 +140,21 @@ const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1
       <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex flex-col justify-between items-start gap-8">
         <div class="max-w-xl space-y-5 md:pt-4">
           <div id="afterBrushTitle" class="relative w-full max-w-md md:max-w-lg drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
-            <h2 class="sr-only">茶盡杯空，餘香猶在山林。</h2>
-            <img src={afterTitle.src} alt="茶盡杯空，餘香猶在山林。" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+            <h2 class="sr-only">{home.afterSrTitle}</h2>
+            <img src={afterTitle.src} alt={home.afterSrTitle} loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
           </div>
           <p class="font-kai text-sm sm:text-base tracking-[0.24em] text-plaster/85 pl-1 reveal-fade">
-            清風隨衣袖而行，留一盞餘韻在雲海之間。
+            {home.afterSubtitle}
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-4 pt-2 reveal-fade">
           <a href={`${base}/collection.html`} class="font-kai inline-flex items-center gap-3 px-7 py-3.5 bg-[#F4F1EA] text-[#181816] border border-[#F4F1EA] text-sm tracking-[0.2em] hover:bg-celadon hover:text-[#F4F1EA] hover:border-celadon transition-colors min-h-[48px]">
-            <span>進入器物選集</span>
+            <span>{home.ctaPrimaryText}</span>
             <span aria-hidden="true">→</span>
           </a>
           <a href={`${base}/philosophy.html`} class="font-kai inline-flex items-center gap-3 px-7 py-3.5 bg-[#181816]/55 backdrop-blur-sm text-[#F4F1EA] border border-[#F4F1EA]/50 text-sm tracking-[0.2em] hover:bg-[#181816]/80 hover:border-[#F4F1EA] transition-colors min-h-[48px]">
-            <span>閱讀空間哲學</span>
+            <span>{home.ctaSecondaryText}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>

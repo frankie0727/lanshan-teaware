@@ -194,3 +194,42 @@ export function getSiteConfig() {
 export function getCategoryConfig() {
   return categoryConfig;
 }
+
+function readPageJson<T>(filename: string): T {
+  const filePath = path.join(process.cwd(), 'content', 'pages', filename);
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T;
+}
+
+export function getSitePageConfig() {
+  return readPageJson<any>('site.json');
+}
+
+export function getHomePageContent() {
+  return readPageJson<any>('home.json');
+}
+
+export function getExhibitionPageContent() {
+  return readPageJson<any>('exhibition.json');
+}
+
+export function getPhilosophyPageContent() {
+  return readPageJson<any>('philosophy.json');
+}
+
+export async function getMaterialsPageContent() {
+  const data = readPageJson<any>('materials.json');
+  const items = await Promise.all(
+    (data.items || []).map(async (item: any) => {
+      const dryOpt = await resolveOptimizedImage(item.dryImage, [640, 1200]);
+      const teaOpt = await resolveOptimizedImage(item.teaImage, [640, 1200]);
+      return {
+        ...item,
+        drySrc: dryOpt.src,
+        drySrcSet: dryOpt.srcSet,
+        teaSrc: teaOpt.src,
+        teaSrcSet: teaOpt.srcSet,
+      };
+    })
+  );
+  return { ...data, items };
+}

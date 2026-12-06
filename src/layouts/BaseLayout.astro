@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getAllProducts, getAllArticles, getCategoryConfig, getSiteConfig } from '../lib/content';
+import { getAllProducts, getAllArticles, getCategoryConfig, getSiteConfig, getSitePageConfig, getMaterialsPageContent } from '../lib/content';
 
 export interface Props {
   title: string;
@@ -30,13 +30,16 @@ const {
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const siteCfg = getSiteConfig();
+const sitePageCfg = getSitePageConfig();
 const categoryCfg = getCategoryConfig();
+const materialsCfg = await getMaterialsPageContent();
 const products = await getAllProducts();
 const articles = await getAllArticles();
 
 const lanshanPayload = JSON.stringify({
   base,
   products,
+  materials: materialsCfg.items || [],
   articles: articles.map((a) => ({
     id: a.id,
     title: a.title,
@@ -108,8 +111,8 @@ const resolvedOgImage = ogImage
   <header id="siteHeader" class={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${solidHeader ? 'is-scrolled is-solid-header' : ''}`}>
     <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-14 md:h-20 flex items-center justify-between gap-6">
       <a href={`${base}/index.html`} class="flex items-baseline gap-3 group py-2">
-        <span class="font-editorial text-lg tracking-[0.28em] font-medium">嵐山器室</span>
-        <span class="hidden sm:inline font-cormorant italic text-sm tracking-[0.18em] opacity-80">Lanshan</span>
+        <span class="font-editorial text-lg tracking-[0.28em] font-medium">{sitePageCfg.brandTitle}</span>
+        <span class="hidden sm:inline font-cormorant italic text-sm tracking-[0.18em] opacity-80">{sitePageCfg.brandSub}</span>
       </a>
 
       <nav aria-label="主導覽" class="hidden md:flex items-center gap-10 text-xs tracking-[0.2em]">
@@ -178,9 +181,9 @@ const resolvedOgImage = ogImage
   <footer class="bg-plaster text-ink py-16 border-t border-hairline">
     <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 text-xs">
       <div class="md:col-span-5 space-y-4">
-        <a href={`${base}/index.html`} class="font-editorial text-lg tracking-[0.28em] inline-block">嵐山器室 LANSHAN</a>
+        <a href={`${base}/index.html`} class="font-editorial text-lg tracking-[0.28em] inline-block">{sitePageCfg.brandTitle} {sitePageCfg.brandSub?.toUpperCase()}</a>
         <p class="text-stone leading-loose max-w-sm">
-          當代東方茶席與空間器物選品。每一件茶器皆經試水檢驗，並附專屬泥料履歷與沖泡茶卡。
+          {sitePageCfg.footerTagline}
         </p>
       </div>
       <div class="md:col-span-3 space-y-3 tracking-[0.14em] text-stone">
@@ -193,8 +196,8 @@ const resolvedOgImage = ogImage
       </div>
       <div class="md:col-span-4 space-y-3 text-stone">
         <div class="text-ink font-medium tracking-[0.14em] mb-4">ATELIER SERVICE</div>
-        <div>單筆滿 NT$ 3,000 台灣本島免運宅配</div>
-        <div>全系列茶壺享一次破損換新保固</div>
+        <div>{sitePageCfg.footerService1}</div>
+        <div>{sitePageCfg.footerService2}</div>
         <div class="pt-2 flex flex-wrap gap-6">
           <button type="button" onclick="openInquiryModal('空間設計師／企業禮盒採購洽詢')" class="arch-link text-ink cursor-pointer py-1">
             空間軟裝搭配與企業採購洽詢
@@ -203,8 +206,8 @@ const resolvedOgImage = ogImage
       </div>
     </div>
     <div class="max-w-[1400px] mx-auto px-6 md:px-12 mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-xs tracking-[0.16em] text-stoneLight">
-      <span>© 2026 LANSHAN ATELIER. ALL RIGHTS RESERVED.</span>
-      <span>TAIPEI · KYOTO</span>
+      <span>{sitePageCfg.footerCopyright}</span>
+      <span>{sitePageCfg.footerLocations}</span>
     </div>
   </footer>
 

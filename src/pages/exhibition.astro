@@ -1,55 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { resolveOptimizedImage } from '../lib/images';
+import { getExhibitionPageContent } from '../lib/content';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const curatorImg = await resolveOptimizedImage('curator.jpg', [640, 1200]);
-const dailyVesselImg = await resolveOptimizedImage('tea_01.jpg', [480, 960]);
+const ex = getExhibitionPageContent();
+const curatorImg = await resolveOptimizedImage(ex.portraitImage, [640, 1200]);
+const dailyVesselImg = await resolveOptimizedImage(ex.featuredImage, [480, 960]);
 ---
 <BaseLayout
-  title="主理人｜嵐山器室 LANSHAN ATELIER"
-  description="嵐山器室主理人陳宇馨老師——深耕感官品茗與當代茶器策展，走訪景德鎮與宜興窯口，為日常茶席挑選最順手的器物比例。"
+  title={ex.seoTitle}
+  description={ex.seoDescription}
   page="exhibition"
   ogType="profile"
-  ogTitle="主理人陳宇馨｜嵐山器室 LANSHAN ATELIER"
-  ogDescription="嵐山器室主理人陳宇馨老師——深耕感官品茗與當代茶器策展。"
-  ogImage="images/curator.jpg"
+  ogTitle={ex.seoTitle}
+  ogDescription={ex.seoDescription}
+  ogImage={ex.portraitImage}
 >
   <section id="curator" class="bg-plaster text-ink pt-36 pb-28 md:pb-36 min-h-[85vh]">
     <div class="max-w-[1400px] mx-auto px-6 md:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
         <div class="lg:col-span-6 space-y-8 reveal-fade">
           <div>
-            <div class="text-xs tracking-[0.22em] text-stoneLight">肆・主理人</div>
+            <div class="text-xs tracking-[0.22em] text-stoneLight">{ex.eyebrow}</div>
             <h1 class="font-editorial text-3xl sm:text-5xl font-normal leading-[1.22] text-ink mt-3">
-              陳宇馨
+              {ex.name}
             </h1>
-            <p class="text-sm tracking-[0.18em] text-celadon mt-2">嵐山器室主理人・感官品茗引路人</p>
+            <p class="text-sm tracking-[0.18em] text-celadon mt-2">{ex.role}</p>
           </div>
 
           <p class="text-sm text-stone leading-[1.95] max-w-xl">
-            「喝茶不必有距離感，當一只蓋碗的口沿弧度與你的手掌合拍，茶湯的香氣自然會安靜下來。」陳宇馨老師長年研究茶葉感官品評與器物物理特性，致力於將傳統茶藝轉譯為當代居住空間都能輕鬆落實的「感官品茗」日常。
+            {ex.bio}
           </p>
 
           <div class="pt-6 border-t border-hairline space-y-5">
             <div class="text-xs tracking-[0.2em] text-stoneLight">主理人經歷</div>
             <dl class="space-y-4 text-xs sm:text-sm">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 border-b border-hairline pb-3">
-                <dt class="sm:col-span-4 font-cormorant text-base text-ink tabular-nums">2012 — 2016</dt>
-                <dd class="sm:col-span-8 text-stone leading-relaxed">台灣茶葉感官品評研習與高山烏龍製茶工藝實務，建立香氣與水質評鑑基準</dd>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 border-b border-hairline pb-3">
-                <dt class="sm:col-span-4 font-cormorant text-base text-ink tabular-nums">2017 — 2020</dt>
-                <dd class="sm:col-span-8 text-stone leading-relaxed">駐點景德鎮與宜興窯口考察，專研宋式青瓷釉面開片與原礦朱泥高溫收縮比</dd>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 border-b border-hairline pb-3">
-                <dt class="sm:col-span-4 font-cormorant text-base text-ink tabular-nums">2021 — 2023</dt>
-                <dd class="sm:col-span-8 text-stone leading-relaxed">主持《感官品茗》系列茶席工作坊，累計引領逾 600 場器型與茶湯的對照實作</dd>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
-                <dt class="sm:col-span-4 font-cormorant text-base text-ink tabular-nums">2024 — 至今</dt>
-                <dd class="sm:col-span-8 text-stone leading-relaxed">創立「嵐山器室」，兼任台北民生本舖與京都西陣空間選品策展主理人</dd>
-              </div>
+              {(ex.timeline || []).map((item: any, idx: number) => (
+                <div class={`grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 ${idx < ex.timeline.length - 1 ? 'border-b border-hairline pb-3' : ''}`}>
+                  <dt class="sm:col-span-4 font-cormorant text-base text-ink tabular-nums">{item.period}</dt>
+                  <dd class="sm:col-span-8 text-stone leading-relaxed">{item.desc}</dd>
+                </div>
+              ))}
             </dl>
           </div>
 
@@ -66,25 +58,25 @@ const dailyVesselImg = await resolveOptimizedImage('tea_01.jpg', [480, 960]);
         <div class="lg:col-span-6 grid grid-cols-12 gap-6 items-end">
           <div class="col-span-8">
             <div class="reveal-curtain relative overflow-hidden bg-plasterDeep border border-hairline" data-water-shader>
-              <img src={curatorImg.src} srcset={curatorImg.srcSet} sizes="(min-width: 1024px) 32vw, 60vw" alt="嵐山器室主理人陳宇馨老師品茗肖像" class="w-full h-auto aspect-[3/4] object-cover" />
+              <img src={curatorImg.src} srcset={curatorImg.srcSet} sizes="(min-width: 1024px) 32vw, 60vw" alt={`${ex.name}品茗肖像`} class="w-full h-auto aspect-[3/4] object-cover" />
             </div>
             <div class="mt-3 flex items-baseline justify-between gap-2 text-xs text-stoneLight">
-              <span class="font-editorial text-sm text-ink">陳宇馨 老師</span>
-              <span>感官品茗・選器主理</span>
+              <span class="font-editorial text-sm text-ink">{ex.portraitCaption}</span>
+              <span>{ex.portraitSub}</span>
             </div>
           </div>
 
           <div class="col-span-4 pb-8 space-y-6">
             <div class="hidden sm:flex justify-end">
-              <div class="vertical-jp font-editorial text-xs text-stoneLight select-none">感官品茗・以器養心</div>
+              <div class="vertical-jp font-editorial text-xs text-stoneLight select-none">{ex.verticalNote}</div>
             </div>
-            <button type="button" onclick="openProductModal('p1')" class="w-full text-left group cursor-pointer">
+            <button type="button" onclick={`openProductModal('${ex.featuredProductId || 'p1'}')`} class="w-full text-left group cursor-pointer">
               <div class="reveal-curtain overflow-hidden bg-plasterDeep border border-hairline">
-                <img src={dailyVesselImg.src} srcset={dailyVesselImg.srcSet} sizes="(min-width: 1024px) 16vw, 30vw" alt="主理人日常愛用：懷汝天青開片蓋碗" loading="lazy" class="w-full h-auto aspect-[4/3] object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
+                <img src={dailyVesselImg.src} srcset={dailyVesselImg.srcSet} sizes="(min-width: 1024px) 16vw, 30vw" alt={ex.featuredLabel} loading="lazy" class="w-full h-auto aspect-[4/3] object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
               </div>
               <div class="mt-3">
-                <div class="font-editorial text-sm text-ink group-hover:text-celadon transition-colors">主理人常用器</div>
-                <div class="text-xs text-stoneLight mt-0.5 tabular-nums">天青蓋碗・145ml</div>
+                <div class="font-editorial text-sm text-ink group-hover:text-celadon transition-colors">{ex.featuredLabel}</div>
+                <div class="text-xs text-stoneLight mt-0.5 tabular-nums">{ex.featuredSub}</div>
               </div>
             </button>
           </div>

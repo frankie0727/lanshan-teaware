@@ -188,3 +188,128 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: "小分類名稱", name: "name", widget: "string" }
+
+  - name: "pages"
+    label: "頁面內容與全站設定"
+    description: "直接編輯首頁四境、主理人、空間哲學、泥料圖鑑與全站頁尾資訊"
+    files:
+      - name: "site"
+        label: "全站標題與頁尾設定"
+        file: "content/pages/site.json"
+        fields:
+          - { label: "網站全名（SEO）", name: "siteName", widget: "string" }
+          - { label: "品牌主標", name: "brandTitle", widget: "string" }
+          - { label: "品牌英文副標", name: "brandSub", widget: "string" }
+          - { label: "頁尾簡介", name: "footerTagline", widget: "text" }
+          - { label: "頁尾服務條款 1", name: "footerService1", widget: "string" }
+          - { label: "頁尾服務條款 2", name: "footerService2", widget: "string" }
+          - { label: "版權宣告", name: "footerCopyright", widget: "string" }
+          - { label: "據點城市", name: "footerLocations", widget: "string" }
+
+      - name: "home"
+        label: "首頁四境（序・前・中・後）"
+        file: "content/pages/home.json"
+        fields:
+          - { label: "SEO 頁面標題", name: "seoTitle", widget: "string" }
+          - { label: "SEO 頁面描述", name: "seoDescription", widget: "text" }
+          - { label: "首屏背景圖", name: "heroBg", widget: "image" }
+          - { label: "首屏書法標題圖", name: "heroCalligraphy", widget: "image" }
+          - { label: "首屏直排副標", name: "heroSubtitle", widget: "string" }
+          - { label: "捲動提示文字", name: "heroScrollHint", widget: "string" }
+          - { label: "右側章節提示", name: "heroStagesHint", widget: "string" }
+          - { label: "一境（喝茶前）背景圖", name: "beforeBg", widget: "image" }
+          - { label: "一境書法圖", name: "beforeTitleImg", widget: "image" }
+          - { label: "一境無障礙標題", name: "beforeSrTitle", widget: "string" }
+          - { label: "一境直排副標", name: "beforeSubtitle", widget: "string" }
+          - { label: "二境（喝茶中）背景圖", name: "duringBg", widget: "image" }
+          - { label: "二境書法圖", name: "duringTitleImg", widget: "image" }
+          - { label: "二境無障礙標題", name: "duringSrTitle", widget: "string" }
+          - { label: "二境直排副標", name: "duringSubtitle", widget: "string" }
+          - { label: "三境（喝茶後）背景圖", name: "afterBg", widget: "image" }
+          - { label: "三境書法圖", name: "afterTitleImg", widget: "image" }
+          - { label: "三境無障礙標題", name: "afterSrTitle", widget: "string" }
+          - { label: "三境副標", name: "afterSubtitle", widget: "string" }
+          - { label: "主按鈕文字", name: "ctaPrimaryText", widget: "string" }
+          - { label: "次按鈕文字", name: "ctaSecondaryText", widget: "string" }
+
+      - name: "exhibition"
+        label: "主理人頁面"
+        file: "content/pages/exhibition.json"
+        fields:
+          - { label: "SEO 頁面標題", name: "seoTitle", widget: "string" }
+          - { label: "SEO 頁面描述", name: "seoDescription", widget: "text" }
+          - { label: "頁首小標", name: "eyebrow", widget: "string" }
+          - { label: "主理人姓名", name: "name", widget: "string" }
+          - { label: "頭銜與角色", name: "role", widget: "string" }
+          - { label: "個人簡介", name: "bio", widget: "text" }
+          - label: "經歷年表"
+            name: "timeline"
+            widget: "list"
+            summary: "{{fields.period}} — {{fields.desc}}"
+            fields:
+              - { label: "年份區間", name: "period", widget: "string" }
+              - { label: "經歷說明", name: "desc", widget: "text" }
+          - { label: "主理人肖像照", name: "portraitImage", widget: "image" }
+          - { label: "肖像圖說", name: "portraitCaption", widget: "string" }
+          - { label: "肖像副標", name: "portraitSub", widget: "string" }
+          - { label: "直排題字", name: "verticalNote", widget: "string" }
+          - { label: "常用器商品 ID（如 p1）", name: "featuredProductId", widget: "string" }
+          - { label: "常用器圖片", name: "featuredImage", widget: "image" }
+          - { label: "常用器標題", name: "featuredLabel", widget: "string" }
+          - { label: "常用器規格", name: "featuredSub", widget: "string" }
+
+      - name: "philosophy"
+        label: "空間哲學頁面"
+        file: "content/pages/philosophy.json"
+        fields:
+          - { label: "SEO 頁面標題", name: "seoTitle", widget: "string" }
+          - { label: "SEO 頁面描述", name: "seoDescription", widget: "text" }
+          - { label: "頁首小標", name: "eyebrow", widget: "string" }
+          - { label: "據點文字（換行分隔）", name: "locations", widget: "text" }
+          - { label: "直排題字", name: "verticalNote", widget: "string" }
+          - { label: "主標題", name: "headline", widget: "string" }
+          - { label: "左側內文", name: "introLeft", widget: "text" }
+          - { label: "右側內文", name: "introRight", widget: "text" }
+          - { label: "空間主圖", name: "heroImage", widget: "image" }
+          - label: "三個數據指標"
+            name: "stats"
+            widget: "list"
+            summary: "{{fields.value}} — {{fields.label}}"
+            fields:
+              - { label: "數值", name: "value", widget: "string" }
+              - { label: "說明", name: "label", widget: "string" }
+          - { label: "四季茶席小標", name: "seasonsEyebrow", widget: "string" }
+          - { label: "四季茶席標題", name: "seasonsTitle", widget: "string" }
+          - label: "四季茶席卡片"
+            name: "seasons"
+            widget: "list"
+            summary: "{{fields.tag}} — {{fields.title}}"
+            fields:
+              - { label: "圖片", name: "image", widget: "image" }
+              - { label: "季節標籤", name: "tag", widget: "string" }
+              - { label: "卡片標題", name: "title", widget: "string" }
+              - { label: "卡片說明", name: "desc", widget: "text" }
+
+      - name: "materials"
+        label: "泥料圖鑑頁面"
+        file: "content/pages/materials.json"
+        fields:
+          - { label: "SEO 頁面標題", name: "seoTitle", widget: "string" }
+          - { label: "SEO 頁面描述", name: "seoDescription", widget: "text" }
+          - { label: "頁首小標", name: "eyebrow", widget: "string" }
+          - { label: "主標題", name: "title", widget: "string" }
+          - label: "泥料項目清單"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "識別碼 (celadon/zhuni/rock/glass)", name: "key", widget: "string" }
+              - { label: "分頁按鈕名稱", name: "label", widget: "string" }
+              - { label: "產地與燒製溫度", name: "origin", widget: "string" }
+              - { label: "泥料標題", name: "title", widget: "string" }
+              - { label: "泥料介紹", name: "desc", widget: "text" }
+              - { label: "適配茶種", name: "pairing", widget: "string" }
+              - { label: "養壺與保養", name: "care", widget: "string" }
+              - { label: "素器乾態圖片", name: "dryImage", widget: "image" }
+              - { label: "茶湯浸潤圖片", name: "teaImage", widget: "image" }
+              - { label: "對應器物分類（點擊跳轉用）", name: "filterCat", widget: "string" }

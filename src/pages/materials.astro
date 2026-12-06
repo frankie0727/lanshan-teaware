@@ -1,65 +1,77 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { resolveOptimizedImage } from '../lib/images';
+import { getMaterialsPageContent } from '../lib/content';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const celadonDry = await resolveOptimizedImage('p1.jpg', [640, 1200]);
-const celadonTea = await resolveOptimizedImage('tea_01.jpg', [640, 1200]);
+const mat = await getMaterialsPageContent();
+const items = mat.items || [];
+const first = items[0];
 ---
 <BaseLayout
-  title="泥料圖鑑｜嵐山器室 LANSHAN ATELIER"
-  description="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
+  title={mat.seoTitle}
+  description={mat.seoDescription}
   page="materials"
 >
   <section id="materials" class="bg-plasterDeep pt-36 pb-28 md:pb-36 border-b border-hairline min-h-[82vh]">
     <div class="max-w-[1400px] mx-auto px-6 md:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14 reveal-fade">
         <div class="lg:col-span-5">
-          <div class="text-xs tracking-[0.22em] text-stoneLight">參・泥料圖鑑</div>
-          <h1 class="font-editorial text-3xl sm:text-5xl font-normal mt-3 text-ink">泥料與表面肌理</h1>
+          <div class="text-xs tracking-[0.22em] text-stoneLight">{mat.eyebrow}</div>
+          <h1 class="font-editorial text-3xl sm:text-5xl font-normal mt-3 text-ink">{mat.title}</h1>
         </div>
         <div id="guideTabList" class="lg:col-span-7 flex flex-wrap gap-x-8 gap-y-2 lg:justify-end items-end text-xs sm:text-sm tracking-[0.14em]" role="tablist" aria-label="茶器泥料圖鑑">
-          <button type="button" role="tab" id="tab-celadon" aria-selected="true" aria-controls="guidePanel" data-guide="celadon" class="guide-tab py-2.5 transition-colors cursor-pointer min-h-[44px]">懷汝天青瓷</button>
-          <button type="button" role="tab" id="tab-zhuni" aria-selected="false" aria-controls="guidePanel" data-guide="zhuni" class="guide-tab py-2.5 transition-colors cursor-pointer min-h-[44px]">宜興原礦朱泥</button>
-          <button type="button" role="tab" id="tab-rock" aria-selected="false" aria-controls="guidePanel" data-guide="rock" class="guide-tab py-2.5 transition-colors cursor-pointer min-h-[44px]">台灣老岩泥</button>
-          <button type="button" role="tab" id="tab-glass" aria-selected="false" aria-controls="guidePanel" data-guide="glass" class="guide-tab py-2.5 transition-colors cursor-pointer min-h-[44px]">高硼矽與白瓷</button>
+          {items.map((item: any, idx: number) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${item.key}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls="guidePanel"
+              data-guide={item.key}
+              class="guide-tab py-2.5 transition-colors cursor-pointer min-h-[44px]"
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
       </div>
-      <div id="guidePanel" role="tabpanel" aria-labelledby="tab-celadon" class="mat-fade grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-6 space-y-3">
-          <div class="compare-wrap aspect-[4/3] bg-plaster overflow-hidden border border-hairline cursor-ew-resize" data-compare>
-            <img src={celadonDry.src} srcset={celadonDry.srcSet} sizes="(min-width: 1024px) 45vw, 94vw" alt="懷汝天青瓷 乾態器身" class="w-full h-full object-cover" />
-            <div class="compare-after">
-              <img src={celadonTea.src} srcset={celadonTea.srcSet} sizes="(min-width: 1024px) 45vw, 94vw" alt="懷汝天青瓷 溫潤茶湯開片狀態" class="w-full h-full object-cover" />
+      {first && (
+        <div id="guidePanel" role="tabpanel" aria-labelledby={`tab-${first.key}`} class="mat-fade grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="compare-wrap aspect-[4/3] bg-plaster overflow-hidden border border-hairline cursor-ew-resize" data-compare>
+              <img src={first.drySrc} srcset={first.drySrcSet} sizes="(min-width: 1024px) 45vw, 94vw" alt={`${first.title} 乾態器身`} class="w-full h-full object-cover" />
+              <div class="compare-after">
+                <img src={first.teaSrc} srcset={first.teaSrcSet} sizes="(min-width: 1024px) 45vw, 94vw" alt={`${first.title} 溫潤茶湯開片狀態`} class="w-full h-full object-cover" />
+              </div>
+              <div class="compare-divider"></div>
+              <div class="compare-knob" aria-hidden="true">↔</div>
+              <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 bg-obsidian/65 text-plaster text-[10px] tracking-[0.16em]">素器乾態</span>
+              <span class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 bg-obsidian/65 text-plaster text-[10px] tracking-[0.16em]">溫潤茶湯</span>
             </div>
-            <div class="compare-divider"></div>
-            <div class="compare-knob" aria-hidden="true">↔</div>
-            <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 bg-obsidian/65 text-plaster text-[10px] tracking-[0.16em]">素器乾態</span>
-            <span class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 bg-obsidian/65 text-plaster text-[10px] tracking-[0.16em]">溫潤茶湯</span>
+            <p class="text-[11px] tracking-[0.14em] text-stoneLight">左右拖曳對照「素器乾態」與「茶湯浸潤」表面質感變化</p>
           </div>
-          <p class="text-[11px] tracking-[0.14em] text-stoneLight">左右拖曳對照「素器乾態」與「茶湯浸潤」表面質感變化</p>
-        </div>
-        <div class="lg:col-span-6 space-y-8 pt-2">
-          <div class="space-y-4">
-            <div class="text-xs tracking-[0.16em] text-celadon">景德鎮高嶺土・還原焰 1310°C</div>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-ink">懷汝天青瓷</h3>
-            <p class="text-sm text-stone leading-[1.9]">釉面溫潤如玉，開片紋理會隨每日茶湯滋養漸漸顯現「金絲鐵線」。高密度瓷胎不吸茶香，能最客觀還原輕發酵茶種的花果原香。</p>
+          <div class="lg:col-span-6 space-y-8 pt-2">
+            <div class="space-y-4">
+              <div class="text-xs tracking-[0.16em] text-celadon">{first.origin}</div>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-ink">{first.title}</h3>
+              <p class="text-sm text-stone leading-[1.9]">{first.desc}</p>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-hairline text-xs">
+              <div>
+                <dt class="text-stoneLight mb-1">適配茶種</dt>
+                <dd class="text-ink font-medium">{first.pairing}</dd>
+              </div>
+              <div>
+                <dt class="text-stoneLight mb-1">養壺與保養</dt>
+                <dd class="text-ink font-medium">{first.care}</dd>
+              </div>
+            </dl>
+            <a href={`${base}/collection.html?cat=${encodeURIComponent(first.filterCat || '蓋碗')}`} class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
+              查看此泥料相關器物 →
+            </a>
           </div>
-          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-hairline text-xs">
-            <div>
-              <dt class="text-stoneLight mb-1">適配茶種</dt>
-              <dd class="text-ink font-medium">清香高山烏龍、文山包種、白毫銀針</dd>
-            </div>
-            <div>
-              <dt class="text-stoneLight mb-1">養壺與保養</dt>
-              <dd class="text-ink font-medium">使用後清水沖淨擦乾，忌用清潔劑浸泡</dd>
-            </div>
-          </dl>
-          <a href={`${base}/collection.html?cat=${encodeURIComponent('蓋碗')}`} class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
-            查看此泥料相關器物 →
-          </a>
         </div>
-      </div>
+      )}
     </div>
   </section>
 </BaseLayout>
