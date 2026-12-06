@@ -1,0 +1,512 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveOptimizedImage } from '../lib/images';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+const heroBg = await resolveOptimizedImage('tea_12_chaozhou_cover.jpg', [768, 1440]);
+const heroCalligraphy = await resolveOptimizedImage('hero_calligraphy.png', [640, 1024]);
+const beforeBg = await resolveOptimizedImage('tea_13_tin_coaster_cover.jpg', [768, 1440]);
+const beforeTitle = await resolveOptimizedImage('scroll_before_title.png', [480, 800]);
+const duringBg = await resolveOptimizedImage('tea_12_pouring_three_cups.jpg', [768, 1440]);
+const duringTitle = await resolveOptimizedImage('scroll_during_title.png', [480, 800]);
+const afterBg = await resolveOptimizedImage('scroll_after_bg.jpg', [768, 1440]);
+const afterTitle = await resolveOptimizedImage('scroll_after_title.png', [640, 1024]);
+---
+<BaseLayout
+  title="嵐山器室 LANSHAN ATELIER｜當代東方茶器與空間選物"
+  description="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
+  page="index"
+  solidHeader={false}
+  ogType="website"
+  ogTitle="嵐山器室 LANSHAN ATELIER｜當代東方茶器與空間選物"
+  ogDescription="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
+  ogImage="https://frankie0727.github.io/lanshan-teaware/images/tea_12_chaozhou_cover.jpg"
+  includeWenkai={true}
+  includeSchema={true}
+>
+  <style slot="head-extra">
+    .font-kai { font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif; }
+    .brush-clip { clip-path: inset(0 0 100% 0); }
+    .brush-clip-h { clip-path: inset(0 100% 0 0); }
+    .scroll-grade { filter: saturate(0.84) contrast(1.03) sepia(0.08); }
+    @keyframes mistDrift {
+      0%, 100% { transform: translate3d(-3%, 0, 0) scale(1.02); opacity: 0.25; }
+      50% { transform: translate3d(4%, -2%, 0) scale(1.08); opacity: 0.45; }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translate3d(-4%, 1%, 0) scale(1.04); opacity: 0.22; }
+      50% { transform: translate3d(5%, -1.5%, 0) scale(1.1); opacity: 0.4; }
+    }
+    .mist-layer { animation: mistDrift 14s ease-in-out infinite; }
+    .cloud-layer { animation: cloudDrift 18s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mist-layer, .cloud-layer { animation: none; }
+    }
+  </style>
+
+  <!-- Architectural Intro Curtain -->
+  <div id="introCurtain" slot="body-top" class="always-dark-section" aria-hidden="true">
+    <div class="text-center space-y-3">
+      <div class="font-editorial text-2xl tracking-[0.45em] text-plaster font-normal">嵐山器室</div>
+      <div class="font-cormorant italic text-sm tracking-[0.3em] text-plaster/70">Lanshan Spatial Atelier</div>
+    </div>
+  </div>
+
+  <!-- 首圖：暗色潮州工夫茶席 × 書法 PNG × 電影拉遠鏡頭 × 晨光微塵 -->
+  <section id="hero" class="always-dark-section relative h-[88svh] min-h-[580px] md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-obsidian text-plaster">
+    <h1 class="sr-only">以器造境，在留白處安頓一席茶湯 — 嵐山器室</h1>
+    <img id="heroZoomImg" src={heroBg.src} srcset={heroBg.srcSet} sizes="100vw" alt="潮州工夫茶席炭爐白泥壺與三盞品茗杯" fetchpriority="high" decoding="async" class="scroll-grade absolute inset-0 w-full h-full object-cover object-[28%_center] md:object-center brightness-[0.82] will-change-transform" />
+    <canvas id="heroDustCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-75"></canvas>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-obsidian"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/80 via-obsidian/25 to-transparent"></div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-24 pb-10 md:pt-28 md:pb-14 flex flex-col justify-between">
+      <div class="flex items-center justify-end pr-2 md:pr-10 my-auto">
+        <div class="flex items-start gap-5 sm:gap-9">
+          <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/75 leading-[2.3] pt-8">
+            晨霧起　水未沸　先安一席靜氣
+          </p>
+          <div id="heroBrushTitle" class="relative w-44 sm:w-64 lg:w-72 drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)]">
+            <img src={heroCalligraphy.src} alt="以器造境，在留白處安頓一席茶湯" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between text-plaster/70">
+        <div class="flex items-center gap-3">
+          <span class="w-px h-8 bg-plaster/40 block"></span>
+          <span class="font-kai text-xs tracking-[0.28em]">捲動入席</span>
+        </div>
+        <p class="font-kai text-xs tracking-[0.24em] text-plaster/60">茶前・茶中・茶後</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 長卷容器：暗色四境（書法 PNG × 拉遠鏡頭 × 動態特效） -->
+  <div id="scrollPainting" class="relative bg-obsidian text-plaster">
+
+    <!-- 一境・喝茶前｜暗灰石板槌目錫托 × 書法 PNG × 拉遠鏡頭 × 飄移薄霧 -->
+    <section id="secBefore" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-obsidian text-plaster">
+      <img src={beforeBg.src} srcset={beforeBg.srcSet} sizes="100vw" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.82] will-change-transform" />
+      <div aria-hidden="true" class="mist-layer pointer-events-none absolute -inset-x-12 top-[15%] h-[45%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(244,241,234,0.22),transparent_68%)] blur-xl"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/70 via-transparent to-obsidian/25"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-36 bg-gradient-to-b from-obsidian via-obsidian/45 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-36 bg-gradient-to-t from-[#161411] via-[#161411]/45 to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex justify-end items-start">
+        <div class="flex items-start gap-5 sm:gap-9 pt-2">
+          <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/80 leading-[2.2] pt-6 reveal-fade">
+            拂塵備席　空杯靜候初沸
+          </p>
+          <div id="beforeBrushTitle" class="relative w-36 sm:w-48 lg:w-56 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+            <h2 class="sr-only">水聲未起，心先入靜</h2>
+            <img src={beforeTitle.src} alt="水聲未起 心先入靜" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二境・喝茶中｜紫砂注湯入三盞 × 書法 PNG × 拉遠鏡頭 × 嫋嫋茶煙 -->
+    <section id="teaSmokeSection" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#161411] text-plaster">
+      <img id="teaSmokeBg" src={duringBg.src} srcset={duringBg.srcSet} sizes="100vw" alt="紫砂壺注湯入三盞白瓷杯與嫋嫋茶煙" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.86] will-change-transform" />
+      <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-95"></canvas>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-32 md:h-48 bg-gradient-to-b from-[#161411] via-[#161411]/50 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-48 bg-gradient-to-t from-[#1b1c1a] via-[#1b1c1a]/55 to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-14 pb-24 md:pt-20 md:pb-32 flex justify-end items-start">
+        <div class="flex items-start gap-5 sm:gap-8">
+          <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-plaster/80 pt-6 reveal-fade">
+            暖陽斜入室　溫熱在當下
+          </p>
+          <div id="duringBrushTitle" class="relative w-36 sm:w-48 lg:w-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+            <h2 class="sr-only">一盞煙升，萬事皆輕</h2>
+            <img src={duringTitle.src} alt="一盞煙升 萬事皆輕" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三境・喝茶後｜暮色山嵐木欄空盞 × 反白書法 PNG × 拉遠鏡頭 × 雲海飄移 -->
+    <section id="secAfter" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#1b1c1a] text-plaster">
+      <img src={afterBg.src} srcset={afterBg.srcSet} sizes="100vw" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.62] contrast-[1.04] will-change-transform" />
+      <div aria-hidden="true" class="cloud-layer pointer-events-none absolute -inset-x-16 bottom-[16%] h-[42%] bg-[radial-gradient(ellipse_at_45%_55%,rgba(244,241,234,0.22),transparent_68%)] blur-2xl"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b1c1a]/70 via-[#1b1c1a]/25 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-36 bg-gradient-to-b from-[#1b1c1a] via-[#1b1c1a]/45 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-36 bg-gradient-to-t from-[#161614] via-[#161614]/40 to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex flex-col justify-between items-start gap-8">
+        <div class="max-w-xl space-y-5 md:pt-4">
+          <div id="afterBrushTitle" class="relative w-full max-w-md md:max-w-lg drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+            <h2 class="sr-only">茶盡杯空，餘香猶在山林。</h2>
+            <img src={afterTitle.src} alt="茶盡杯空，餘香猶在山林。" loading="lazy" decoding="async" class="w-full h-auto block select-none pointer-events-none" />
+          </div>
+          <p class="font-kai text-sm sm:text-base tracking-[0.24em] text-plaster/85 pl-1 reveal-fade">
+            清風隨衣袖而行，留一盞餘韻在雲海之間。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2 reveal-fade">
+          <a href={`${base}/collection.html`} class="font-kai inline-flex items-center gap-3 px-7 py-3.5 bg-[#F4F1EA] text-[#181816] border border-[#F4F1EA] text-sm tracking-[0.2em] hover:bg-celadon hover:text-[#F4F1EA] hover:border-celadon transition-colors min-h-[48px]">
+            <span>進入器物選集</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href={`${base}/philosophy.html`} class="font-kai inline-flex items-center gap-3 px-7 py-3.5 bg-[#181816]/55 backdrop-blur-sm text-[#F4F1EA] border border-[#F4F1EA]/50 text-sm tracking-[0.2em] hover:bg-[#181816]/80 hover:border-[#F4F1EA] transition-colors min-h-[48px]">
+            <span>閱讀空間哲學</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 右側水墨章節導引 -->
+  <nav id="chapterNav" aria-label="長卷章節導引" class="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-5 text-[11px] font-kai tracking-[0.22em] text-plaster/55 transition-opacity duration-500">
+    <a href="#hero" data-chapter="hero" class="chapter-link is-active inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+      <span>序</span><span class="chapter-dot"></span>
+    </a>
+    <a href="#secBefore" data-chapter="secBefore" class="chapter-link inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+      <span>前</span><span class="chapter-dot"></span>
+    </a>
+    <a href="#teaSmokeSection" data-chapter="teaSmokeSection" class="chapter-link inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+      <span>中</span><span class="chapter-dot"></span>
+    </a>
+    <a href="#secAfter" data-chapter="secAfter" class="chapter-link inline-flex items-center gap-2.5 py-0.5 hover:text-plaster">
+      <span>後</span><span class="chapter-dot"></span>
+    </a>
+  </nav>
+
+  <script slot="scripts" is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const charMaps = {
+          heroBrushTitle: {
+            horizontal: false, delay: 0.35, stagger: 0.14,
+            boxes: [
+              [2.0, 0.0, 84.3, 72.7], [20.1, 0.0, 60.7, 72.7], [40.7, 0.0, 40.3, 72.7], [61.2, 0.0, 20.0, 72.7],
+              [0.6, 36.4, 80.1, 36.0], [21.9, 36.4, 59.6, 36.0], [42.6, 36.4, 41.6, 36.0], [59.9, 36.4, 20.1, 36.0],
+              [0.0, 73.7, 82.5, 0.0], [18.4, 73.7, 65.1, 0.0], [38.3, 73.7, 56.7, 0.0], [45.3, 73.7, 36.0, 0.0], [63.4, 73.7, 17.6, 0.0], [82.4, 73.7, 0.0, 0.0]
+            ]
+          },
+          beforeBrushTitle: {
+            horizontal: false, delay: 0.1, stagger: 0.18,
+            boxes: [
+              [0.0, 0.0, 78.8, 57.3], [23.7, 0.0, 47.8, 57.3], [52.7, 0.0, 24.9, 57.3], [77.0, 0.0, 0.0, 57.3],
+              [3.9, 55.2, 82.3, 0.0], [23.0, 55.2, 52.9, 0.0], [54.8, 55.2, 30.7, 0.0], [73.7, 55.2, 0.0, 0.0]
+            ]
+          },
+          duringBrushTitle: {
+            horizontal: false, delay: 0.1, stagger: 0.18,
+            boxes: [
+              [7.8, 0.0, 85.4, 56.7], [22.8, 0.0, 51.3, 56.7], [52.3, 0.0, 26.4, 56.7], [75.3, 0.0, 0.0, 56.7],
+              [0.0, 58.2, 74.3, 0.0], [26.0, 58.2, 48.7, 0.0], [51.8, 58.2, 24.7, 0.0], [76.3, 58.2, 1.2, 0.0]
+            ]
+          },
+          afterBrushTitle: {
+            horizontal: true, delay: 0.1, stagger: 0.15,
+            boxes: [
+              [0.0, 73.6, 51.6, 8.2], [0.0, 56.8, 51.6, 26.9], [0.0, 37.7, 51.6, 44.3], [0.0, 21.1, 51.6, 63.7], [0.0, 15.7, 51.6, 80.5],
+              [58.4, 81.1, 0.0, 0.0], [58.4, 66.8, 0.0, 18.9], [58.4, 50.7, 0.0, 33.7], [58.4, 36.3, 0.0, 49.8], [58.4, 22.2, 0.0, 64.3], [58.4, 4.5, 0.0, 77.9], [58.4, 0.0, 0.0, 95.9]
+            ]
+          }
+        };
+
+        if (!prefersReduced) {
+          Object.entries(charMaps).forEach(([id, cfg]) => {
+            const wrap = document.getElementById(id);
+            const baseImg = wrap ? wrap.querySelector('img') : null;
+            if (!wrap || !baseImg) return;
+
+            baseImg.style.opacity = '0';
+            const layers = cfg.boxes.map(([t, r, b, l]) => {
+              const img = document.createElement('img');
+              img.src = baseImg.src;
+              img.alt = '';
+              img.setAttribute('aria-hidden', 'true');
+              img.className = 'absolute inset-0 w-full h-full block select-none pointer-events-none';
+              const startClip = cfg.horizontal
+                ? `inset(${t}% ${(100 - l).toFixed(1)}% ${b}% ${l}%)`
+                : `inset(${t}% ${r}% ${(100 - t).toFixed(1)}% ${l}%)`;
+              const endClip = `inset(${t}% ${r}% ${b}% ${l}%)`;
+              img.dataset.endClip = endClip;
+              gsap.set(img, {
+                clipPath: startClip,
+                opacity: 0,
+                y: cfg.horizontal ? 0 : -6,
+                x: cfg.horizontal ? -6 : 0
+              });
+              wrap.appendChild(img);
+              return img;
+            });
+
+            const sec = wrap.closest('section');
+            const tl = gsap.timeline(
+              id === 'heroBrushTitle'
+                ? { delay: cfg.delay }
+                : { scrollTrigger: { trigger: sec || wrap, start: 'top 72%', once: true }, delay: cfg.delay }
+            );
+
+            layers.forEach((layer, idx) => {
+              tl.to(layer, {
+                clipPath: layer.dataset.endClip,
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 0.55,
+                ease: 'power2.out'
+              }, idx * cfg.stagger);
+            });
+          });
+        }
+
+        const heroZoomImg = document.getElementById('heroZoomImg');
+        if (heroZoomImg && !prefersReduced) {
+          gsap.fromTo(heroZoomImg,
+            { scale: 1.15 },
+            { scale: 1.0, duration: 9.5, ease: 'power2.out' }
+          );
+        }
+
+        document.querySelectorAll('.ink-sec').forEach((sec) => {
+          const zoomImg = sec.querySelector('.ink-zoom-out');
+          if (zoomImg && !prefersReduced) {
+            gsap.fromTo(zoomImg,
+              { scale: 1.14 },
+              {
+                scale: 1.0,
+                ease: 'none',
+                scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
+              }
+            );
+          }
+        });
+      }
+
+      const heroSection = document.getElementById('hero');
+      const heroDustCanvas = document.getElementById('heroDustCanvas');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroSection && heroDustCanvas && !reduceMotion) {
+        const dctx = heroDustCanvas.getContext('2d');
+        let dw = 0, dh = 0, ddpr = 1, dActive = false, dRaf = 0;
+        const resizeDust = () => {
+          const r = heroSection.getBoundingClientRect();
+          ddpr = Math.min(window.devicePixelRatio || 1, 2);
+          dw = Math.max(1, r.width);
+          dh = Math.max(1, r.height);
+          heroDustCanvas.width = Math.round(dw * ddpr);
+          heroDustCanvas.height = Math.round(dh * ddpr);
+          dctx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
+        };
+        const motes = Array.from({ length: 28 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.2 + Math.random() * 2.2,
+          vx: (Math.random() - 0.35) * 0.012,
+          vy: -0.008 - Math.random() * 0.014,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.35
+        }));
+        let dLast = 0;
+        const tickDust = (now) => {
+          if (!dActive) return;
+          const dt = Math.min(0.05, dLast ? (now - dLast) / 1000 : 0.016);
+          dLast = now;
+          dctx.clearRect(0, 0, dw, dh);
+          for (const m of motes) {
+            m.x = (m.x + m.vx * dt + 1) % 1;
+            m.y = (m.y + m.vy * dt + 1) % 1;
+            const pulse = 0.65 + 0.35 * Math.sin(now * 0.0012 + m.phase);
+            dctx.fillStyle = `rgba(255, 250, 236, ${(m.alpha * pulse).toFixed(3)})`;
+            dctx.beginPath();
+            dctx.arc(m.x * dw, m.y * dh, m.r, 0, Math.PI * 2);
+            dctx.fill();
+          }
+          dRaf = window.requestAnimationFrame(tickDust);
+        };
+        resizeDust();
+        window.addEventListener('resize', resizeDust);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                if (!dActive) { dActive = true; dLast = 0; dRaf = window.requestAnimationFrame(tickDust); }
+              } else {
+                dActive = false;
+                if (dRaf) window.cancelAnimationFrame(dRaf);
+              }
+            });
+          }, { threshold: 0.05 }).observe(heroSection);
+        } else {
+          dActive = true;
+          dRaf = window.requestAnimationFrame(tickDust);
+        }
+      }
+
+      const smokeSection = document.getElementById('teaSmokeSection');
+      const smokeBg = document.getElementById('teaSmokeBg');
+      const smokeCanvas = document.getElementById('teaSmokeCanvas');
+      const smokeStage = smokeCanvas ? smokeCanvas.parentElement : null;
+
+      if (smokeSection && smokeBg && smokeCanvas && smokeStage && !reduceMotion) {
+        const ctx = smokeCanvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let active = false;
+        let rafId = 0;
+        let lastTime = 0;
+
+        const resizeSmoke = () => {
+          const rect = smokeStage.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(1, rect.width);
+          height = Math.max(1, rect.height);
+          smokeCanvas.width = Math.round(width * dpr);
+          smokeCanvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        const getCoverBox = () => {
+          const stageRect = smokeStage.getBoundingClientRect();
+          const bgRect = smokeBg.getBoundingClientRect();
+          const nw = smokeBg.naturalWidth || 1600;
+          const nh = smokeBg.naturalHeight || 900;
+          const scale = Math.max(bgRect.width / nw, bgRect.height / nh);
+          const drawW = nw * scale;
+          const drawH = nh * scale;
+          const drawX = (bgRect.left - stageRect.left) + (bgRect.width - drawW) / 2;
+          const drawY = (bgRect.top - stageRect.top) + (bgRect.height - drawH) / 2;
+          return { drawX, drawY, drawW, drawH };
+        };
+
+        const count = window.innerWidth < 768 ? 18 : 26;
+        const particles = [];
+
+        const spawn = (p, initial = false) => {
+          p.normX = 0.49 + Math.random() * 0.09;
+          p.normY = 0.64 + Math.random() * 0.03;
+          p.age = initial ? Math.random() * 7 : 0;
+          p.life = 5.8 + Math.random() * 3.4;
+          p.speedY = 0.068 + Math.random() * 0.032;
+          p.baseRadius = 18 + Math.random() * 20;
+          p.phase = Math.random() * Math.PI * 2;
+          p.freq = 0.9 + Math.random() * 0.7;
+          p.sway = 0.012 + Math.random() * 0.014;
+          p.alpha = 0.065 + Math.random() * 0.065;
+          p.tilt = (Math.random() - 0.5) * 0.45;
+          return p;
+        };
+
+        for (let i = 0; i < count; i++) {
+          particles.push(spawn({}, true));
+        }
+
+        const tickSmoke = (now) => {
+          if (!active) return;
+          const dt = Math.min(0.05, lastTime ? (now - lastTime) / 1000 : 0.016);
+          lastTime = now;
+
+          ctx.clearRect(0, 0, width, height);
+          const { drawX, drawY, drawW, drawH } = getCoverBox();
+          const unit = Math.min(drawW, drawH) / 1000;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.age += dt;
+            if (p.age >= p.life) {
+              spawn(p, false);
+            }
+
+            const progress = p.age / p.life;
+            const y = p.normY - p.speedY * p.age;
+            const eddy = -Math.sin(Math.min(1, progress * 1.35) * Math.PI) * 0.028;
+            const upperRightDrift = Math.pow(progress, 2) * 0.026;
+            const wave = Math.sin(p.age * p.freq + p.phase) * p.sway * (0.4 + progress);
+            const x = p.normX + eddy + upperRightDrift + wave;
+
+            const fadeIn = Math.min(1, progress * 4.5);
+            const fadeOut = Math.pow(Math.max(0, 1 - progress), 1.45);
+            const opacity = p.alpha * fadeIn * fadeOut;
+
+            if (opacity > 0.002) {
+              const px = drawX + x * drawW;
+              const py = drawY + y * drawH;
+              const radius = p.baseRadius * unit * (0.75 + progress * 2.35);
+
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(p.tilt + wave * 4);
+              ctx.scale(0.82, 1.35);
+
+              const grad = ctx.createRadialGradient(0, 0, radius * 0.08, 0, 0, radius);
+              grad.addColorStop(0, `rgba(246, 242, 232, ${opacity.toFixed(4)})`);
+              grad.addColorStop(0.45, `rgba(235, 228, 214, ${(opacity * 0.45).toFixed(4)})`);
+              grad.addColorStop(1, 'rgba(235, 228, 214, 0)');
+
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(0, 0, radius, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+
+          rafId = window.requestAnimationFrame(tickSmoke);
+        };
+
+        resizeSmoke();
+        window.addEventListener('resize', resizeSmoke);
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                if (!active) {
+                  active = true;
+                  lastTime = 0;
+                  rafId = window.requestAnimationFrame(tickSmoke);
+                }
+              } else {
+                active = false;
+                if (rafId) window.cancelAnimationFrame(rafId);
+              }
+            });
+          }, { threshold: 0.05 });
+          io.observe(smokeSection);
+        } else {
+          active = true;
+          rafId = window.requestAnimationFrame(tickSmoke);
+        }
+
+        const chapters = ['hero', 'secBefore', 'teaSmokeSection', 'secAfter'];
+        const nav = document.getElementById('chapterNav');
+        const links = nav ? Array.from(nav.querySelectorAll('.chapter-link')) : [];
+        if (nav && links.length && 'IntersectionObserver' in window) {
+          const setCurrentChapter = (id) => {
+            links.forEach((a) => a.classList.toggle('is-active', a.dataset.chapter === id));
+          };
+          const chObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setCurrentChapter(entry.target.id);
+            });
+          }, { threshold: 0.45 });
+          chapters.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) chObs.observe(el);
+          });
+          const footerEl = document.querySelector('footer');
+          if (footerEl) {
+            new IntersectionObserver((entries) => {
+              nav.style.opacity = entries[0].isIntersecting ? '0' : '1';
+              nav.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'auto';
+            }, { threshold: 0.15 }).observe(footerEl);
+          }
+        }
+      }
+    });
+  </script>
+</BaseLayout>

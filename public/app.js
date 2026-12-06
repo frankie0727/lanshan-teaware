@@ -802,7 +802,7 @@ function renderGuide(key, animate = false) {
           `).join('')}
         </div>
         <div class="pt-2">
-          <a href="collection.html?cat=${encodeURIComponent(data.filterCat)}" class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
+          <a href="${ROOT_PREFIX}collection.html?cat=${encodeURIComponent(data.filterCat)}" class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
             查看對應器型選品
           </a>
         </div>
@@ -834,16 +834,27 @@ function base64ToUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-const ROOT_PREFIX = location.pathname.includes('/articles/') ? '../' : '';
+const BASE_PATH = ((typeof window !== 'undefined' && window.__LANSHAN_DATA__ && window.__LANSHAN_DATA__.base) || '').replace(/\/+$/, '');
+const ROOT_PREFIX = BASE_PATH ? `${BASE_PATH}/` : (location.pathname.includes('/articles/') ? '../' : '');
+
+if (typeof window !== 'undefined' && window.__LANSHAN_DATA__) {
+  if (Array.isArray(window.__LANSHAN_DATA__.products) && window.__LANSHAN_DATA__.products.length) {
+    PRODUCTS = window.__LANSHAN_DATA__.products;
+  }
+}
 
 function normalizeMediaPath(src) {
   if (!src || typeof src !== 'string') return '';
+  if (/^(https?:|data:|\/_astro\/)/i.test(src)) return src;
+  if (BASE_PATH && src.startsWith(`${BASE_PATH}/`)) return src;
   if (src.startsWith('/images/')) return ROOT_PREFIX + src.slice(1);
-  if (ROOT_PREFIX && src.startsWith('./images/')) return ROOT_PREFIX + src.slice(2);
+  if (src.startsWith('./images/')) return ROOT_PREFIX + src.slice(2);
+  if (src.startsWith('images/')) return ROOT_PREFIX + src;
   return src;
 }
 
 async function loadRemoteCatalog() {
+  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && Array.isArray(window.__LANSHAN_DATA__.products)) return;
   if (location.protocol === 'file:') return;
   try {
     const res = await fetch(ROOT_PREFIX + 'products.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1234,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const q = searchInput.value.trim();
       if (document.body.dataset.page !== 'collection') {
-        location.href = 'collection.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+        location.href = `${ROOT_PREFIX}collection.html` + (q ? '?q=' + encodeURIComponent(q) : '');
       }
     });
   }
@@ -1255,7 +1266,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const triggerWishlistFilter = () => {
     if (document.body.dataset.page !== 'collection') {
-      location.href = 'collection.html?wishlist=1';
+      location.href = `${ROOT_PREFIX}collection.html?wishlist=1`;
       return;
     }
     state.wishlistOnly = !state.wishlistOnly;
@@ -1553,6 +1564,18 @@ const CATEGORY_CONFIG = {
   ]
 };
 
+if (typeof window !== 'undefined' && window.__LANSHAN_DATA__) {
+  if (Array.isArray(window.__LANSHAN_DATA__.articles) && window.__LANSHAN_DATA__.articles.length) {
+    ARTICLES = window.__LANSHAN_DATA__.articles;
+  }
+  if (window.__LANSHAN_DATA__.categories) {
+    const dc = window.__LANSHAN_DATA__.categories;
+    if (Array.isArray(dc.productCategories) && dc.productCategories.length) CATEGORY_CONFIG.productCategories = dc.productCategories;
+    if (Array.isArray(dc.articleCategories) && dc.articleCategories.length) CATEGORY_CONFIG.articleCategories = dc.articleCategories;
+    if (Array.isArray(dc.articleSubCategories)) CATEGORY_CONFIG.articleSubCategories = dc.articleSubCategories;
+  }
+}
+
 function renderProductCategoryTabs() {
   const wrap = document.getElementById('productCategoryTabs');
   const list = CATEGORY_CONFIG.productCategories || [];
@@ -1625,6 +1648,12 @@ function renderArticleCategoryTabs() {
 }
 
 async function loadRemoteCategories() {
+  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && window.__LANSHAN_DATA__.categories) {
+    renderProductCategoryTabs();
+    renderArticleCategoryTabs();
+    renderArticleSubTabs();
+    return;
+  }
   try {
     const res = await fetch(`./categories.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) return;
@@ -1727,6 +1756,7 @@ function renderJournalNavMenus() {
 }
 
 async function loadRemoteArticles() {
+  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && Array.isArray(window.__LANSHAN_DATA__.articles)) return;
   if (location.protocol === 'file:') return;
   try {
     const res = await fetch(ROOT_PREFIX + 'articles.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1754,7 +1784,7 @@ function renderJournalPreview(a) {
   }
   activeJournalPreviewId = a.id;
   const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
-  const href = `articles/${encodeURIComponent(a.id)}.html`;
+  const href = `${ROOT_PREFIX}articles/${encodeURIComponent(a.id)}.html`;
   pane.innerHTML = `
     <a href="${href}" class="group block space-y-5 cursor-pointer">
       <div class="aspect-square bg-plasterDeep overflow-hidden">
@@ -1817,7 +1847,7 @@ function renderArticles() {
     const isActive = a.id === currentArticle.id;
     return `
       <article class="gallery-index-row ${isActive ? 'is-active' : ''}" data-art-id="${a.id}">
-        <a href="articles/${encodeURIComponent(a.id)}.html" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 cursor-pointer group">
+        <a href="${ROOT_PREFIX}articles/${encodeURIComponent(a.id)}.html" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 cursor-pointer group">
           <div class="flex items-center gap-4 sm:gap-6 min-w-0">
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="lg:hidden w-16 h-14 object-cover bg-plasterDeep shrink-0" />
             <div class="flex items-center gap-2.5 shrink-0">
@@ -1892,7 +1922,7 @@ function renderArticleDetailPage() {
     container.innerHTML = `
       <div class="py-20 text-center space-y-6 border-y border-hairline">
         <p class="font-editorial text-2xl text-ink">未尋得此篇文章</p>
-        <a href="journal.html" class="arch-link text-xs tracking-[0.2em] text-celadon py-2">返回茶席誌</a>
+        <a href="${ROOT_PREFIX}journal.html" class="arch-link text-xs tracking-[0.2em] text-celadon py-2">返回茶席誌</a>
       </div>
     `;
     return;
@@ -1901,8 +1931,8 @@ function renderArticleDetailPage() {
   document.title = `${a.title}｜茶席誌｜嵐山器室 LANSHAN ATELIER`;
   const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
   const backUrl = a.category
-    ? `journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
-    : 'journal.html';
+    ? `${ROOT_PREFIX}journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
+    : `${ROOT_PREFIX}journal.html`;
 
   const bodyHtml = Array.isArray(a.sections) && a.sections.length > 0
     ? renderEditorialSections(a.sections)

@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-
-Sitemap: https://frankie0727.github.io/lanshan-teaware/sitemap.xml

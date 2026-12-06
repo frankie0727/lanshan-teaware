@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllArticles, getCategoryConfig } from '../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const articles = await getAllArticles();
+const categories = getCategoryConfig().articleCategories || [];
+const firstPage = articles.slice(0, 5);
+const firstArt = firstPage[0];
+const totalPages = Math.max(1, Math.ceil(articles.length / 5));
+---
+<BaseLayout
+  title="茶席誌｜嵐山器室 LANSHAN ATELIER"
+  description="茶席手記、六大茶系探索與器物選配專欄。記錄水溫、器型與茶湯香氣的對話。"
+  page="journal"
+  ogType="website"
+  ogTitle="茶席誌｜嵐山器室 LANSHAN ATELIER"
+  ogDescription="茶席手記、六大茶系探索與器物選配專欄。"
+  ogImage="images/tea_01.jpg"
+>
+  <section id="journal" class="max-w-[1400px] mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
+    <div class="pb-10 mb-8 border-b border-hairline flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal-fade">
+      <div>
+        <div class="text-xs tracking-[0.22em] text-stoneLight">參・茶席誌</div>
+        <h1 class="font-editorial text-3xl sm:text-5xl font-normal mt-3 text-ink">茶席手記與器物誌</h1>
+        <p class="font-editorial text-xs sm:text-sm tracking-[0.18em] text-stone mt-3">在器物比例、泥料火候與六大茶系之間，記錄日常茶席的溫度</p>
+      </div>
+      <div id="articleCategoryTabs" class="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.16em]">
+        <button type="button" data-art-cat="all" aria-pressed="true" class="art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b border-ink text-ink font-medium">全部文章</button>
+        {categories.map((c: any) => (
+          <button type="button" data-art-cat={c.name} aria-pressed="false" class="art-cat-pill py-2 transition-colors cursor-pointer min-h-[44px] border-b border-transparent text-stoneLight hover:text-ink">{c.name}</button>
+        ))}
+      </div>
+    </div>
+
+    <div id="teaSubTabs" class="hidden mb-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tracking-[0.14em] border-b border-hairline pb-4"></div>
+
+    <div id="journalSplitWrap" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <aside id="journalPreviewPane" class="hidden lg:block lg:col-span-4 lg:sticky lg:top-28">
+        {firstArt && (
+          <a href={`${base}/articles/${encodeURIComponent(firstArt.id)}.html`} class="group block space-y-5 cursor-pointer">
+            <div class="aspect-square bg-plasterDeep overflow-hidden">
+              <img src={firstArt.cover} srcset={firstArt.coverSrcSet} sizes="33vw" alt={firstArt.title} class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000" />
+            </div>
+            <div class="space-y-3 border-b border-hairline pb-5">
+              <div class="flex items-center justify-between gap-4 text-xs tracking-[0.16em] text-stoneLight">
+                <span>{firstArt.subCategory ? `${firstArt.category} / ${firstArt.subCategory}` : firstArt.category}</span>
+                <span class="tabular-nums">{firstArt.date}</span>
+              </div>
+              <h2 class="font-editorial text-2xl font-normal text-ink group-hover:text-celadon transition-colors leading-[1.4]">{firstArt.title}</h2>
+              <p class="text-xs sm:text-sm text-stone leading-[1.9] line-clamp-3">{firstArt.excerpt}</p>
+              <div class="pt-1">
+                <span class="arch-link text-xs tracking-[0.18em] text-ink py-1">閱讀全文 →</span>
+              </div>
+            </div>
+          </a>
+        )}
+      </aside>
+      <div class="lg:col-span-8">
+        <div id="articleGrid" class="border-t border-hairline">
+          {firstPage.map((a, idx) => {
+            const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : a.category;
+            const num = String(idx + 1).padStart(2, '0');
+            return (
+              <article class={`gallery-index-row ${idx === 0 ? 'is-active' : ''}`} data-art-id={a.id}>
+                <a href={`${base}/articles/${encodeURIComponent(a.id)}.html`} class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 cursor-pointer group">
+                  <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+                    <img src={a.cover} alt={a.title} loading="lazy" class="lg:hidden w-16 h-14 object-cover bg-plasterDeep shrink-0" />
+                    <div class="flex items-center gap-2.5 shrink-0">
+                      <span class="font-cormorant text-sm text-stoneLight tabular-nums w-6">{num}</span>
+                      <span class="index-dot" aria-hidden="true"></span>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs tracking-[0.16em] text-stoneLight truncate">{catLabel}</div>
+                      <h3 class="index-title font-editorial text-lg sm:text-xl font-normal leading-snug mt-1">{a.title}</h3>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                    <span class="hidden sm:inline text-xs tracking-[0.14em] text-stoneLight tabular-nums">{a.date}</span>
+                    <span class="index-arrow text-sm text-stone" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+        <nav id="articlePagination" aria-label="文章分頁" class={`${totalPages <= 1 ? 'hidden' : ''} mt-8 pt-6 border-t border-hairline flex items-center justify-between gap-4 text-xs tracking-[0.16em]`}>
+          {totalPages > 1 && (
+            <>
+              <button type="button" id="articlePrevPageBtn" disabled class="px-4 py-2.5 border border-hairline text-stoneLight/50 opacity-50 cursor-not-allowed">← 上一頁</button>
+              <span class="text-stoneLight tabular-nums">第 1 / {totalPages} 頁（共 {articles.length} 篇）</span>
+              <button type="button" id="articleNextPageBtn" class="px-4 py-2.5 border border-hairline text-ink hover:border-ink hover:bg-plasterDeep cursor-pointer">下一頁 →</button>
+            </>
+          )}
+        </nav>
+      </div>
+    </div>
+
+    <div id="emptyArticleState" class="hidden py-24 text-center border-y border-hairline">
+      <p class="font-editorial text-xl text-ink">此分類目前尚無文章</p>
+    </div>
+  </section>
+</BaseLayout>

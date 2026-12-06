@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveOptimizedImage } from '../lib/images';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const heroImg = await resolveOptimizedImage('hero.jpg', [640, 1280]);
+const springImg = await resolveOptimizedImage('tea_01.jpg', [480, 880]);
+const summerImg = await resolveOptimizedImage('tea_04.jpg', [480, 880]);
+const autumnImg = await resolveOptimizedImage('tea_02.jpg', [480, 880]);
+const winterImg = await resolveOptimizedImage('tea_03.jpg', [480, 880]);
+---
+<BaseLayout
+  title="空間哲學｜嵐山器室 LANSHAN ATELIER"
+  description="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
+  page="philosophy"
+>
+  <section class="max-w-[1400px] mx-auto px-6 md:px-12 pt-36 pb-24 md:pb-36">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 reveal-fade flex justify-between lg:block items-start">
+        <div>
+          <div class="text-xs tracking-[0.22em] text-stoneLight">壹・空間哲學</div>
+          <div class="mt-4 w-10 h-px bg-ink/30"></div>
+          <p class="mt-6 text-xs tracking-[0.18em] text-stone leading-loose">
+            台北民生本舖<br />
+            京都西陣町家<br />
+            當代茶席器物策展
+          </p>
+        </div>
+        <div class="vertical-jp font-editorial text-xs text-stoneLight/80 select-none lg:mt-12">嵐山・冬至茶席</div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-12">
+        <h1 class="reveal-fade font-editorial text-3xl sm:text-5xl leading-[1.3] font-normal text-ink">
+          茶具不是陳列櫃裡的古董，<br class="hidden sm:block" />
+          而是桌面建築比例的一部分。
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-sm text-stone leading-[1.9] reveal-fade">
+          <p>
+            如同好的室內空間講究採光、材質肌理與動線留白，一只順手的茶壺與蓋碗，也決定了茶席的呼吸節奏。我們捨棄繁複雕花與傳統紅木框景，只留下器型輪廓、泥料氣孔與茶湯色澤的對話。
+          </p>
+          <p>
+            從書房一隅的乾泡石盤，到冬夜圍爐的柴燒側把壺，嵐山器室為每一件作品標註精確毫升容量與沖泡茶卡，讓空間美學與日常實用取得精準平衡。
+          </p>
+        </div>
+
+        <div class="reveal-curtain overflow-hidden bg-plasterDeep aspect-[16/9]">
+          <img src={heroImg.src} srcset={heroImg.srcSet} sizes="(min-width: 1024px) 66vw, 94vw" alt="嵐山器室空間建築比例" loading="lazy" data-parallax class="w-full h-full object-cover" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-10 border-t border-hairline reveal-fade">
+          <div>
+            <div class="font-cormorant text-3xl sm:text-4xl text-ink tabular-nums">100%</div>
+            <div class="text-xs text-stone mt-1 tracking-wider">出貨前逐件試水斷水</div>
+          </div>
+          <div>
+            <div class="font-cormorant text-3xl sm:text-4xl text-ink">ml / °C</div>
+            <div class="text-xs text-stone mt-1 tracking-wider">隨器附贈專屬沖泡茶卡</div>
+          </div>
+          <div>
+            <div class="font-cormorant text-3xl sm:text-4xl text-ink tabular-nums">01×</div>
+            <div class="text-xs text-stone mt-1 tracking-wider">全系列壺類破損換新保固</div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-wrap gap-8 text-xs tracking-[0.2em]">
+          <a href={`${base}/collection.html`} class="px-6 py-3.5 bg-ink text-plaster hover:bg-celadon transition-colors">瀏覽器物選集</a>
+          <a href={`${base}/materials.html`} class="arch-link text-ink py-2">閱讀泥料圖鑑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="horizontalShowcase" class="bg-plasterDeep text-ink border-t border-hairline overflow-hidden py-20 md:py-0">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 md:h-[100vh] flex flex-col justify-center">
+      <div class="pb-8 border-b border-hairline flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-[0.24em] text-stoneLight">四季茶席・空間演化</p>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-normal mt-2">一席茶湯的四時風景</h2>
+        </div>
+        <span class="text-xs tracking-[0.18em] text-stoneLight hidden md:inline">向下捲動・橫向展開策展</span>
+      </div>
+
+      <div id="horizontalTrack" class="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-nowrap gap-8 pt-10 md:w-max">
+        <article class="md:w-[440px] shrink-0 space-y-4">
+          <div class="aspect-[4/3] overflow-hidden bg-plaster">
+            <img src={springImg.src} srcset={springImg.srcSet} sizes="440px" alt="春・清香包種與天青蓋碗" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-xs tracking-[0.2em] text-stoneLight">春・立春試新</div>
+          <h3 class="font-editorial text-xl">清透瓷胎，留住初春花香</h3>
+          <p class="text-xs text-stone leading-relaxed">以高白度天青釉蓋碗承接新茶嫩芽，散熱明快而不悶熟。</p>
+        </article>
+
+        <article class="md:w-[440px] shrink-0 space-y-4">
+          <div class="aspect-[4/3] overflow-hidden bg-plaster">
+            <img src={summerImg.src} srcset={summerImg.srcSet} sizes="440px" alt="夏・耐熱玻璃公道與薄胎白瓷" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-xs tracking-[0.2em] text-stoneLight">夏・觀湯消暑</div>
+          <h3 class="font-editorial text-xl">直紋玻璃光影，分茶均勻</h3>
+          <p class="text-xs text-stone leading-relaxed">透過吹製直紋公道杯欣賞金黃琥珀湯色，為炎夏茶席帶來清朗秩序。</p>
+        </article>
+
+        <article class="md:w-[440px] shrink-0 space-y-4">
+          <div class="aspect-[4/3] overflow-hidden bg-plaster">
+            <img src={autumnImg.src} srcset={autumnImg.srcSet} sizes="440px" alt="秋・宜興原礦朱泥水平壺" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-xs tracking-[0.2em] text-stoneLight">秋・高溫逼香</div>
+          <h3 class="font-editorial text-xl">小品朱泥，凝縮焙火韻味</h3>
+          <p class="text-xs text-stone leading-relaxed">高收縮率原礦朱泥聚熱極強，將高山烏龍與單叢的厚實香氣推至高峰。</p>
+        </article>
+
+        <article class="md:w-[440px] shrink-0 space-y-4">
+          <div class="aspect-[4/3] overflow-hidden bg-plaster">
+            <img src={winterImg.src} srcset={winterImg.srcSet} sizes="440px" alt="冬・山霧老岩泥側把壺" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-xs tracking-[0.2em] text-stoneLight">冬・圍爐煮老茶</div>
+          <h3 class="font-editorial text-xl">岩礦氣孔，柔化陳年茶湯</h3>
+          <p class="text-xs text-stone leading-relaxed">三次還原燒成老岩泥，溫潤包覆熟普與老烏龍的歲月醇厚。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
