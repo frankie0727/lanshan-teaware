@@ -802,7 +802,7 @@ function renderGuide(key, animate = false) {
           `).join('')}
         </div>
         <div class="pt-2">
-          <a href="collection.html?cat=${encodeURIComponent(data.filterCat)}" class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
+          <a href="${ROOT_PREFIX}collection.html?cat=${encodeURIComponent(data.filterCat)}" class="arch-link text-xs tracking-[0.18em] text-ink hover:text-celadon py-1">
             查看對應器型選品
           </a>
         </div>
@@ -816,34 +816,29 @@ function renderGuide(key, animate = false) {
 }
 
 // ==========================================
-// GitHub API Direct Admin & Dynamic Catalog
+// Dynamic Catalog & Media Path Normalization
 // ==========================================
-const adminState = { editingId: null, pendingImageBase64: null, pendingDeleteId: null };
+const BASE_PATH = ((typeof window !== 'undefined' && window.__LANSHAN_DATA__ && window.__LANSHAN_DATA__.base) || '').replace(/\/+$/, '');
+const ROOT_PREFIX = BASE_PATH ? `${BASE_PATH}/` : (location.pathname.includes('/articles/') ? '../' : '');
 
-function utf8ToBase64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
+if (typeof window !== 'undefined' && window.__LANSHAN_DATA__) {
+  if (Array.isArray(window.__LANSHAN_DATA__.products) && window.__LANSHAN_DATA__.products.length) {
+    PRODUCTS = window.__LANSHAN_DATA__.products;
+  }
 }
-
-function base64ToUtf8(b64) {
-  const bin = atob(b64.replace(/\n/g, ''));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-
-const ROOT_PREFIX = location.pathname.includes('/articles/') ? '../' : '';
 
 function normalizeMediaPath(src) {
   if (!src || typeof src !== 'string') return '';
+  if (/^(https?:|data:|\/_astro\/)/i.test(src)) return src;
+  if (BASE_PATH && src.startsWith(`${BASE_PATH}/`)) return src;
   if (src.startsWith('/images/')) return ROOT_PREFIX + src.slice(1);
-  if (ROOT_PREFIX && src.startsWith('./images/')) return ROOT_PREFIX + src.slice(2);
+  if (src.startsWith('./images/')) return ROOT_PREFIX + src.slice(2);
+  if (src.startsWith('images/')) return ROOT_PREFIX + src;
   return src;
 }
 
 async function loadRemoteCatalog() {
+  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && Array.isArray(window.__LANSHAN_DATA__.products)) return;
   if (location.protocol === 'file:') return;
   try {
     const res = await fetch(ROOT_PREFIX + 'products.json?t=' + Date.now(), { cache: 'no-store' });
@@ -860,265 +855,6 @@ async function loadRemoteCatalog() {
       renderCart();
     }
   } catch (e) {}
-}
-
-function loadAdminConfig() {
-  try {
-    const repo = localStorage.getItem('lanshan_gh_repo');
-    const branch = localStorage.getItem('lanshan_gh_branch');
-    const token = localStorage.getItem('lanshan_gh_token');
-    if (repo) document.getElementById('ghRepoInput').value = repo;
-    if (branch) document.getElementById('ghBranchInput').value = branch;
-    if (token) document.getElementById('ghTokenInput').value = token;
-  } catch (e) {}
-}
-
-function saveAdminConfig() {
-  try {
-    const repo = document.getElementById('ghRepoInput').value.trim();
-    const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
-    const token = document.getElementById('ghTokenInput').value.trim();
-    const remember = document.getElementById('ghRememberToken').checked;
-    localStorage.setItem('lanshan_gh_repo', repo);
-    localStorage.setItem('lanshan_gh_branch', branch);
-    if (remember && token) localStorage.setItem('lanshan_gh_token', token);
-    else localStorage.removeItem('lanshan_gh_token');
-  } catch (e) {}
-}
-
-function openAdminModal() {
-  state.lastOpener = document.activeElement;
-  loadAdminConfig();
-  renderAdminProductList();
-  resetAdminForm();
-  pauseSmoothScroll();
-  document.getElementById('adminModal').classList.remove('hidden');
-  document.getElementById('closeAdminModalBtn').focus();
-}
-
-function closeAdminModal() {
-  document.getElementById('adminModal').classList.add('hidden');
-  resumeSmoothScroll();
-  if (location.hash === '#admin' && history.replaceState) {
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-  if (state.lastOpener && typeof state.lastOpener.focus === 'function') state.lastOpener.focus();
-}
-
-function renderAdminProductList() {
-  const listEl = document.getElementById('adminProductList');
-  if (!listEl) return;
-  document.getElementById('adminProdCount').textContent = PRODUCTS.length;
-  listEl.innerHTML = PRODUCTS.map(p => {
-    const isConfirmDel = adminState.pendingDeleteId === p.id;
-    return `
-      <div class="flex items-center gap-3 p-3 border border-hairline bg-plaster">
-        <img src="${p.img}" alt="${p.name}" class="w-12 h-12 object-cover bg-plasterDeep shrink-0" />
-        <div class="flex-1 min-w-0">
-          <div class="font-editorial text-sm text-ink truncate">${p.name}</div>
-          <div class="text-[11px] text-stoneLight tabular-nums">${p.category} · ${formatCurrency(p.price)} · ${p.status === 'inquiry' ? '預約孤品' : '現貨'}</div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0 text-xs">
-          <button type="button" onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1.5 border border-hairline hover:border-ink text-ink cursor-pointer">編輯</button>
-          <button type="button" onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 border ${isConfirmDel ? 'border-clay bg-clay text-plaster' : 'border-hairline text-clay hover:border-clay'} cursor-pointer">
-            ${isConfirmDel ? '確認刪除' : '刪除'}
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function resetAdminForm() {
-  adminState.editingId = null;
-  adminState.pendingImageBase64 = null;
-  adminState.pendingDeleteId = null;
-  document.getElementById('adminProductForm').reset();
-  document.getElementById('adminFormTitle').textContent = '03 / 新增上架商品';
-  document.getElementById('adminEditingIdBadge').textContent = '';
-  const prev = document.getElementById('admImgPreview');
-  prev.src = '';
-  prev.classList.add('hidden');
-  document.querySelectorAll('input[name="admScenario"]').forEach(cb => cb.checked = false);
-}
-
-function editAdminProduct(id) {
-  const p = PRODUCTS.find(x => x.id === id);
-  if (!p) return;
-  adminState.editingId = id;
-  adminState.pendingImageBase64 = null;
-  adminState.pendingDeleteId = null;
-  document.getElementById('adminFormTitle').textContent = '03 / 編輯商品資料';
-  document.getElementById('adminEditingIdBadge').textContent = `ID: ${p.id}`;
-  document.getElementById('admName').value = p.name || '';
-  document.getElementById('admSubtitle').value = p.subtitle || '';
-  document.getElementById('admCategory').value = p.category || '蓋碗';
-  document.getElementById('admMaterial').value = p.material || '';
-  document.getElementById('admArtisan').value = p.artisan || '';
-  document.getElementById('admCraft').value = p.craft || '';
-  document.getElementById('admPrice').value = p.price || 0;
-  document.getElementById('admMl').value = p.ml ?? 0;
-  document.getElementById('admStatus').value = p.status || 'in_stock';
-  document.getElementById('admDose').value = p.brewSpecs?.dose || '';
-  document.getElementById('admTemp').value = p.brewSpecs?.temp || '';
-  document.getElementById('admTime').value = p.brewSpecs?.time || '';
-  document.getElementById('admPairing').value = p.teaPairing || '';
-  document.getElementById('admDesc').value = p.desc || '';
-  document.getElementById('admTeaCard').value = p.teaCard || '';
-  document.getElementById('admImgUrl').value = p.img && !p.img.startsWith('data:') ? p.img : '';
-  const prev = document.getElementById('admImgPreview');
-  if (p.img) { prev.src = p.img; prev.classList.remove('hidden'); }
-  else prev.classList.add('hidden');
-  document.querySelectorAll('input[name="admScenario"]').forEach(cb => {
-    cb.checked = Array.isArray(p.scenarios) && p.scenarios.includes(cb.value);
-  });
-}
-
-function deleteAdminProduct(id) {
-  if (adminState.pendingDeleteId !== id) {
-    adminState.pendingDeleteId = id;
-    renderAdminProductList();
-    showToast('再點擊一次「確認刪除」即可移除，記得按發佈同步至 GitHub');
-    return;
-  }
-  PRODUCTS = PRODUCTS.filter(p => p.id !== id);
-  adminState.pendingDeleteId = null;
-  if (adminState.editingId === id) resetAdminForm();
-  renderAdminProductList();
-  renderProducts();
-  showToast('已從清單移除（請點擊「一鍵發佈至 GitHub」生效）');
-}
-
-async function compressImageFile(file, maxW = 1000) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        let w = img.width, h = img.height;
-        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.85));
-      };
-      img.onerror = reject;
-      img.src = ev.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function ghRequest(path, token, options = {}) {
-  const res = await fetch(`https://api.github.com${path}`, {
-    ...options,
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-      ...(options.headers || {})
-    }
-  });
-  if (!res.ok) {
-    const errBody = await res.json().catch(() => ({}));
-    throw new Error(errBody.message || `GitHub API 錯誤 (${res.status})`);
-  }
-  return res.json();
-}
-
-async function testGitHubAndSync() {
-  const repo = document.getElementById('ghRepoInput').value.trim();
-  const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
-  const token = document.getElementById('ghTokenInput').value.trim();
-  const badge = document.getElementById('ghConnStatus');
-  if (!repo || !token) {
-    badge.textContent = '請填寫倉庫路徑與 Token';
-    badge.className = 'text-xs px-3 py-1 bg-plaster border border-clay text-clay';
-    return;
-  }
-  saveAdminConfig();
-  badge.textContent = '連線驗證中...';
-  try {
-    const info = await ghRequest(`/repos/${repo}`, token);
-    badge.textContent = `已連線：${info.full_name}`;
-    badge.className = 'text-xs px-3 py-1 bg-celadon text-plaster';
-    try {
-      const file = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
-      const parsed = JSON.parse(base64ToUtf8(file.content));
-      const remoteList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
-      if (remoteList.length > 0) {
-        PRODUCTS = remoteList;
-        renderAdminProductList();
-        renderProducts();
-        showToast('連線成功，已同步線上最新商品清單');
-        return;
-      }
-    } catch (e) {}
-    showToast('GitHub 倉庫連線成功');
-  } catch (err) {
-    badge.textContent = `連線失敗：${err.message}`;
-    badge.className = 'text-xs px-3 py-1 bg-plaster border border-clay text-clay';
-  }
-}
-
-async function publishCatalogToGitHub() {
-  const repo = document.getElementById('ghRepoInput').value.trim();
-  const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
-  const token = document.getElementById('ghTokenInput').value.trim();
-  const btn = document.getElementById('ghPublishBtn');
-  if (!repo || !token) { showToast('請先於上方填寫 GitHub 倉庫路徑與 Token'); return; }
-  saveAdminConfig();
-  btn.disabled = true;
-  btn.textContent = '正在上傳圖片與商品資料至 GitHub...';
-  try {
-    for (let i = 0; i < PRODUCTS.length; i++) {
-      const p = PRODUCTS[i];
-      if (p.img && p.img.startsWith('data:image/')) {
-        const rawB64 = p.img.split(',')[1];
-        const imgPath = `images/${p.id}.jpg`;
-        let existingSha = undefined;
-        try {
-          const ex = await ghRequest(`/repos/${repo}/contents/${imgPath}?ref=${encodeURIComponent(branch)}`, token);
-          existingSha = ex.sha;
-        } catch (e) {}
-        await ghRequest(`/repos/${repo}/contents/${imgPath}`, token, {
-          method: 'PUT',
-          body: JSON.stringify({
-            message: `chore: upload product image ${p.id}`,
-            content: rawB64,
-            branch,
-            ...(existingSha ? { sha: existingSha } : {})
-          })
-        });
-        p.img = `./${imgPath}`;
-      }
-    }
-    let jsonSha = undefined;
-    try {
-      const exJson = await ghRequest(`/repos/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, token);
-      jsonSha = exJson.sha;
-    } catch (e) {}
-    await ghRequest(`/repos/${repo}/contents/products.json`, token, {
-      method: 'PUT',
-      body: JSON.stringify({
-        message: 'chore: update products catalog via lanshan admin',
-        content: utf8ToBase64(JSON.stringify({ items: PRODUCTS }, null, 2)),
-        branch,
-        ...(jsonSha ? { sha: jsonSha } : {})
-      })
-    });
-    renderAdminProductList();
-    renderProducts();
-    document.getElementById('ghConnStatus').textContent = '已發佈同步至 GitHub';
-    document.getElementById('ghConnStatus').className = 'text-xs px-3 py-1 bg-celadon text-plaster';
-    showToast('發佈成功！GitHub Pages 約 1–2 分鐘後更新生效');
-  } catch (err) {
-    showToast('發佈失敗：' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '一鍵發佈至 GitHub 線上版';
-  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1163,17 +899,6 @@ document.addEventListener('DOMContentLoaded', () => {
   observeScrollAnimations();
   loadRemoteCatalog();
   loadRemoteCategories();
-
-  if (location.hash === '#admin') openAdminModal();
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#admin') openAdminModal();
-  });
-  document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-      e.preventDefault();
-      openAdminModal();
-    }
-  });
 
   document.querySelectorAll('.cat-pill').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1234,7 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const q = searchInput.value.trim();
       if (document.body.dataset.page !== 'collection') {
-        location.href = 'collection.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+        location.href = `${ROOT_PREFIX}collection.html` + (q ? '?q=' + encodeURIComponent(q) : '');
       }
     });
   }
@@ -1255,7 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const triggerWishlistFilter = () => {
     if (document.body.dataset.page !== 'collection') {
-      location.href = 'collection.html?wishlist=1';
+      location.href = `${ROOT_PREFIX}collection.html?wishlist=1`;
       return;
     }
     state.wishlistOnly = !state.wishlistOnly;
@@ -1334,83 +1059,9 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`感謝 ${name}，已收到您的預約洽詢`);
   });
 
-  document.getElementById('adminModal')?.addEventListener('click', e => {
-    if (e.target.id === 'adminModal') closeAdminModal();
-  });
-  document.getElementById('ghTestConnBtn')?.addEventListener('click', testGitHubAndSync);
-  document.getElementById('ghClearConfigBtn')?.addEventListener('click', () => {
-    try {
-      localStorage.removeItem('lanshan_gh_token');
-      localStorage.removeItem('lanshan_gh_repo');
-      localStorage.removeItem('lanshan_gh_branch');
-    } catch (e) {}
-    document.getElementById('ghTokenInput').value = '';
-    document.getElementById('ghConnStatus').textContent = '已清除本機憑證';
-    showToast('已清除本機儲存的 GitHub 設定');
-  });
-  document.getElementById('adminNewProdBtn')?.addEventListener('click', resetAdminForm);
-  document.getElementById('admImgFile')?.addEventListener('change', async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const dataUrl = await compressImageFile(file, 1000);
-      adminState.pendingImageBase64 = dataUrl;
-      const prev = document.getElementById('admImgPreview');
-      prev.src = dataUrl;
-      prev.classList.remove('hidden');
-      showToast('圖片已壓縮就緒');
-    } catch (err) {
-      showToast('圖片讀取失敗');
-    }
-  });
-  document.getElementById('adminProductForm')?.addEventListener('submit', e => {
-    e.preventDefault();
-    const name = document.getElementById('admName').value.trim();
-    const existing = adminState.editingId ? PRODUCTS.find(x => x.id === adminState.editingId) : null;
-    const urlInput = document.getElementById('admImgUrl').value.trim();
-    const imgVal = adminState.pendingImageBase64 || urlInput || (existing ? existing.img : '');
-    if (!imgVal) { showToast('請上傳商品圖片或填寫圖片網址'); return; }
-    const scenarios = Array.from(document.querySelectorAll('input[name="admScenario"]:checked')).map(cb => cb.value);
-    const item = {
-      id: existing ? existing.id : 'p' + Date.now().toString(36),
-      name,
-      subtitle: document.getElementById('admSubtitle').value.trim() || '嵐山選品・當代茶器',
-      category: document.getElementById('admCategory').value,
-      material: document.getElementById('admMaterial').value.trim(),
-      craft: document.getElementById('admCraft').value.trim() || '手工製作',
-      artisan: document.getElementById('admArtisan').value.trim() || '嵐山選品',
-      ml: Number(document.getElementById('admMl').value) || 0,
-      price: Number(document.getElementById('admPrice').value) || 0,
-      status: document.getElementById('admStatus').value,
-      scenarios: scenarios.length ? scenarios : ['beginner'],
-      img: imgVal,
-      teaPairing: document.getElementById('admPairing').value.trim() || '全茶類適用',
-      brewSpecs: {
-        dose: document.getElementById('admDose').value.trim() || '5g',
-        temp: document.getElementById('admTemp').value.trim() || '92°C',
-        time: document.getElementById('admTime').value.trim() || '45 秒'
-      },
-      teaCard: document.getElementById('admTeaCard').value.trim() || '隨器附贈專屬沖泡茶卡。',
-      desc: document.getElementById('admDesc').value.trim() || '經試水斷水檢驗之當代茶席器物。'
-    };
-    if (existing) {
-      const idx = PRODUCTS.findIndex(x => x.id === existing.id);
-      PRODUCTS[idx] = item;
-      showToast(`已更新「${item.name}」（請點擊發佈同步至 GitHub）`);
-    } else {
-      PRODUCTS.unshift(item);
-      showToast(`已暫存新商品「${item.name}」（請點擊發佈同步至 GitHub）`);
-    }
-    renderAdminProductList();
-    renderProducts();
-    resetAdminForm();
-  });
-  document.getElementById('ghPublishBtn')?.addEventListener('click', publishCatalogToGitHub);
-
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!document.getElementById('imageLightbox')?.classList.contains('hidden')) closeImageLightbox();
-    else if (!document.getElementById('adminModal')?.classList.contains('hidden')) closeAdminModal();
     else if (!document.getElementById('productModal')?.classList.contains('hidden')) closeProductModal();
     else if (!document.getElementById('inquiryModal')?.classList.contains('hidden')) closeInquiryModal();
     else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();
@@ -1553,6 +1204,18 @@ const CATEGORY_CONFIG = {
   ]
 };
 
+if (typeof window !== 'undefined' && window.__LANSHAN_DATA__) {
+  if (Array.isArray(window.__LANSHAN_DATA__.articles) && window.__LANSHAN_DATA__.articles.length) {
+    ARTICLES = window.__LANSHAN_DATA__.articles;
+  }
+  if (window.__LANSHAN_DATA__.categories) {
+    const dc = window.__LANSHAN_DATA__.categories;
+    if (Array.isArray(dc.productCategories) && dc.productCategories.length) CATEGORY_CONFIG.productCategories = dc.productCategories;
+    if (Array.isArray(dc.articleCategories) && dc.articleCategories.length) CATEGORY_CONFIG.articleCategories = dc.articleCategories;
+    if (Array.isArray(dc.articleSubCategories)) CATEGORY_CONFIG.articleSubCategories = dc.articleSubCategories;
+  }
+}
+
 function renderProductCategoryTabs() {
   const wrap = document.getElementById('productCategoryTabs');
   const list = CATEGORY_CONFIG.productCategories || [];
@@ -1625,6 +1288,12 @@ function renderArticleCategoryTabs() {
 }
 
 async function loadRemoteCategories() {
+  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && window.__LANSHAN_DATA__.categories) {
+    renderProductCategoryTabs();
+    renderArticleCategoryTabs();
+    renderArticleSubTabs();
+    return;
+  }
   try {
     const res = await fetch(`./categories.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) return;
@@ -1727,6 +1396,7 @@ function renderJournalNavMenus() {
 }
 
 async function loadRemoteArticles() {
+  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && Array.isArray(window.__LANSHAN_DATA__.articles)) return;
   if (location.protocol === 'file:') return;
   try {
     const res = await fetch(ROOT_PREFIX + 'articles.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1754,7 +1424,7 @@ function renderJournalPreview(a) {
   }
   activeJournalPreviewId = a.id;
   const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
-  const href = `articles/${encodeURIComponent(a.id)}.html`;
+  const href = `${ROOT_PREFIX}articles/${encodeURIComponent(a.id)}.html`;
   pane.innerHTML = `
     <a href="${href}" class="group block space-y-5 cursor-pointer">
       <div class="aspect-square bg-plasterDeep overflow-hidden">
@@ -1817,7 +1487,7 @@ function renderArticles() {
     const isActive = a.id === currentArticle.id;
     return `
       <article class="gallery-index-row ${isActive ? 'is-active' : ''}" data-art-id="${a.id}">
-        <a href="articles/${encodeURIComponent(a.id)}.html" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 cursor-pointer group">
+        <a href="${ROOT_PREFIX}articles/${encodeURIComponent(a.id)}.html" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 cursor-pointer group">
           <div class="flex items-center gap-4 sm:gap-6 min-w-0">
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="lg:hidden w-16 h-14 object-cover bg-plasterDeep shrink-0" />
             <div class="flex items-center gap-2.5 shrink-0">
@@ -1892,7 +1562,7 @@ function renderArticleDetailPage() {
     container.innerHTML = `
       <div class="py-20 text-center space-y-6 border-y border-hairline">
         <p class="font-editorial text-2xl text-ink">未尋得此篇文章</p>
-        <a href="journal.html" class="arch-link text-xs tracking-[0.2em] text-celadon py-2">返回茶席誌</a>
+        <a href="${ROOT_PREFIX}journal.html" class="arch-link text-xs tracking-[0.2em] text-celadon py-2">返回茶席誌</a>
       </div>
     `;
     return;
@@ -1901,8 +1571,8 @@ function renderArticleDetailPage() {
   document.title = `${a.title}｜茶席誌｜嵐山器室 LANSHAN ATELIER`;
   const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
   const backUrl = a.category
-    ? `journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
-    : 'journal.html';
+    ? `${ROOT_PREFIX}journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
+    : `${ROOT_PREFIX}journal.html`;
 
   const bodyHtml = Array.isArray(a.sections) && a.sections.length > 0
     ? renderEditorialSections(a.sections)

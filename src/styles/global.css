@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
@@ -370,28 +374,6 @@ header:not(.is-scrolled) {
   font-size: 11px;
   letter-spacing: 0.05em;
   pointer-events: none;
-}
-
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: vtFadeOut 0.35s var(--ease-arch) both;
-}
-
-::view-transition-new(root) {
-  animation: vtFadeIn 0.45s var(--ease-arch) both;
-}
-
-@keyframes vtFadeOut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-6px); }
-}
-
-@keyframes vtFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,6 @@
-try {
-  if (localStorage.getItem('lanshan_theme') === 'dark') {
-    document.documentElement.classList.add('theme-dark');
-  }
-} catch (e) {}
-
-tailwind.config = {
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
       colors: {

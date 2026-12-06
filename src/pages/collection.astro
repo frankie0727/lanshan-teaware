@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllProducts, getCategoryConfig } from '../lib/content';
+
+const products = await getAllProducts();
+const categories = getCategoryConfig().productCategories || [];
+
+const formatCurrency = (n: number) => `NT$ ${Number(n || 0).toLocaleString('zh-TW')}`;
+---
+<BaseLayout
+  title="器物選集｜嵐山器室 LANSHAN ATELIER"
+  description="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗，為當代居住空間設計而生。"
+  page="collection"
+  ogType="website"
+  ogTitle="器物選集｜嵐山器室 LANSHAN ATELIER"
+  ogDescription="嚴選景德鎮青瓷、宜興原礦朱泥與台灣老岩泥手作茶器。每一件器物皆經試水斷水檢驗。"
+  ogImage="images/p1.jpg"
+>
+  <section id="collection" class="max-w-[1400px] mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
+    <div class="pb-8 mb-6 border-b border-hairline flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal-fade">
+      <div>
+        <div class="text-xs tracking-[0.22em] text-stoneLight">貳・器物選集</div>
+        <h1 class="font-editorial text-3xl sm:text-5xl font-normal mt-3 text-ink">器物選集</h1>
+        <p class="font-editorial text-xs sm:text-sm tracking-[0.18em] text-stone mt-3">每一件器物，皆經試水斷水與手溫檢驗</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.16em]">
+        <div id="productCategoryTabs" class="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <button type="button" data-cat="all" class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">全部器物</button>
+          {categories.map((c: any) => (
+            <button type="button" data-cat={c.name} class="cat-pill py-2 transition-colors cursor-pointer min-h-[44px]">{c.label || c.name}</button>
+          ))}
+        </div>
+        <span class="text-hairline hidden sm:inline">|</span>
+        <select id="sortSelect" aria-label="排序方式" class="bg-transparent border-b border-ink/25 py-2 pr-4 text-xs text-stone focus:outline-none focus:border-ink cursor-pointer min-h-[44px]">
+          <option value="featured">策展排序</option>
+          <option value="price-asc">價格：由低到高</option>
+          <option value="price-desc">價格：由高到低</option>
+          <option value="ml-asc">容量：由小到大</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-start justify-between gap-4 mb-12 text-xs text-stone reveal-fade">
+      <details class="group flex-1">
+        <summary class="list-none inline-flex items-center gap-2.5 tracking-[0.18em] text-stone hover:text-ink cursor-pointer py-2 min-h-[44px] select-none">
+          <span>依空間情境篩選</span>
+          <span class="text-[10px] opacity-60 transition-transform duration-300 group-open:rotate-180" aria-hidden="true">▾</span>
+        </summary>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+          <button type="button" data-scenario="beginner" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">01 輕鬆入門</button>
+          <button type="button" data-scenario="gongfu" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">02 工夫茶席</button>
+          <button type="button" data-scenario="solo" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">03 獨樂書桌</button>
+          <button type="button" data-scenario="gift" class="scenario-btn hover:text-ink transition-colors cursor-pointer py-2 min-h-[44px]">04 節氣贈禮</button>
+        </div>
+      </details>
+      <span id="resultCountLabel" class="py-2 text-stoneLight tabular-nums shrink-0">共 {products.length} 件</span>
+    </div>
+
+    <div id="activeScenarioBanner" class="hidden mb-10 border-l-2 border-celadon pl-4 py-1.5 flex items-center justify-between gap-4 text-xs">
+      <div>
+        <span id="activeScenarioTitle" class="font-medium text-ink"></span>
+        <span id="activeScenarioDesc" class="text-stone ml-2"></span>
+      </div>
+      <button id="resetAllFiltersBtn" type="button" class="underline underline-offset-4 text-celadon hover:text-ink cursor-pointer py-1 shrink-0">顯示全部</button>
+    </div>
+
+    <div id="productGrid" class="collection-lookbook-grid">
+      {products.map((p) => {
+        const mlBadge = p.ml > 0 ? `${p.ml}ml` : '28×16cm';
+        const isInquiry = p.status === 'inquiry';
+        return (
+          <article class="group">
+            <div class="reveal-curtain relative aspect-square bg-plasterDeep overflow-hidden">
+              <button type="button" onclick={`openProductModal('${p.id}')`} class="w-full h-full block cursor-pointer text-left" aria-label={`鑑賞 ${p.name}`}>
+                <img src={p.img} srcset={p.imgSrcSet} sizes="(min-width: 960px) 30vw, (min-width: 640px) 45vw, 92vw" alt={p.name} loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-1000" />
+                {p.img2 && (
+                  <img src={p.img2} srcset={p.img2SrcSet} sizes="(min-width: 960px) 30vw, (min-width: 640px) 45vw, 92vw" alt={`${p.name} 茶湯情境`} loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                )}
+                <span class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 bg-obsidian/70 backdrop-blur-sm text-plaster text-[11px] font-editorial tracking-[0.22em] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">賞器</span>
+              </button>
+              <button type="button" onclick={`toggleWishlist('${p.id}')`} aria-label={`收藏 ${p.name}`} aria-pressed="false" class="absolute top-3 right-3 w-10 h-10 flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300 cursor-pointer drop-shadow-[0_1px_6px_rgba(24,24,22,0.45)]">
+                <svg class="w-4 h-4 text-plaster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10.2-7.5 10.2z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="pt-3.5 space-y-1.5 border-b border-hairline pb-4">
+              <div class="text-xs tracking-[0.12em] text-stoneLight tabular-nums truncate">{p.material}・{mlBadge}・{p.artisan}</div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-editorial text-lg font-normal text-ink truncate">
+                  <button type="button" onclick={`openProductModal('${p.id}')`} class="text-left hover:text-celadon transition-colors cursor-pointer">{p.name}</button>
+                </h3>
+                <div class="flex items-baseline gap-3 shrink-0">
+                  <span class="font-cormorant text-base text-ink tabular-nums">{formatCurrency(p.price)}</span>
+                  {isInquiry ? (
+                    <button type="button" onclick={`openInquiryModal('${p.name}（${mlBadge}）')`} class="arch-link text-xs tracking-[0.14em] text-clay cursor-pointer py-1">預約賞器</button>
+                  ) : (
+                    <button type="button" onclick={`addToCart('${p.id}')`} class="arch-link text-xs tracking-[0.14em] text-ink hover:text-celadon cursor-pointer py-1">收入茶袋</button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="emptyShopState" class="hidden py-24 text-center border-y border-hairline">
+      <p class="font-editorial text-xl text-ink">未尋得符合條件之器物</p>
+      <button id="emptyResetBtn" type="button" class="mt-6 arch-link text-xs tracking-[0.2em] text-celadon cursor-pointer py-2">重設篩選條件</button>
+    </div>
+  </section>
+
+  <nav id="floatingFilterPill" aria-label="快速篩選器物" class="is-hidden fixed bottom-6 left-1/2 z-30 max-w-[92vw] overflow-x-auto bg-plaster/85 backdrop-blur-md border border-hairline shadow-lg px-3 py-1.5 flex items-center gap-1 text-xs tracking-[0.14em] whitespace-nowrap">
+    <button type="button" data-float-cat="all" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">全部</button>
+    <button type="button" data-float-cat="蓋碗" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">蓋碗</button>
+    <button type="button" data-float-cat="茶壺" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">茶壺</button>
+    <button type="button" data-float-cat="杯皿" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">杯皿</button>
+    <button type="button" data-float-cat="茶盤" class="float-cat-btn px-3 py-2 cursor-pointer transition-colors">茶盤</button>
+    <span class="text-hairline px-1">|</span>
+    <button type="button" id="floatTopBtn" class="px-3 py-2 text-celadon hover:text-ink cursor-pointer transition-colors">情境</button>
+  </nav>
+</BaseLayout>
