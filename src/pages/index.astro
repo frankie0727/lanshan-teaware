@@ -56,14 +56,16 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
   </div>
 
   <!-- 首圖：暗色潮州工夫茶席 × 書法 PNG × 電影拉遠鏡頭 × 晨光微塵 -->
-  <section id="hero" class="always-dark-section relative h-[88svh] min-h-[580px] md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(216,199,168,0.24)_0%,rgba(24,23,20,0.96)_80%,#0c0c0a_100%)] text-plaster">
+  <section id="hero" class="always-dark-section relative h-[88svh] min-h-[580px] md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-[#EAE3D5] text-plaster">
     <h1 class="sr-only">以器造境，在留白處安頓一席茶湯 — 嵐山器室</h1>
-    <img id="heroZoomImg" src={heroBg.src} srcset={heroBg.srcSet} sizes="100vw" alt="潮州工夫茶席炭爐白泥壺與三盞品茗杯" fetchpriority="high" decoding="async" class="ink-brush-edge scroll-grade absolute inset-0 w-full h-full object-cover object-[28%_center] md:object-center brightness-[0.86] will-change-transform" />
+    <div class="ink-brush-hero absolute inset-0 overflow-hidden">
+      <img id="heroZoomImg" src={heroBg.src} srcset={heroBg.srcSet} sizes="100vw" alt="潮州工夫茶席炭爐白泥壺與三盞品茗杯" fetchpriority="high" decoding="async" class="scroll-grade absolute inset-0 w-full h-full object-cover object-[28%_center] md:object-center brightness-[0.86] will-change-transform" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-obsidian/70"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/80 via-obsidian/25 to-transparent"></div>
+    </div>
     <canvas id="heroDustCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-75"></canvas>
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-obsidian"></div>
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/80 via-obsidian/25 to-transparent"></div>
 
-    <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-24 pb-10 md:pt-28 md:pb-14 flex flex-col justify-between">
+    <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-24 pb-16 md:pt-28 md:pb-20 flex flex-col justify-between">
       <div class="flex items-center justify-end pr-2 md:pr-10 my-auto">
         <div class="flex items-start gap-5 sm:gap-9">
           <p class="vertical-jp font-kai text-xs sm:text-sm tracking-[0.38em] text-plaster/75 leading-[2.3] pt-8">
@@ -86,13 +88,15 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
   </section>
 
   <!-- 長卷容器：暗色四境（書法 PNG × 拉遠鏡頭 × 動態特效） -->
-  <div id="scrollPainting" class="relative bg-obsidian text-plaster">
+  <div id="scrollPainting" class="relative bg-[#EAE3D5] text-plaster">
 
     <!-- 一境・喝茶前｜暗灰石板槌目錫托 × 書法 PNG × 拉遠鏡頭 × 飄移薄霧 -->
-    <section id="secBefore" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(216,199,168,0.24)_0%,rgba(24,23,20,0.96)_80%,#0c0c0a_100%)] text-plaster">
-      <img src={beforeBg.src} srcset={beforeBg.srcSet} sizes="100vw" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-brush-edge ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.86] will-change-transform" />
+    <section id="secBefore" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#EAE3D5] text-plaster">
+      <div class="ink-brush-edge absolute inset-0 overflow-hidden">
+        <img src={beforeBg.src} srcset={beforeBg.srcSet} sizes="100vw" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.86] will-change-transform" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/60 via-transparent to-obsidian/20"></div>
+      </div>
       <div aria-hidden="true" class="mist-layer pointer-events-none absolute -inset-x-12 top-[15%] h-[45%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(244,241,234,0.22),transparent_68%)] blur-xl"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/60 via-transparent to-obsidian/20"></div>
 
       <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex justify-end items-start">
         <div class="flex items-start gap-5 sm:gap-9 pt-2">
@@ -108,8 +112,10 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
     </section>
 
     <!-- 二境・喝茶中｜紫砂注湯入三盞 × 書法 PNG × 拉遠鏡頭 × 嫋嫋茶煙 -->
-    <section id="teaSmokeSection" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(216,199,168,0.24)_0%,rgba(24,23,20,0.96)_80%,#0c0c0a_100%)] text-plaster">
-      <img id="teaSmokeBg" src={duringBg.src} srcset={duringBg.srcSet} sizes="100vw" alt="紫砂壺注湯入三盞白瓷杯與嫋嫋茶煙" loading="lazy" decoding="async" class="ink-brush-edge ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.88] will-change-transform" />
+    <section id="teaSmokeSection" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#EAE3D5] text-plaster">
+      <div class="ink-brush-edge absolute inset-0 overflow-hidden">
+        <img id="teaSmokeBg" src={duringBg.src} srcset={duringBg.srcSet} sizes="100vw" alt="紫砂壺注湯入三盞白瓷杯與嫋嫋茶煙" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.88] will-change-transform" />
+      </div>
       <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-95"></canvas>
 
       <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-14 pb-24 md:pt-20 md:pb-32 flex justify-end items-start">
@@ -126,10 +132,12 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
     </section>
 
     <!-- 三境・喝茶後｜暮色山嵐木欄空盞 × 反白書法 PNG × 拉遠鏡頭 × 雲海飄移 -->
-    <section id="secAfter" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(216,199,168,0.24)_0%,rgba(24,23,20,0.96)_80%,#0c0c0a_100%)] text-plaster">
-      <img src={afterBg.src} srcset={afterBg.srcSet} sizes="100vw" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-brush-edge ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.72] contrast-[1.04] will-change-transform" />
+    <section id="secAfter" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#EAE3D5] text-plaster">
+      <div class="ink-brush-edge absolute inset-0 overflow-hidden">
+        <img src={afterBg.src} srcset={afterBg.srcSet} sizes="100vw" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.76] contrast-[1.04] will-change-transform" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b1c1a]/55 via-[#1b1c1a]/20 to-transparent"></div>
+      </div>
       <div aria-hidden="true" class="cloud-layer pointer-events-none absolute -inset-x-16 bottom-[16%] h-[42%] bg-[radial-gradient(ellipse_at_45%_55%,rgba(244,241,234,0.22),transparent_68%)] blur-2xl"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b1c1a]/55 via-[#1b1c1a]/20 to-transparent"></div>
 
       <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-16 md:py-28 flex flex-col justify-between items-start gap-8">
         <div class="max-w-xl space-y-5 md:pt-4">
