@@ -5,7 +5,7 @@ import { getHomePageContent } from '../lib/content';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const home = getHomePageContent();
-const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
+const scrollArtSrc = `${base}/images/ink_scroll_bg.jpg`;
 ---
 <BaseLayout
   title={home.seoTitle}
@@ -31,15 +31,13 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
     </div>
   </div>
 
-  <!-- 使用者專屬宣紙水墨長卷 × 樹枝搖曳 × 花朵飄瓣 × 嫋嫋茶煙動畫 -->
+  <!-- 使用者專屬宣紙水墨長卷（滿版全寬） × 樹枝搖曳 × 花朵飄瓣 × 嫋嫋茶煙動畫 -->
   <div class="living-scroll-shell relative overflow-x-clip pt-14 md:pt-20">
-    <div class="living-scroll-frame relative max-w-[1040px] mx-auto">
+    <div class="relative w-full">
       <div id="livingScrollStage" class="relative w-full overflow-hidden select-none">
-        <!-- 主底圖：保留原圖自然比例（不裁切），確保動畫座標 100% 精準對齊 -->
+        <!-- 主底圖：滿版全寬 w-full + 保留原檔不二次壓縮 -->
         <img
-          src={scrollArt.src}
-          srcset={scrollArt.srcSet}
-          sizes="(min-width: 1040px) 1040px, 100vw"
+          src={scrollArtSrc}
           alt="嵐山器室水墨茶席長卷：松枝煮水、白花青瓷盞、注湯三杯與遠山漁舟"
           fetchpriority="high"
           decoding="async"
@@ -59,7 +57,7 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
           class="branch-sway-pine pointer-events-none absolute inset-0 z-[1]"
           style="transform-origin: 0% 8%; -webkit-mask-image: radial-gradient(ellipse 46% 11% at 22% 8.8%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 46% 11% at 22% 8.8%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%);"
         >
-          <img src={scrollArt.src} alt="" class="w-full h-full object-cover object-top" />
+          <img src={scrollArtSrc} alt="" class="w-full h-full object-cover object-top" />
         </div>
 
         <!-- 動態圖層 2：中左白梅／茶花枝隨風搖曳（x: 0-45.5%, y: 29.5-45.5%） -->
@@ -68,7 +66,7 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
           class="branch-sway-blossom pointer-events-none absolute inset-0 z-[1]"
           style="transform-origin: 0% 39%; -webkit-mask-image: radial-gradient(ellipse 42% 15% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%); mask-image: radial-gradient(ellipse 42% 15% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%);"
         >
-          <img src={scrollArt.src} alt="" class="w-full h-full object-cover object-top" />
+          <img src={scrollArtSrc} alt="" class="w-full h-full object-cover object-top" />
         </div>
 
         <!-- 動態圖層 3：右側松枝微風擺動（x: 74-100%, y: 50-62%） -->
@@ -77,7 +75,7 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
           class="branch-sway-pine pointer-events-none absolute inset-0 z-[1]"
           style="transform-origin: 100% 56%; animation-delay: -2.4s; -webkit-mask-image: radial-gradient(ellipse 24% 10% at 88% 55%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 24% 10% at 88% 55%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0) 76%);"
         >
-          <img src={scrollArt.src} alt="" class="w-full h-full object-cover object-top" />
+          <img src={scrollArtSrc} alt="" class="w-full h-full object-cover object-top" />
         </div>
 
         <!-- 動態圖層 4：山嵐薄霧漂移 -->
