@@ -44,27 +44,20 @@ const scrollArtSrc = `${base}/images/ink_scroll_bg.jpg`;
           class="w-full h-auto block"
         />
 
-        <!-- 頂端宣紙柔霧遮罩（覆蓋原圖頂部文字條，使真實網站導覽列乾淨銜接） -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 top-0 h-[5.5%] z-[2]"
-          style="background: linear-gradient(to bottom, #EDE6D8 0%, #EDE6D8 72%, rgba(237,230,216,0) 100%);"
-        ></div>
-
-        <!-- 動態圖層 1：左上角松枝隨風輕拂（x: 0-50%, y: 3.5-14%） -->
+        <!-- 動態圖層 1：左上角松枝隨風輕拂（x: 0-49%, y: 4-15%） -->
         <div
           aria-hidden="true"
           class="branch-sway-pine pointer-events-none absolute inset-0 z-[1]"
-          style="transform-origin: 0% 8%; -webkit-mask-image: radial-gradient(ellipse 46% 11% at 22% 8.8%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 46% 11% at 22% 8.8%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%);"
+          style="transform-origin: 0% 14%; -webkit-mask-image: radial-gradient(ellipse 46% 11% at 22% 9.5%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 46% 11% at 22% 9.5%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%);"
         >
           <img src={scrollArtSrc} alt="" class="w-full h-full object-cover object-top" />
         </div>
 
-        <!-- 動態圖層 2：中左白梅／茶花枝隨風搖曳（x: 0-45.5%, y: 29.5-45.5%） -->
+        <!-- 動態圖層 2：中左白梅／茶花枝隨風搖曳（x: 0-44.5%, y: 30-44.5%） -->
         <div
           aria-hidden="true"
           class="branch-sway-blossom pointer-events-none absolute inset-0 z-[1]"
-          style="transform-origin: 0% 39%; -webkit-mask-image: radial-gradient(ellipse 42% 15% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%); mask-image: radial-gradient(ellipse 42% 15% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%);"
+          style="transform-origin: 0% 38.5%; -webkit-mask-image: radial-gradient(ellipse 42% 14.5% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%); mask-image: radial-gradient(ellipse 42% 14.5% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%);"
         >
           <img src={scrollArtSrc} alt="" class="w-full h-full object-cover object-top" />
         </div>
@@ -150,14 +143,14 @@ const scrollArtSrc = `${base}/images/ink_scroll_bg.jpg`;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
 
-        // 精準對齊使用者原圖的 6 個熱氣起點
+        // 精準對齊高清重繪圖的 6 個熱氣起點
         const emitters = [
-          { x: 0.380, y: 0.232, strength: 1.35 }, // 上方茶壺壺嘴
-          { x: 0.428, y: 0.283, strength: 0.90 }, // 上方小茶杯
-          { x: 0.393, y: 0.482, strength: 0.85 }, // 中間石板茶杯
-          { x: 0.465, y: 0.780, strength: 0.95 }, // 下方左杯
-          { x: 0.582, y: 0.772, strength: 1.05 }, // 下方中杯
-          { x: 0.688, y: 0.765, strength: 0.95 }  // 下方右杯
+          { x: 0.390, y: 0.235, strength: 1.35 }, // 上方茶壺壺嘴
+          { x: 0.445, y: 0.285, strength: 0.90 }, // 上方小茶杯
+          { x: 0.390, y: 0.485, strength: 0.85 }, // 中間石板茶杯
+          { x: 0.470, y: 0.790, strength: 0.95 }, // 下方左杯
+          { x: 0.590, y: 0.785, strength: 1.05 }, // 下方中杯
+          { x: 0.695, y: 0.775, strength: 0.95 }  // 下方右杯
         ];
 
         const smokeParticles = [];
