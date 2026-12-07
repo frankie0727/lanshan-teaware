@@ -38,23 +38,108 @@ const afterBg = await resolveOptimizedImage(home.afterBg, [768, 1440]);
   <!-- 由上到下水墨長卷轉化：宣紙留白 × 羽化實景 × 直排詩詞若隱若現 -->
   <div class="ink-scroll-stage relative overflow-hidden pt-20 md:pt-24">
     <div class="relative max-w-[1180px] mx-auto px-6 md:px-12">
-      <!-- 貫穿全篇的 S 型水墨氣脈 SVG -->
-      <svg class="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 w-[min(960px,100%)] h-[calc(100%-180px)] opacity-45 z-[1]" viewBox="0 0 900 2800" preserveAspectRatio="none" aria-hidden="true">
+      <!-- 貫穿全篇的山水墨畫底景：多層遠山墨韻、水墨滲化濾鏡、漸細飛白筆勢與雲霧山嵐 -->
+      <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-full z-[1] opacity-85 dark:opacity-35" viewBox="0 0 1200 3200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <defs>
-          <linearGradient id="inkRiverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#355064" stop-opacity="0.55" />
-            <stop offset="38%" stop-color="#242628" stop-opacity="0.35" />
-            <stop offset="70%" stop-color="#4A6358" stop-opacity="0.35" />
-            <stop offset="100%" stop-color="#355064" stop-opacity="0.15" />
-          </linearGradient>
-          <filter id="inkBrushBlur">
-            <feGaussianBlur stdDeviation="2.2" />
+          <!-- 水墨宣紙滲邊濾鏡 -->
+          <filter id="inkBleed" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+            <feGaussianBlur in="displaced" stdDeviation="1.4" />
           </filter>
+          <filter id="mistBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
+
+          <!-- 遠山青靛墨色漸層 -->
+          <linearGradient id="mtnFar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4A6475" stop-opacity="0.34" />
+            <stop offset="65%" stop-color="#6B828E" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#F4EFE6" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2F4554" stop-opacity="0.46" />
+            <stop offset="70%" stop-color="#4A6475" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#F4EFE6" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="mtnNear" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1E252B" stop-opacity="0.52" />
+            <stop offset="75%" stop-color="#355064" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#F4EFE6" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="brushFlowGrad" x1="65%" y1="0%" x2="35%" y2="100%">
+            <stop offset="0%" stop-color="#2C4A5E" stop-opacity="0.58" />
+            <stop offset="35%" stop-color="#355064" stop-opacity="0.36" />
+            <stop offset="72%" stop-color="#4A6358" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#2C4A5E" stop-opacity="0.12" />
+          </linearGradient>
+          <radialGradient id="warmSunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#D9944A" stop-opacity="0.62" />
+            <stop offset="55%" stop-color="#E5B278" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#F4EFE6" stop-opacity="0" />
+          </radialGradient>
         </defs>
-        <path d="M 670 30 C 710 210, 500 340, 340 520 C 170 710, 190 960, 480 1160 C 740 1340, 720 1620, 430 1840 C 180 2030, 210 2320, 480 2560 C 590 2660, 620 2740, 450 2790"
-              fill="none" stroke="url(#inkRiverGrad)" stroke-width="58" stroke-linecap="round" filter="url(#inkBrushBlur)" opacity="0.24" />
-        <path d="M 675 30 C 705 215, 505 345, 342 525 C 175 710, 195 960, 482 1160 C 742 1340, 718 1625, 428 1842 C 182 2032, 212 2325, 480 2560"
-              fill="none" stroke="url(#inkRiverGrad)" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+
+        <!-- 上段：遠山冬日微暈 + 層巒水墨遠山 -->
+        <circle cx="880" cy="240" r="130" fill="url(#warmSunGlow)" />
+
+        <!-- 遠景山脈 1 -->
+        <path d="M -40 420 Q 120 260 280 330 T 590 250 T 910 310 T 1240 220 L 1240 680 L -40 680 Z"
+              fill="url(#mtnFar)" filter="url(#inkBleed)" />
+        <!-- 中景山峰 1（右上呼應書法） -->
+        <path d="M 460 540 C 580 410 680 340 770 255 C 830 200 885 260 950 325 C 1030 405 1110 360 1240 440 L 1240 760 L 420 760 Z"
+              fill="url(#mtnMid)" filter="url(#inkBleed)" />
+
+        <!-- 中段：第二幕左側近山與松影剪影 -->
+        <path d="M -40 940 C 80 860 190 790 310 860 C 420 925 510 1020 650 1070 L 650 1420 L -40 1420 Z"
+              fill="url(#mtnNear)" filter="url(#inkBleed)" />
+        <!-- 松枝水墨剪影（左側） -->
+        <g fill="#232B30" opacity="0.45" filter="url(#inkBleed)">
+          <path d="M -10 1180 Q 95 1150 175 1175 Q 115 1185 10 1205 Z" />
+          <ellipse cx="130" cy="1155" rx="68" ry="22" />
+          <ellipse cx="68" cy="1135" rx="58" ry="20" />
+          <ellipse cx="185" cy="1175" rx="46" ry="15" />
+        </g>
+
+        <!-- 下中段：第三幕右側山嵐與溪谷遠景 -->
+        <path d="M 520 1740 C 660 1620 780 1560 910 1640 C 1030 1715 1130 1650 1240 1690 L 1240 2180 L 480 2180 Z"
+              fill="url(#mtnMid)" filter="url(#inkBleed)" />
+        <path d="M -40 1960 C 140 1850 280 1890 420 1940 C 560 1990 660 2080 790 2140 L 790 2450 L -40 2450 Z"
+              fill="url(#mtnFar)" filter="url(#inkBleed)" />
+
+        <!-- 底部：第四幕遠山雲海收尾 -->
+        <path d="M -40 2640 C 180 2500 360 2560 560 2490 C 760 2420 960 2540 1240 2470 L 1240 3200 L -40 3200 Z"
+              fill="url(#mtnMid)" filter="url(#inkBleed)" />
+
+        <!-- S 型水墨氣脈：粗細漸變的書法筆刷水流（非單調等寬線條） -->
+        <path d="M 940 130
+                 C 980 260, 860 390, 700 500
+                 C 510 630, 310 730, 270 910
+                 C 230 1100, 440 1230, 680 1360
+                 C 920 1490, 940 1700, 660 1920
+                 C 420 2100, 250 2280, 430 2520
+                 C 540 2665, 650 2780, 560 2960
+                 C 535 2800, 460 2680, 350 2540
+                 C 160 2295, 320 2070, 580 1890
+                 C 850 1700, 820 1510, 590 1390
+                 C 340 1260, 140 1110, 195 890
+                 C 245 690, 450 590, 650 475
+                 C 820 375, 930 255, 915 130 Z"
+              fill="url(#brushFlowGrad)" filter="url(#inkBleed)" />
+
+        <!-- 漂浮的宣紙雲霧層（製造層次與若隱若現） -->
+        <ellipse cx="420" cy="610" rx="340" ry="90" fill="#F4EFE6" opacity="0.65" filter="url(#mistBlur)" />
+        <ellipse cx="780" cy="1460" rx="360" ry="100" fill="#F4EFE6" opacity="0.6" filter="url(#mistBlur)" />
+        <ellipse cx="380" cy="2280" rx="380" ry="110" fill="#F4EFE6" opacity="0.65" filter="url(#mistBlur)" />
+
+        <!-- 右下角點綴朱紅冬果（呼應印章與大雪前景） -->
+        <g opacity="0.72" filter="url(#inkBleed)">
+          <path d="M 1220 2940 Q 1120 2900 1040 2930" fill="none" stroke="#3B322C" stroke-width="4" />
+          <circle cx="1075" cy="2912" r="9" fill="#B53B30" />
+          <circle cx="1052" cy="2928" r="8" fill="#B53B30" />
+          <circle cx="1102" cy="2924" r="7" fill="#C94B3E" />
+          <circle cx="1130" cy="2904" r="8" fill="#B53B30" />
+        </g>
       </svg>
 
       <!-- 序幕：起霧與留白書法 -->
