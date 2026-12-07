@@ -31,108 +31,87 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
     </div>
   </div>
 
-  <!-- 宣紙水墨長卷：樹枝搖曳 × 花朵飄瓣 × 嫋嫋茶煙 × 直排詩詞 -->
+  <!-- 使用者專屬宣紙水墨長卷 × 樹枝搖曳 × 花朵飄瓣 × 嫋嫋茶煙動畫 -->
   <div class="living-scroll-shell relative overflow-x-clip pt-14 md:pt-20">
-    <div class="living-scroll-frame relative max-w-[1120px] mx-auto">
-      <div id="livingScrollStage" class="relative w-full aspect-[9/16] min-h-[1550px] overflow-hidden select-none">
-        <!-- 主底圖：無文字水墨長卷（WebP 響應式） -->
+    <div class="living-scroll-frame relative max-w-[1040px] mx-auto">
+      <div id="livingScrollStage" class="relative w-full overflow-hidden select-none">
+        <!-- 主底圖：保留原圖自然比例（不裁切），確保動畫座標 100% 精準對齊 -->
         <img
           src={scrollArt.src}
           srcset={scrollArt.srcSet}
-          sizes="(min-width: 1120px) 1120px, 100vw"
+          sizes="(min-width: 1040px) 1040px, 100vw"
           alt="嵐山器室水墨茶席長卷：松枝煮水、白花青瓷盞、注湯三杯與遠山漁舟"
           fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover object-top"
+          class="w-full h-auto block"
         />
 
-        <!-- 動態圖層 1：左上角松枝隨風輕拂（對齊原圖 x:0-51%, y:3-18.5%） -->
+        <!-- 頂端宣紙柔霧遮罩（覆蓋原圖頂部文字條，使真實網站導覽列乾淨銜接） -->
         <div
           aria-hidden="true"
-          class="branch-sway-pine pointer-events-none absolute inset-0"
-          style="-webkit-mask-image: radial-gradient(ellipse 46% 16% at 22% 10.5%, rgba(0,0,0,0.92) 35%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 46% 16% at 22% 10.5%, rgba(0,0,0,0.92) 35%, rgba(0,0,0,0) 76%);"
+          class="pointer-events-none absolute inset-x-0 top-0 h-[5.5%] z-[2]"
+          style="background: linear-gradient(to bottom, #EDE6D8 0%, #EDE6D8 72%, rgba(237,230,216,0) 100%);"
+        ></div>
+
+        <!-- 動態圖層 1：左上角松枝隨風輕拂（x: 0-50%, y: 3.5-14%） -->
+        <div
+          aria-hidden="true"
+          class="branch-sway-pine pointer-events-none absolute inset-0 z-[1]"
+          style="transform-origin: 0% 8%; -webkit-mask-image: radial-gradient(ellipse 46% 11% at 22% 8.8%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 46% 11% at 22% 8.8%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0) 76%);"
         >
           <img src={scrollArt.src} alt="" class="w-full h-full object-cover object-top" />
         </div>
 
-        <!-- 動態圖層 2：中左白梅／茶花枝隨風搖曳（對齊原圖 x:0-35.5%, y:36.5-65%） -->
+        <!-- 動態圖層 2：中左白梅／茶花枝隨風搖曳（x: 0-45.5%, y: 29.5-45.5%） -->
         <div
           aria-hidden="true"
-          class="branch-sway-blossom pointer-events-none absolute inset-0"
-          style="-webkit-mask-image: radial-gradient(ellipse 34% 26% at 17% 50%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%); mask-image: radial-gradient(ellipse 34% 26% at 17% 50%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%);"
+          class="branch-sway-blossom pointer-events-none absolute inset-0 z-[1]"
+          style="transform-origin: 0% 39%; -webkit-mask-image: radial-gradient(ellipse 42% 15% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%); mask-image: radial-gradient(ellipse 42% 15% at 20% 37.5%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 78%);"
         >
           <img src={scrollArt.src} alt="" class="w-full h-full object-cover object-top" />
         </div>
 
-        <!-- 動態圖層 3：漂浮山嵐薄霧 -->
-        <div aria-hidden="true" class="mist-layer pointer-events-none absolute inset-x-[-10%] top-[24%] h-[18%] bg-[radial-gradient(ellipse_at_50%_50%,rgba(244,239,230,0.36),transparent_68%)] blur-xl"></div>
-        <div aria-hidden="true" class="cloud-layer pointer-events-none absolute inset-x-[-10%] top-[60%] h-[18%] bg-[radial-gradient(ellipse_at_45%_50%,rgba(244,239,230,0.34),transparent_68%)] blur-xl"></div>
+        <!-- 動態圖層 3：右側松枝微風擺動（x: 74-100%, y: 50-62%） -->
+        <div
+          aria-hidden="true"
+          class="branch-sway-pine pointer-events-none absolute inset-0 z-[1]"
+          style="transform-origin: 100% 56%; animation-delay: -2.4s; -webkit-mask-image: radial-gradient(ellipse 24% 10% at 88% 55%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0) 76%); mask-image: radial-gradient(ellipse 24% 10% at 88% 55%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0) 76%);"
+        >
+          <img src={scrollArt.src} alt="" class="w-full h-full object-cover object-top" />
+        </div>
 
-        <!-- 動態圖層 4：HTML5 Canvas 嫋嫋茶煙 + 飄落白花瓣 + 微光水氣 -->
+        <!-- 動態圖層 4：山嵐薄霧漂移 -->
+        <div aria-hidden="true" class="mist-layer pointer-events-none absolute inset-x-[-10%] top-[24%] h-[16%] z-[2] bg-[radial-gradient(ellipse_at_50%_50%,rgba(237,230,216,0.34),transparent_68%)] blur-xl"></div>
+        <div aria-hidden="true" class="cloud-layer pointer-events-none absolute inset-x-[-10%] top-[58%] h-[16%] z-[2] bg-[radial-gradient(ellipse_at_45%_50%,rgba(237,230,216,0.32),transparent_68%)] blur-xl"></div>
+
+        <!-- 動態圖層 5：HTML5 Canvas 嫋嫋茶煙 + 飄落白花瓣 + 水面微光 -->
         <canvas id="livingInkCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-[3]"></canvas>
 
-        <!-- 章節錨點（供右側導覽列定位） -->
-        <section id="hero" class="absolute top-[2%] inset-x-0 h-[28%]" aria-label="序・以器造境">
+        <!-- 無障礙與右側章節導引錨點 -->
+        <section id="hero" class="absolute top-[5%] inset-x-0 h-[25%] pointer-events-none" aria-label="序・以器造境">
           <h1 class="sr-only">以器造境，在留白處安頓一席茶湯 — 嵐山器室</h1>
-          <div class="veil-reveal absolute right-[5%] sm:right-[7%] top-[28%] flex items-start gap-4 sm:gap-7 z-[4]">
-            <p class="vertical-jp font-kai text-[11px] sm:text-sm tracking-[0.34em] text-[#3E3A33]/85 leading-[2.1] pt-6">
-              {home.heroSubtitle}
-            </p>
-            <div class="flex flex-col items-center gap-3">
-              <span class="seal-stamp" aria-hidden="true">嵐<br />山</span>
-              <div class="vertical-jp font-kai text-2xl sm:text-4xl lg:text-[42px] font-normal text-[#1E1C19] tracking-[0.22em] leading-[1.35] drop-shadow-[0_1px_12px_rgba(237,230,216,0.9)]">
-                以器造境<br />在留白處<br />安頓一席茶湯
-              </div>
-            </div>
-          </div>
         </section>
+        <section id="secBefore" class="absolute top-[33%] inset-x-0 h-[26%] pointer-events-none" aria-label="前・水聲未起">
+          <h2 class="sr-only">{home.beforeSrTitle}</h2>
+        </section>
+        <section id="teaSmokeSection" class="absolute top-[62%] inset-x-0 h-[23%] pointer-events-none" aria-label="中・一盞煙升">
+          <h2 class="sr-only">{home.duringSrTitle}</h2>
+        </section>
+        <section id="secAfter" class="absolute bottom-0 inset-x-0 h-[15%] pointer-events-none" aria-label="後・茶盡杯空">
+          <h2 class="sr-only">{home.afterSrTitle}</h2>
+        </section>
+      </div>
 
-        <section id="secBefore" class="absolute top-[33%] inset-x-0 h-[28%]" aria-label="前・水聲未起">
-          <div class="veil-reveal absolute right-[5%] sm:right-[7%] top-[24%] flex items-start gap-4 sm:gap-6 z-[4]">
-            <p class="vertical-jp font-kai text-[11px] sm:text-sm tracking-[0.32em] text-[#3E3A33]/85 leading-[2.1] pt-5">
-              {home.beforeSubtitle}
-            </p>
-            <div class="flex flex-col items-center gap-2.5">
-              <span class="seal-stamp" aria-hidden="true">茶<br />前</span>
-              <h2 class="vertical-jp font-kai text-xl sm:text-3xl lg:text-[34px] font-normal text-[#1E1C19] tracking-[0.24em] drop-shadow-[0_1px_12px_rgba(237,230,216,0.9)]">
-                {home.beforeSrTitle}
-              </h2>
-            </div>
-          </div>
-        </section>
-
-        <section id="teaSmokeSection" class="absolute top-[63%] inset-x-0 h-[24%]" aria-label="中・一盞煙升">
-          <div class="veil-reveal absolute left-[5%] sm:left-[7%] top-[22%] flex items-start gap-4 sm:gap-6 z-[4]">
-            <span class="seal-stamp mt-1" aria-hidden="true">茶<br />中</span>
-            <h2 class="vertical-jp font-kai text-xl sm:text-3xl lg:text-[34px] font-normal text-[#1E1C19] tracking-[0.24em] drop-shadow-[0_1px_12px_rgba(237,230,216,0.9)]">
-              {home.duringSrTitle}
-            </h2>
-            <p class="vertical-jp font-kai text-[11px] sm:text-sm tracking-[0.32em] text-[#3E3A33]/85 leading-[2.1] pt-5">
-              {home.duringSubtitle}
-            </p>
-          </div>
-        </section>
-
-        <section id="secAfter" class="absolute bottom-[3%] inset-x-0 h-[13%] flex flex-col items-center justify-end pb-4 sm:pb-8 px-4 z-[4]" aria-label="後・茶盡杯空">
-          <div class="veil-reveal text-center space-y-2.5 bg-[#EDE6D8]/75 backdrop-blur-sm px-6 py-4 border border-[#24211D]/15">
-            <h2 class="font-kai text-lg sm:text-2xl font-normal tracking-[0.24em] text-[#1E1C19]">
-              {home.afterSrTitle}
-            </h2>
-            <p class="font-kai text-xs sm:text-sm tracking-[0.2em] text-[#4E4940]">
-              {home.afterSubtitle}
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <a href={`${base}/collection.html`} class="font-kai inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#24211D] text-[#EDE6D8] text-xs sm:text-sm tracking-[0.2em] hover:bg-celadon transition-colors">
-                <span>{home.ctaPrimaryText}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href={`${base}/philosophy.html`} class="font-kai inline-flex items-center gap-2.5 px-5 py-2.5 border border-[#24211D]/40 bg-[#EDE6D8]/80 text-[#24211D] text-xs sm:text-sm tracking-[0.2em] hover:bg-[#24211D] hover:text-[#EDE6D8] transition-colors">
-                <span>{home.ctaSecondaryText}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </section>
+      <!-- 長卷底部行動按鈕（乾淨接續於漁舟下方，不遮擋原圖任何文字與畫面） -->
+      <div class="py-10 md:py-14 flex flex-wrap items-center justify-center gap-4 px-6 bg-gradient-to-b from-[#EDE6D8] to-plaster">
+        <a href={`${base}/collection.html`} class="font-kai inline-flex items-center gap-3 px-7 py-3.5 bg-[#24211D] text-[#EDE6D8] text-sm tracking-[0.2em] hover:bg-celadon transition-colors min-h-[48px]">
+          <span>{home.ctaPrimaryText}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href={`${base}/philosophy.html`} class="font-kai inline-flex items-center gap-3 px-7 py-3.5 border border-[#24211D]/40 text-[#24211D] text-sm tracking-[0.2em] hover:bg-[#24211D] hover:text-[#EDE6D8] transition-colors min-h-[48px]">
+          <span>{home.ctaSecondaryText}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
 
@@ -155,23 +134,6 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
 
   <script slot="scripts" is:inline>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. 詩詞與落款若隱若現浮現
-      const revealEls = document.querySelectorAll('.veil-reveal');
-      if ('IntersectionObserver' in window && revealEls.length) {
-        const revealObs = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-in');
-              revealObs.unobserve(e.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        revealEls.forEach((el) => revealObs.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-in'));
-      }
-
-      // 2. 嫋嫋茶煙（壺嘴與四個茶杯）+ 花枝飄落白花瓣
       const stage = document.getElementById('livingScrollStage');
       const canvas = document.getElementById('livingInkCanvas');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -190,28 +152,29 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
 
-        // 對齊原圖 5 個熱氣起點（比例座標）
+        // 精準對齊使用者原圖的 6 個熱氣起點
         const emitters = [
-          { x: 0.395, y: 0.252, strength: 1.25 }, // 上方茶壺壺嘴
-          { x: 0.442, y: 0.290, strength: 0.85 }, // 上方小茶杯
-          { x: 0.415, y: 0.492, strength: 0.75 }, // 中間青瓷杯
-          { x: 0.455, y: 0.793, strength: 0.95 }, // 下方左杯
-          { x: 0.630, y: 0.822, strength: 0.95 }  // 下方右杯
+          { x: 0.380, y: 0.232, strength: 1.35 }, // 上方茶壺壺嘴
+          { x: 0.428, y: 0.283, strength: 0.90 }, // 上方小茶杯
+          { x: 0.393, y: 0.482, strength: 0.85 }, // 中間石板茶杯
+          { x: 0.465, y: 0.780, strength: 0.95 }, // 下方左杯
+          { x: 0.582, y: 0.772, strength: 1.05 }, // 下方中杯
+          { x: 0.688, y: 0.765, strength: 0.95 }  // 下方右杯
         ];
 
         const smokeParticles = [];
         const spawnSmoke = (p, emitter, init = false) => {
           p.e = emitter;
-          p.x = emitter.x + (Math.random() - 0.5) * 0.012;
+          p.x = emitter.x + (Math.random() - 0.5) * 0.01;
           p.y = emitter.y;
           p.age = init ? Math.random() * 5 : 0;
           p.life = 4.2 + Math.random() * 2.6;
           p.vy = 0.018 + Math.random() * 0.012;
-          p.r = (10 + Math.random() * 14) * emitter.strength;
+          p.r = (11 + Math.random() * 15) * emitter.strength;
           p.phase = Math.random() * Math.PI * 2;
           p.freq = 1.1 + Math.random() * 0.9;
           p.sway = 0.008 + Math.random() * 0.009;
-          p.alpha = (0.14 + Math.random() * 0.1) * emitter.strength;
+          p.alpha = (0.16 + Math.random() * 0.12) * emitter.strength;
           return p;
         };
 
@@ -219,22 +182,22 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
           for (let i = 0; i < 12; i++) smokeParticles.push(spawnSmoke({}, em, true));
         });
 
-        // 白色梅花／茶花飄落花瓣（源自中左花枝 x: 10-34%, y: 40-56%）
+        // 白花飄落花瓣（對齊中左花枝 x: 0.08..0.40, y: 0.31..0.43）
         const petals = [];
         const spawnPetal = (pt, init = false) => {
-          pt.x = 0.1 + Math.random() * 0.24;
-          pt.y = 0.4 + Math.random() * 0.14;
+          pt.x = 0.08 + Math.random() * 0.32;
+          pt.y = 0.31 + Math.random() * 0.12;
           pt.age = init ? Math.random() * 8 : 0;
           pt.life = 7 + Math.random() * 5;
-          pt.vx = 0.012 + Math.random() * 0.015;
-          pt.vy = 0.018 + Math.random() * 0.016;
+          pt.vx = 0.012 + Math.random() * 0.016;
+          pt.vy = 0.016 + Math.random() * 0.016;
           pt.rot = Math.random() * Math.PI * 2;
-          pt.vrot = (Math.random() - 0.5) * 1.4;
+          pt.vrot = (Math.random() - 0.5) * 1.5;
           pt.size = 3.5 + Math.random() * 3.5;
           pt.phase = Math.random() * Math.PI * 2;
           return pt;
         };
-        for (let i = 0; i < 16; i++) petals.push(spawnPetal({}, true));
+        for (let i = 0; i < 18; i++) petals.push(spawnPetal({}, true));
 
         const tick = (now) => {
           if (!active) return;
@@ -242,13 +205,12 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
           last = now;
           ctx.clearRect(0, 0, w, h);
 
-          // 繪製嫋嫋茶煙
           for (const p of smokeParticles) {
             p.age += dt;
             if (p.age >= p.life) spawnSmoke(p, p.e, false);
             const prog = p.age / p.life;
             const py = (p.y - p.vy * p.age) * h;
-            const px = (p.x + Math.sin(p.age * p.freq + p.phase) * p.sway * (0.4 + prog) + prog * 0.012) * w;
+            const px = (p.x + Math.sin(p.age * p.freq + p.phase) * p.sway * (0.4 + prog) + prog * 0.01) * w;
             const fade = Math.min(1, prog * 4) * Math.pow(Math.max(0, 1 - prog), 1.45);
             const rad = p.r * (0.7 + prog * 2.1) * (w / 900);
             if (fade > 0.01) {
@@ -263,7 +225,6 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
             }
           }
 
-          // 繪製飄落花瓣
           for (const pt of petals) {
             pt.age += dt;
             if (pt.age >= pt.life) spawnPetal(pt, false);
@@ -276,7 +237,7 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
               ctx.save();
               ctx.translate(px, py);
               ctx.rotate(rot);
-              ctx.fillStyle = `rgba(252, 248, 240, ${(0.82 * fade).toFixed(3)})`;
+              ctx.fillStyle = `rgba(252, 248, 240, ${(0.85 * fade).toFixed(3)})`;
               ctx.beginPath();
               ctx.ellipse(0, 0, pt.size * 1.25, pt.size * 0.65, 0, 0, Math.PI * 2);
               ctx.fill();
@@ -300,7 +261,6 @@ const scrollArt = await resolveOptimizedImage('ink_scroll_bg.jpg', [900, 1440]);
         }
       }
 
-      // 3. 右側章節導引
       const chapters = ['hero', 'secBefore', 'teaSmokeSection', 'secAfter'];
       const nav = document.getElementById('chapterNav');
       const links = nav ? Array.from(nav.querySelectorAll('.chapter-link')) : [];
