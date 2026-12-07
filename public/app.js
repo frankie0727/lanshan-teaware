@@ -875,17 +875,7 @@ async function loadRemoteCatalog() {
   } catch (e) {}
 }
 
-document.addEventListener('astro:before-swap', () => {
-  if (typeof ScrollTrigger !== 'undefined') {
-    ScrollTrigger.getAll().forEach(t => t.kill());
-  }
-  if (lenisInstance && typeof lenisInstance.destroy === 'function') {
-    lenisInstance.destroy();
-    lenisInstance = null;
-  }
-});
-
-document.addEventListener('astro:page-load', () => {
+document.addEventListener('DOMContentLoaded', () => {
   const curtain = document.getElementById('introCurtain');
   if (curtain) {
     let seenIntro = false;
@@ -1087,17 +1077,13 @@ document.addEventListener('astro:page-load', () => {
     showToast(`感謝 ${name}，已收到您的預約洽詢`);
   });
 
-  if (!window.__lanshanGlobalBound) {
-    window.__lanshanGlobalBound = true;
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Escape') return;
-      if (!document.getElementById('imageLightbox')?.classList.contains('hidden')) closeImageLightbox();
-      else if (!document.getElementById('productModal')?.classList.contains('hidden')) closeProductModal();
-      else if (!document.getElementById('inquiryModal')?.classList.contains('hidden')) closeInquiryModal();
-      else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();
-    });
-    initImageProtection();
-  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('imageLightbox')?.classList.contains('hidden')) closeImageLightbox();
+    else if (!document.getElementById('productModal')?.classList.contains('hidden')) closeProductModal();
+    else if (!document.getElementById('inquiryModal')?.classList.contains('hidden')) closeInquiryModal();
+    else if (!document.getElementById('cartDrawerOverlay')?.classList.contains('hidden')) closeCart();
+  });
 
   if (document.getElementById('articleGrid')) {
     const jParams = new URLSearchParams(location.search);
@@ -1136,6 +1122,7 @@ document.addEventListener('astro:page-load', () => {
   initVesselSequenceCanvas();
   initExhibitionWaterShader();
   initFloatingFilterPill();
+  initImageProtection();
 });
 
 function initImageProtection() {
@@ -1517,7 +1504,7 @@ function renderArticles() {
     const num = String(startIdx + idx + 1).padStart(2, '0');
     const isActive = a.id === currentArticle.id;
     return `
-      <article class="gallery-index-row reveal-fade ${isActive ? 'is-active' : ''}" data-art-id="${a.id}">
+      <article class="gallery-index-row ${isActive ? 'is-active' : ''}" data-art-id="${a.id}">
         <a href="${ROOT_PREFIX}articles/${encodeURIComponent(a.id)}.html" class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 cursor-pointer group">
           <div class="flex items-center gap-4 sm:gap-6 min-w-0">
             <img src="${a.cover || './images/tea_01.jpg'}" alt="${a.title}" loading="lazy" class="lg:hidden w-16 h-14 object-cover bg-plasterDeep shrink-0" />
@@ -1538,8 +1525,6 @@ function renderArticles() {
       </article>
     `;
   }).join('');
-
-  observeScrollAnimations();
 
   if (pagination) {
     if (totalPages <= 1) {

@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import { ClientRouter } from 'astro:transitions';
 import { getAllProducts, getAllArticles, getCategoryConfig, getSiteConfig, getSitePageConfig, getMaterialsPageContent } from '../lib/content';
 
 export interface Props {
@@ -79,7 +78,6 @@ const resolvedOgImage = ogImage
   <slot name="head-extra" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
-  <ClientRouter />
   <meta name="description" content={description} />
   {ogType && <meta property="og:type" content={ogType} />}
   {ogType && <meta property="og:locale" content="zh_TW" />}
@@ -100,17 +98,11 @@ const resolvedOgImage = ogImage
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script is:inline>
-    const applySavedTheme = () => {
-      try {
-        if (localStorage.getItem('lanshan_theme') === 'dark') {
-          document.documentElement.classList.add('theme-dark');
-        } else {
-          document.documentElement.classList.remove('theme-dark');
-        }
-      } catch (e) {}
-    };
-    applySavedTheme();
-    document.addEventListener('astro:after-swap', applySavedTheme);
+    try {
+      if (localStorage.getItem('lanshan_theme') === 'dark') {
+        document.documentElement.classList.add('theme-dark');
+      }
+    } catch (e) {}
   </script>
 </head>
 <body class="bg-plaster text-ink selection:bg-celadon selection:text-plaster" data-page={page}>
@@ -129,23 +121,13 @@ const resolvedOgImage = ogImage
           if (item.key === 'journal') {
             return (
               <div class="nav-dropdown relative">
-                <a href={item.href} class={`nav-link nav-roll arch-link py-2 ${isActive ? 'is-active font-medium' : ''}`}>
-                  <span class="nav-roll-inner">
-                    <span class="nav-roll-text">{item.label}</span>
-                    <span class="nav-roll-clone" aria-hidden="true">{item.label}</span>
-                  </span>
-                </a>
+                <a href={item.href} class={`nav-link arch-link py-2 ${isActive ? 'is-active font-medium' : ''}`}>{item.label}</a>
                 <div id="journalNavMenu" class="nav-dropdown-menu absolute left-0 top-full pt-3 z-50 w-48"></div>
               </div>
             );
           }
           return (
-            <a href={item.href} class={`nav-link nav-roll arch-link py-2 ${isActive ? 'is-active font-medium' : ''}`}>
-              <span class="nav-roll-inner">
-                <span class="nav-roll-text">{item.label}</span>
-                <span class="nav-roll-clone" aria-hidden="true">{item.label}</span>
-              </span>
-            </a>
+            <a href={item.href} class={`nav-link arch-link py-2 ${isActive ? 'is-active font-medium' : ''}`}>{item.label}</a>
           );
         })}
       </nav>
