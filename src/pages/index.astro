@@ -55,10 +55,29 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
     </div>
   </div>
 
+  <!-- 水墨毛筆不規則遮罩定義（用於長卷背景圖邊緣） -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="inkBrushDistort" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.06" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.065" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <linearGradient id="inkFadeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="black" />
+        <stop offset="8%" stop-color="white" />
+        <stop offset="92%" stop-color="white" />
+        <stop offset="100%" stop-color="black" />
+      </linearGradient>
+      <mask id="inkBrushSectionMask" maskContentUnits="objectBoundingBox">
+        <rect x="0.015" y="0.02" width="0.97" height="0.96" rx="0.02" fill="url(#inkFadeGrad)" filter="url(#inkBrushDistort)" />
+      </mask>
+    </defs>
+  </svg>
+
   <!-- 首圖：暗色潮州工夫茶席 × 書法 PNG × 電影拉遠鏡頭 × 晨光微塵 -->
   <section id="hero" class="always-dark-section relative h-[88svh] min-h-[580px] md:h-[100svh] md:min-h-[660px] md:max-h-[1080px] w-full overflow-hidden bg-obsidian text-plaster">
     <h1 class="sr-only">以器造境，在留白處安頓一席茶湯 — 嵐山器室</h1>
-    <img id="heroZoomImg" src={heroBg.src} srcset={heroBg.srcSet} sizes="100vw" alt="潮州工夫茶席炭爐白泥壺與三盞品茗杯" fetchpriority="high" decoding="async" class="scroll-grade absolute inset-0 w-full h-full object-cover object-[28%_center] md:object-center brightness-[0.82] will-change-transform" />
+    <img id="heroZoomImg" src={heroBg.src} srcset={heroBg.srcSet} sizes="100vw" alt="潮州工夫茶席炭爐白泥壺與三盞品茗杯" fetchpriority="high" decoding="async" class="ink-brush-edge scroll-grade absolute inset-0 w-full h-full object-cover object-[28%_center] md:object-center brightness-[0.82] will-change-transform" />
     <canvas id="heroDustCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-75"></canvas>
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-obsidian"></div>
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/80 via-obsidian/25 to-transparent"></div>
@@ -90,7 +109,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
     <!-- 一境・喝茶前｜暗灰石板槌目錫托 × 書法 PNG × 拉遠鏡頭 × 飄移薄霧 -->
     <section id="secBefore" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-obsidian text-plaster">
-      <img src={beforeBg.src} srcset={beforeBg.srcSet} sizes="100vw" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.82] will-change-transform" />
+      <img src={beforeBg.src} srcset={beforeBg.srcSet} sizes="100vw" alt="暗灰石板上白瓷杯與槌目錫托靜候初沸" loading="lazy" decoding="async" class="ink-brush-edge ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.82] will-change-transform" />
       <div aria-hidden="true" class="mist-layer pointer-events-none absolute -inset-x-12 top-[15%] h-[45%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(244,241,234,0.22),transparent_68%)] blur-xl"></div>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-obsidian/70 via-transparent to-obsidian/25"></div>
       <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-36 bg-gradient-to-b from-obsidian via-obsidian/45 to-transparent"></div>
@@ -111,7 +130,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
     <!-- 二境・喝茶中｜紫砂注湯入三盞 × 書法 PNG × 拉遠鏡頭 × 嫋嫋茶煙 -->
     <section id="teaSmokeSection" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[96svh] md:min-h-[640px] w-full overflow-hidden bg-[#161411] text-plaster">
-      <img id="teaSmokeBg" src={duringBg.src} srcset={duringBg.srcSet} sizes="100vw" alt="紫砂壺注湯入三盞白瓷杯與嫋嫋茶煙" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.86] will-change-transform" />
+      <img id="teaSmokeBg" src={duringBg.src} srcset={duringBg.srcSet} sizes="100vw" alt="紫砂壺注湯入三盞白瓷杯與嫋嫋茶煙" loading="lazy" decoding="async" class="ink-brush-edge ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.86] will-change-transform" />
       <canvas id="teaSmokeCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full mix-blend-screen opacity-95"></canvas>
       <div class="pointer-events-none absolute inset-x-0 top-0 h-32 md:h-48 bg-gradient-to-b from-[#161411] via-[#161411]/50 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-48 bg-gradient-to-t from-[#1b1c1a] via-[#1b1c1a]/55 to-transparent"></div>
@@ -131,7 +150,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
     <!-- 三境・喝茶後｜暮色山嵐木欄空盞 × 反白書法 PNG × 拉遠鏡頭 × 雲海飄移 -->
     <section id="secAfter" class="ink-sec always-dark-section relative h-[86svh] min-h-[540px] md:h-[94svh] md:min-h-[620px] w-full overflow-hidden bg-[#1b1c1a] text-plaster">
-      <img src={afterBg.src} srcset={afterBg.srcSet} sizes="100vw" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.62] contrast-[1.04] will-change-transform" />
+      <img src={afterBg.src} srcset={afterBg.srcSet} sizes="100vw" alt="暮色山嵐木欄邊的空盞與遠山雲海" loading="lazy" decoding="async" class="ink-brush-edge ink-zoom-out scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.62] contrast-[1.04] will-change-transform" />
       <div aria-hidden="true" class="cloud-layer pointer-events-none absolute -inset-x-16 bottom-[16%] h-[42%] bg-[radial-gradient(ellipse_at_45%_55%,rgba(244,241,234,0.22),transparent_68%)] blur-2xl"></div>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b1c1a]/70 via-[#1b1c1a]/25 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-36 bg-gradient-to-b from-[#1b1c1a] via-[#1b1c1a]/45 to-transparent"></div>
@@ -180,7 +199,16 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
   </nav>
 
   <script slot="scripts" is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('astro:page-load', () => {
+      const heroSection = document.getElementById('hero');
+      if (!heroSection) return;
+
+      let dRaf = 0;
+      let rafId = 0;
+      let resizeDust = null;
+      let resizeSmoke = null;
+      let dActive = false;
+      let active = false;
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
 
@@ -288,13 +316,12 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         });
       }
 
-      const heroSection = document.getElementById('hero');
       const heroDustCanvas = document.getElementById('heroDustCanvas');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (heroSection && heroDustCanvas && !reduceMotion) {
         const dctx = heroDustCanvas.getContext('2d');
-        let dw = 0, dh = 0, ddpr = 1, dActive = false, dRaf = 0;
-        const resizeDust = () => {
+        let dw = 0, dh = 0, ddpr = 1;
+        resizeDust = () => {
           const r = heroSection.getBoundingClientRect();
           ddpr = Math.min(window.devicePixelRatio || 1, 2);
           dw = Math.max(1, r.width);
@@ -358,11 +385,9 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         let width = 0;
         let height = 0;
         let dpr = 1;
-        let active = false;
-        let rafId = 0;
         let lastTime = 0;
 
-        const resizeSmoke = () => {
+        resizeSmoke = () => {
           const rect = smokeStage.getBoundingClientRect();
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           width = Math.max(1, rect.width);
@@ -509,6 +534,15 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           }
         }
       }
+
+      document.addEventListener('astro:before-swap', () => {
+        dActive = false;
+        active = false;
+        if (dRaf) window.cancelAnimationFrame(dRaf);
+        if (rafId) window.cancelAnimationFrame(rafId);
+        if (resizeDust) window.removeEventListener('resize', resizeDust);
+        if (resizeSmoke) window.removeEventListener('resize', resizeSmoke);
+      }, { once: true });
     });
   </script>
 </BaseLayout>

@@ -154,25 +154,29 @@ body.is-loaded .delay-3 { transition-delay: 0.5s; }
 
 .reveal-fade {
   opacity: 0;
+  filter: blur(6px);
   transform: translateY(18px);
-  transition: opacity 0.8s var(--ease-arch), transform 0.8s var(--ease-arch);
+  transition: opacity 0.85s var(--ease-arch), filter 0.9s var(--ease-arch), transform 0.85s var(--ease-arch);
 }
 
 .reveal-fade.is-visible {
   opacity: 1;
+  filter: blur(0);
   transform: translateY(0);
 }
 
 .reveal-curtain {
   clip-path: inset(8% 0 0 0);
   opacity: 0;
+  filter: blur(6px);
   transform: translateY(14px);
-  transition: clip-path 0.95s var(--ease-curtain), opacity 0.75s ease, transform 0.95s var(--ease-arch);
+  transition: clip-path 0.95s var(--ease-curtain), opacity 0.8s ease, filter 0.95s var(--ease-arch), transform 0.95s var(--ease-arch);
 }
 
 .reveal-curtain.is-visible {
   clip-path: inset(0 0 0 0);
   opacity: 1;
+  filter: blur(0);
   transform: translateY(0);
 }
 
@@ -188,6 +192,49 @@ body.is-loaded .delay-3 { transition-delay: 0.5s; }
 .nav-link,
 .arch-link {
   font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+}
+
+.nav-roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-roll-inner {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.nav-roll-text,
+.nav-roll-clone {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  color: var(--color-celadon);
+}
+
+header:not(.is-scrolled) .nav-roll-clone {
+  color: #D8C7A8;
+}
+
+.nav-roll:hover .nav-roll-text,
+.nav-roll:hover .nav-roll-clone,
+.nav-roll:focus-visible .nav-roll-text,
+.nav-roll:focus-visible .nav-roll-clone {
+  transform: translateY(-102%);
+}
+
+.ink-brush-edge {
+  mask: url(#inkBrushSectionMask);
+  -webkit-mask: url(#inkBrushSectionMask);
 }
 
 .arch-link {
@@ -310,11 +357,14 @@ header:not(.is-scrolled) {
   .hero-img-zoom,
   .reveal-fade,
   .reveal-curtain,
-  .line-inner {
+  .line-inner,
+  .nav-roll-text,
+  .nav-roll-clone {
     animation: none !important;
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
+    filter: none !important;
     clip-path: none !important;
   }
 }
