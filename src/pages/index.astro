@@ -459,7 +459,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           const shouldPlay = !prefersReduced && stageVisible && sceneWeights[i] > 0.02;
           if (shouldPlay) {
             if (i === 0 && isMobileTouch && !video.classList.contains('is-ready')) return;
-            if (video.dataset.finished === '1') return;
+            if (video.ended || video.dataset.finished === '1') return;
             if (video.paused) video.play().catch(() => {});
           } else if (!video.paused) {
             video.pause();
@@ -991,6 +991,15 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
             lastActiveIdx = activeIdx;
             const tl = chapterTimelines[activeIdx];
             if (tl) tl.restart(true);
+            const activeVideo = sceneVideos[activeIdx];
+            if (activeVideo) {
+              delete activeVideo.dataset.finished;
+              try {
+                if (activeVideo.readyState >= 1 && activeVideo.currentTime > 0.05) {
+                  activeVideo.currentTime = 0;
+                }
+              } catch {}
+            }
           }
 
           syncMedia();
