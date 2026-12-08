@@ -213,19 +213,23 @@ collections:
           - { label: "SEO 頁面標題", name: "seoTitle", widget: "string" }
           - { label: "SEO 頁面描述", name: "seoDescription", widget: "text" }
           - { label: "首屏背景圖", name: "heroBg", widget: "image" }
+          - { label: "首屏背景影片路徑或網址 (.mp4/.webm)", name: "heroVideo", widget: "string", required: false }
           - { label: "首屏書法標題圖", name: "heroCalligraphy", widget: "image" }
           - { label: "首屏直排副標", name: "heroSubtitle", widget: "string" }
           - { label: "捲動提示文字", name: "heroScrollHint", widget: "string" }
           - { label: "右側章節提示", name: "heroStagesHint", widget: "string" }
           - { label: "一境（喝茶前）背景圖", name: "beforeBg", widget: "image" }
+          - { label: "一境背景影片路徑或網址 (.mp4/.webm)", name: "beforeVideo", widget: "string", required: false }
           - { label: "一境書法圖", name: "beforeTitleImg", widget: "image" }
           - { label: "一境無障礙標題", name: "beforeSrTitle", widget: "string" }
           - { label: "一境直排副標", name: "beforeSubtitle", widget: "string" }
           - { label: "二境（喝茶中）背景圖", name: "duringBg", widget: "image" }
+          - { label: "二境背景影片路徑或網址 (.mp4/.webm)", name: "duringVideo", widget: "string", required: false }
           - { label: "二境書法圖", name: "duringTitleImg", widget: "image" }
           - { label: "二境無障礙標題", name: "duringSrTitle", widget: "string" }
           - { label: "二境直排副標", name: "duringSubtitle", widget: "string" }
           - { label: "三境（喝茶後）背景圖", name: "afterBg", widget: "image" }
+          - { label: "三境背景影片路徑或網址 (.mp4/.webm)", name: "afterVideo", widget: "string", required: false }
           - { label: "三境書法圖", name: "afterTitleImg", widget: "image" }
           - { label: "三境無障礙標題", name: "afterSrTitle", widget: "string" }
           - { label: "三境副標", name: "afterSubtitle", widget: "string" }

@@ -58,10 +58,10 @@ const lanshanPayload = JSON.stringify({
 });
 
 const navItems = [
-  { href: `${base}/philosophy.html`, label: '空間哲學', key: 'philosophy', num: '01 — ' },
-  { href: `${base}/collection.html`, label: '器物選集', key: 'collection', num: '02 — ' },
-  { href: `${base}/journal.html`, label: '茶席誌', key: 'journal', num: '03 — ' },
-  { href: `${base}/exhibition.html`, label: '主理人', key: 'exhibition', num: '04 — ' },
+  { href: `${base}/philosophy.html`, label: '空間哲學', key: 'philosophy' },
+  { href: `${base}/collection.html`, label: '器物選集', key: 'collection' },
+  { href: `${base}/journal.html`, label: '茶席誌', key: 'journal' },
+  { href: `${base}/exhibition.html`, label: '主理人', key: 'exhibition' },
 ];
 
 const resolvedOgImage = ogImage
@@ -167,7 +167,7 @@ const resolvedOgImage = ogImage
       {navItems.map((item) => {
         const isActive = page === item.key || (page === 'article' && item.key === 'journal');
         return (
-          <a href={item.href} class={`block py-2.5 mobile-nav-link ${isActive ? 'font-medium text-celadon' : ''}`}>{item.num}{item.label}</a>
+          <a href={item.href} class={`block py-2.5 mobile-nav-link ${isActive ? 'font-medium text-celadon' : ''}`}>{item.label}</a>
         );
       })}
       <button id="mobileWishlistBtn" type="button" class="block w-full text-left py-2.5 text-celadon cursor-pointer border-t border-hairline mt-2 pt-3">查看收藏器物 <span id="mobileWishlistCount" class="tabular-nums">(0)</span></button>
