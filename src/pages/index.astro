@@ -459,7 +459,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           const shouldPlay = !prefersReduced && stageVisible && sceneWeights[i] > 0.02;
           if (shouldPlay) {
             if (i === 0 && isMobileTouch && !video.classList.contains('is-ready')) return;
-            if (i >= 1 && video.dataset.finished === '1') return;
+            if (video.dataset.finished === '1') return;
             if (video.paused) video.play().catch(() => {});
           } else if (!video.paused) {
             video.pause();
@@ -480,6 +480,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           if (readyDone) return;
           readyDone = true;
           if (bufferTimer) window.clearTimeout(bufferTimer);
+          try { if (video.currentTime > 0.1) video.currentTime = 0; } catch {}
           video.classList.add('is-ready');
           applyRate();
           if (i === 1 && beforeMistCanvasEl) {
@@ -511,43 +512,10 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         video.addEventListener('loadedmetadata', applyRate);
         video.addEventListener('play', applyRate);
         video.addEventListener('error', () => video.classList.remove('is-ready'));
-
-        if (i < 1) {
-          let loopingReset = false;
-          const restartSmoothly = () => {
-            if (loopingReset) return;
-            loopingReset = true;
-            video.style.opacity = '0';
-            video.currentTime = 0;
-            window.requestAnimationFrame(() => {
-              if (!prefersReduced && stageVisible && sceneWeights[i] > 0.02) {
-                video.play().catch(() => {});
-              }
-              loopingReset = false;
-            });
-          };
-
-          video.addEventListener('timeupdate', () => {
-            if (!video.classList.contains('is-ready') || !Number.isFinite(video.duration) || video.duration <= 2) return;
-            const t = video.currentTime;
-            const rem = video.duration - t;
-            if (rem <= 0.08) {
-              restartSmoothly();
-            } else if (rem <= 1.2) {
-              video.style.opacity = Math.max(0, rem / 1.2).toFixed(3);
-            } else if (t < 0.8) {
-              video.style.opacity = Math.min(1, t / 0.8).toFixed(3);
-            } else if (video.style.opacity !== '1') {
-              video.style.opacity = '1';
-            }
-          });
-          video.addEventListener('ended', restartSmoothly);
-        } else {
-          video.addEventListener('ended', () => {
-            video.dataset.finished = '1';
-            video.style.opacity = '1';
-          });
-        }
+        video.addEventListener('ended', () => {
+          video.dataset.finished = '1';
+          video.style.opacity = '1';
+        });
       });
 
       if (scrollPainting && 'IntersectionObserver' in window) {
