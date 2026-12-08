@@ -92,6 +92,14 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
       opacity: 1;
     }
 
+    @media (max-width: 767px) {
+      .hero-sunbeam {
+        animation: none;
+        filter: blur(16px);
+        opacity: 0.35;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hero-sunbeam,
       .scroll-cue-line {
@@ -137,7 +145,6 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
             data-scene-video="0"
             muted
             playsinline
-            autoplay
             preload="auto"
             poster={heroBg.src}
             aria-hidden="true"
@@ -188,7 +195,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
             data-scene-video="1"
             muted
             playsinline
-            preload="metadata"
+            preload="none"
             poster={beforeBg.src}
             aria-hidden="true"
             class="scene-bg-video scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.82] will-change-transform pointer-events-none"
@@ -201,7 +208,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         <div class="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-40 bg-gradient-to-b from-[#141311] via-[#141311]/45 to-transparent"></div>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-40 bg-gradient-to-t from-[#141311] via-[#141311]/45 to-transparent"></div>
 
-        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-20 md:py-28 flex justify-end items-start">
+        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-28 pb-16 md:py-28 flex justify-end items-start">
           <div class="scene-copy flex items-start gap-5 sm:gap-9 pt-4 md:pt-8 will-change-transform">
             <p class="scene-sub vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-[#F4F1EA]/80 leading-[2.2] pt-6">
               {home.beforeSubtitle}
@@ -231,7 +238,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
             data-scene-video="2"
             muted
             playsinline
-            preload="metadata"
+            preload="none"
             poster={duringBg.src}
             aria-hidden="true"
             class="scene-bg-video scroll-grade absolute inset-0 w-full h-full object-cover object-center brightness-[0.86] will-change-transform pointer-events-none"
@@ -243,7 +250,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         <div class="pointer-events-none absolute inset-x-0 top-0 h-32 md:h-48 bg-gradient-to-b from-[#161411] via-[#161411]/50 to-transparent"></div>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-48 bg-gradient-to-t from-[#161411] via-[#161411]/55 to-transparent"></div>
 
-        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-20 pb-24 md:pt-24 md:pb-32 flex justify-end items-start">
+        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-28 pb-20 md:pt-24 md:pb-32 flex justify-end items-start">
           <div class="scene-copy flex items-start gap-5 sm:gap-8 pt-2 md:pt-6 will-change-transform">
             <p class="scene-sub vertical-jp font-kai text-xs sm:text-sm tracking-[0.36em] text-[#F4F1EA]/80 pt-6">
               {home.duringSubtitle}
@@ -272,7 +279,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
             data-scene-video="3"
             muted
             playsinline
-            preload="metadata"
+            preload="none"
             poster={afterBg.src}
             aria-hidden="true"
             class="scene-bg-video scroll-grade absolute inset-0 w-full h-full object-cover object-[68%_center] md:object-center brightness-[0.64] contrast-[1.05] will-change-transform pointer-events-none"
@@ -285,7 +292,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         <div class="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-40 bg-gradient-to-b from-[#191a18] via-[#191a18]/45 to-transparent"></div>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-40 bg-gradient-to-t from-[#141311] via-[#141311]/55 to-transparent"></div>
 
-        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 py-20 md:py-28 flex flex-col justify-between items-start gap-8">
+        <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-32 pb-16 sm:pt-36 md:py-28 flex flex-col justify-between items-start gap-8">
           <div class="scene-copy max-w-xl space-y-5 md:pt-4 will-change-transform">
             <div id="afterBrushTitle" class="relative w-full max-w-md md:max-w-lg drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
               <h2 class="sr-only">{home.afterSrTitle}</h2>
@@ -441,13 +448,38 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
       const beforeMistCanvasEl = document.getElementById('beforeMistCanvas');
       const smokeCanvasEl = document.getElementById('teaSmokeCanvas');
 
+      const syncMedia = () => {
+        for (const ctrl of canvasControllers) {
+          const videoReady = Boolean(sceneVideos[ctrl.sceneIdx]?.classList.contains('is-ready'));
+          const shouldRun = stageVisible && sceneWeights[ctrl.sceneIdx] > 0.02 && !(isMobileTouch && videoReady);
+          ctrl.sync(shouldRun);
+        }
+        sceneVideos.forEach((video, i) => {
+          if (!video) return;
+          const shouldPlay = !prefersReduced && stageVisible && sceneWeights[i] > 0.02;
+          if (shouldPlay) {
+            if (i === 0 && isMobileTouch && !video.classList.contains('is-ready')) return;
+            if (i >= 1 && video.dataset.finished === '1') return;
+            if (video.paused) video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      };
+
       sceneVideos.forEach((video, i) => {
         if (!video) return;
-        const targetRate = i === 3 ? 0.65 : 0.55;
+        video.muted = true;
+        const targetRate = isMobileTouch ? 0.75 : (i === 3 ? 0.65 : 0.55);
         const applyRate = () => {
           if (video.playbackRate !== targetRate) video.playbackRate = targetRate;
         };
+        let readyDone = false;
+        let bufferTimer = 0;
         const markReady = () => {
+          if (readyDone) return;
+          readyDone = true;
+          if (bufferTimer) window.clearTimeout(bufferTimer);
           video.classList.add('is-ready');
           applyRate();
           if (i === 1 && beforeMistCanvasEl) {
@@ -456,11 +488,27 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           if (i === 2 && smokeCanvasEl) {
             smokeCanvasEl.style.opacity = '0.22';
           }
+          syncMedia();
         };
-        if (video.readyState >= 2) markReady();
+
+        if (i === 0 && isMobileTouch) {
+          if (video.readyState >= 4) {
+            markReady();
+          } else {
+            video.addEventListener('canplaythrough', markReady, { once: true });
+            video.addEventListener('loadeddata', () => {
+              if (!readyDone && !bufferTimer) {
+                bufferTimer = window.setTimeout(markReady, 1200);
+              }
+            }, { once: true });
+          }
+        } else {
+          if (video.readyState >= 2) markReady();
+          video.addEventListener('loadeddata', markReady, { once: true });
+          video.addEventListener('canplay', markReady, { once: true });
+        }
+
         video.addEventListener('loadedmetadata', applyRate);
-        video.addEventListener('loadeddata', markReady, { once: true });
-        video.addEventListener('canplay', markReady, { once: true });
         video.addEventListener('play', applyRate);
         video.addEventListener('error', () => video.classList.remove('is-ready'));
 
@@ -501,24 +549,6 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           });
         }
       });
-
-      const syncMedia = () => {
-        for (const ctrl of canvasControllers) {
-          const videoReady = ctrl.sceneIdx >= 1 && Boolean(sceneVideos[ctrl.sceneIdx]?.classList.contains('is-ready'));
-          const shouldRun = stageVisible && sceneWeights[ctrl.sceneIdx] > 0.02 && !(isMobileTouch && videoReady);
-          ctrl.sync(shouldRun);
-        }
-        sceneVideos.forEach((video, i) => {
-          if (!video) return;
-          const shouldPlay = !prefersReduced && stageVisible && sceneWeights[i] > 0.02;
-          if (shouldPlay) {
-            if (i >= 1 && video.dataset.finished === '1') return;
-            if (video.paused) video.play().catch(() => {});
-          } else if (!video.paused) {
-            video.pause();
-          }
-        });
-      };
 
       if (scrollPainting && 'IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
