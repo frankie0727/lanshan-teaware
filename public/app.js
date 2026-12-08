@@ -1895,13 +1895,14 @@ function initLenisAndGSAP() {
   });
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchOrMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
   if (reduced) return;
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  if (typeof Lenis !== 'undefined') {
+  if (!isTouchOrMobile && typeof Lenis !== 'undefined') {
     lenisInstance = new Lenis({
       duration: 1.15,
       easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

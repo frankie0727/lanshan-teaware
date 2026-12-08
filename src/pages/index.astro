@@ -340,6 +340,7 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
   <script slot="scripts" is:inline>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobileTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
       const scrollPainting = document.getElementById('scrollPainting');
       const stageViewport = document.getElementById('scrollStageViewport');
       const scenes = Array.from(document.querySelectorAll('.scene-layer'));
@@ -503,7 +504,9 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
       const syncMedia = () => {
         for (const ctrl of canvasControllers) {
-          ctrl.sync(stageVisible && sceneWeights[ctrl.sceneIdx] > 0.02);
+          const videoReady = ctrl.sceneIdx >= 1 && Boolean(sceneVideos[ctrl.sceneIdx]?.classList.contains('is-ready'));
+          const shouldRun = stageVisible && sceneWeights[ctrl.sceneIdx] > 0.02 && !(isMobileTouch && videoReady);
+          ctrl.sync(shouldRun);
         }
         sceneVideos.forEach((video, i) => {
           if (!video) return;
@@ -534,15 +537,18 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
           const resizeDust = () => {
             const r = stageViewport.getBoundingClientRect();
+            const nextW = Math.max(1, r.width);
+            const nextH = Math.max(1, r.height);
+            if (dw > 0 && Math.abs(nextW - dw) <= 2 && Math.abs(nextH - dh) <= 100) return;
             ddpr = Math.min(window.devicePixelRatio || 1, 2);
-            dw = Math.max(1, r.width);
-            dh = Math.max(1, r.height);
+            dw = nextW;
+            dh = nextH;
             heroDustCanvas.width = Math.round(dw * ddpr);
             heroDustCanvas.height = Math.round(dh * ddpr);
             dctx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
           };
 
-          const moteCount = window.innerWidth < 768 ? 34 : 56;
+          const moteCount = isMobileTouch ? 18 : 56;
           const motes = Array.from({ length: moteCount }, (_, idx) => {
             const depth = idx < moteCount * 0.45 ? 0.45 : idx < moteCount * 0.82 ? 0.8 : 1.25;
             return {
@@ -625,9 +631,12 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           let mw = 0, mh = 0, mdpr = 1, mActive = false, mRaf = 0, mLast = 0, mTime = 0;
           const resizeMist = () => {
             const r = stageViewport.getBoundingClientRect();
+            const nextW = Math.max(1, r.width);
+            const nextH = Math.max(1, r.height);
+            if (mw > 0 && Math.abs(nextW - mw) <= 2 && Math.abs(nextH - mh) <= 100) return;
             mdpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            mw = Math.max(1, r.width);
-            mh = Math.max(1, r.height);
+            mw = nextW;
+            mh = nextH;
             beforeMistCanvas.width = Math.round(mw * mdpr);
             beforeMistCanvas.height = Math.round(mh * mdpr);
             mctx.setTransform(mdpr, 0, 0, mdpr, 0, 0);
@@ -702,9 +711,12 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
           const resizeSmoke = () => {
             const rect = stageViewport.getBoundingClientRect();
+            const nextW = Math.max(1, rect.width);
+            const nextH = Math.max(1, rect.height);
+            if (width > 0 && Math.abs(nextW - width) <= 2 && Math.abs(nextH - height) <= 100) return;
             dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = Math.max(1, rect.width);
-            height = Math.max(1, rect.height);
+            width = nextW;
+            height = nextH;
             smokeCanvas.width = Math.round(width * dpr);
             smokeCanvas.height = Math.round(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -845,9 +857,12 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
           let cw = 0, ch = 0, cdpr = 1, cActive = false, cRaf = 0, cLast = 0, cTime = 0;
           const resizeCloud = () => {
             const r = stageViewport.getBoundingClientRect();
+            const nextW = Math.max(1, r.width);
+            const nextH = Math.max(1, r.height);
+            if (cw > 0 && Math.abs(nextW - cw) <= 2 && Math.abs(nextH - ch) <= 100) return;
             cdpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            cw = Math.max(1, r.width);
-            ch = Math.max(1, r.height);
+            cw = nextW;
+            ch = nextH;
             afterCloudCanvas.width = Math.round(cw * cdpr);
             afterCloudCanvas.height = Math.round(ch * cdpr);
             cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
@@ -946,23 +961,24 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
             const bg = sceneBgs[i];
             const video = sceneVideos[i];
-            const scale = d < 0 ? 1.02 + Math.min(1, -d) * 0.07 : 1.02 - Math.min(1, d) * 0.05;
-            const blurPx = d < 0 ? Math.min(1, -d) * 5 : Math.min(1, d) * 4;
-            const bgTransform = `scale(${scale.toFixed(4)})`;
-            const bgFilter = blurPx > 0.15
-              ? `saturate(0.84) contrast(1.04) sepia(0.08) blur(${blurPx.toFixed(2)}px)`
-              : 'saturate(0.84) contrast(1.04) sepia(0.08)';
-            if (bg) {
-              bg.style.transform = bgTransform;
-              bg.style.filter = bgFilter;
-            }
-            if (video) {
-              video.style.transform = bgTransform;
-              video.style.filter = bgFilter;
+            if (isMobileTouch || w > 0.005) {
+              const scale = d < 0 ? 1.02 + Math.min(1, -d) * 0.07 : 1.02 - Math.min(1, d) * 0.05;
+              const bgTransform = `scale(${scale.toFixed(4)})`;
+              if (bg) bg.style.transform = bgTransform;
+              if (video) video.style.transform = bgTransform;
+
+              if (!isMobileTouch) {
+                const blurPx = d < 0 ? Math.min(1, -d) * 5 : Math.min(1, d) * 4;
+                const bgFilter = blurPx > 0.15
+                  ? `saturate(0.84) contrast(1.04) sepia(0.08) blur(${blurPx.toFixed(2)}px)`
+                  : 'saturate(0.84) contrast(1.04) sepia(0.08)';
+                if (bg) bg.style.filter = bgFilter;
+                if (video) video.style.filter = bgFilter;
+              }
             }
 
             const copy = sceneCopies[i];
-            if (copy) {
+            if (copy && (isMobileTouch || w > 0.005)) {
               copy.style.transform = `translate3d(0, ${(-d * 24).toFixed(2)}px, 0)`;
             }
           });
@@ -1007,8 +1023,17 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
         });
       }
 
-      window.addEventListener('scroll', updateStage, { passive: true });
-      window.addEventListener('resize', updateStage, { passive: true });
+      let stageRaf = 0;
+      const scheduleStageUpdate = () => {
+        if (stageRaf) return;
+        stageRaf = window.requestAnimationFrame(() => {
+          stageRaf = 0;
+          updateStage();
+        });
+      };
+
+      window.addEventListener('scroll', scheduleStageUpdate, { passive: true });
+      window.addEventListener('resize', scheduleStageUpdate, { passive: true });
       updateStage();
 
       const footerEl = document.querySelector('footer');

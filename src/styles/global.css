@@ -57,13 +57,14 @@ html.theme-dark .always-dark-section {
 html {
   background-color: var(--color-plaster);
   color: var(--color-ink);
+  overscroll-behavior-y: none;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 body {
   font-family: "Inter", "Noto Sans TC", sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -223,6 +224,12 @@ body.is-loaded .delay-3 { transition-delay: 0.5s; }
 .mat-fade.is-swapping {
   opacity: 0;
   transform: translateY(8px);
+}
+
+#siteHeader {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: background-color;
 }
 
 header.is-scrolled {
