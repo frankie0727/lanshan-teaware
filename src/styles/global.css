@@ -339,8 +339,22 @@ body[data-page="index"] header.is-scrolled {
   box-shadow: 0 0 10px rgba(125, 155, 138, 0.65);
 }
 
+@media (max-width: 767px) {
+  html.is-index-page {
+    scroll-snap-type: y mandatory;
+  }
+  html.is-index-page .mobile-snap-stop {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  html.is-index-page footer {
+    scroll-snap-align: start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  html.is-index-page { scroll-snap-type: none !important; }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;

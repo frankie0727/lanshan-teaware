@@ -117,13 +117,13 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
   </style>
 
   <!-- 單一固定視口長卷舞台：四境水墨溶鏡無縫切換 × 毛筆字逐字書寫動畫 -->
-  <div id="scrollPainting" class="scroll-runway relative bg-[#141311] text-[#F4F1EA] h-[360svh] md:h-[420svh]">
+  <div id="scrollPainting" class="scroll-runway relative bg-[#141311] text-[#F4F1EA] h-[400svh] md:h-[420svh]">
 
-    <!-- 隱藏章節定位錨點 -->
-    <div id="hero" class="scene-anchor absolute top-0 left-0 w-px h-px pointer-events-none" aria-hidden="true"></div>
-    <div id="secBefore" class="scene-anchor absolute top-[26%] left-0 w-px h-px pointer-events-none" aria-hidden="true"></div>
-    <div id="teaSmokeSection" class="scene-anchor absolute top-[52%] left-0 w-px h-px pointer-events-none" aria-hidden="true"></div>
-    <div id="secAfter" class="scene-anchor absolute top-[76%] left-0 w-px h-px pointer-events-none" aria-hidden="true"></div>
+    <!-- 隱藏章節定位錨點（手機版同步作為一滑一境的 Scroll Snap 停駐點） -->
+    <div id="hero" class="scene-anchor mobile-snap-stop absolute top-0 left-0 h-[100svh] w-full md:h-px md:w-px pointer-events-none" aria-hidden="true"></div>
+    <div id="secBefore" class="scene-anchor mobile-snap-stop absolute top-[25%] left-0 h-[100svh] w-full md:top-[26%] md:h-px md:w-px pointer-events-none" aria-hidden="true"></div>
+    <div id="teaSmokeSection" class="scene-anchor mobile-snap-stop absolute top-[50%] left-0 h-[100svh] w-full md:top-[52%] md:h-px md:w-px pointer-events-none" aria-hidden="true"></div>
+    <div id="secAfter" class="scene-anchor mobile-snap-stop absolute top-[75%] left-0 h-[100svh] w-full md:top-[76%] md:h-px md:w-px pointer-events-none" aria-hidden="true"></div>
 
     <div id="scrollStageViewport" class="scroll-stage-viewport sticky top-0 h-[100svh] w-full overflow-hidden bg-[#141311]">
 
@@ -347,6 +347,9 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
   <script slot="scripts" is:inline>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        document.documentElement.classList.add('is-index-page');
+      }
       const isMobileTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
       const scrollPainting = document.getElementById('scrollPainting');
       const stageViewport = document.getElementById('scrollStageViewport');
@@ -933,7 +936,9 @@ const afterTitle = await resolveOptimizedImage(home.afterTitleImg, [640, 1024]);
 
       const updateStage = () => {
         if (!scrollPainting) return;
-        const scrollable = Math.max(1, scrollPainting.offsetHeight - window.innerHeight);
+        const scrollable = window.innerWidth < 768
+          ? Math.max(1, (scrollPainting.offsetHeight / 4) * 3)
+          : Math.max(1, scrollPainting.offsetHeight - window.innerHeight);
         const passed = Math.min(scrollable, Math.max(0, -scrollPainting.getBoundingClientRect().top));
         const p = passed / scrollable;
 
