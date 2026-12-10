@@ -65,7 +65,9 @@ const navItems = [
 ];
 
 const resolvedOgImage = ogImage
-  ? (/^https?:\/\//i.test(ogImage) ? ogImage : `${base}/${ogImage.replace(/^\.\//, '').replace(/^\/+/, '')}`)
+  ? (/^https?:\/\//i.test(ogImage) || (base && ogImage.startsWith(`${base}/`))
+      ? ogImage
+      : `${base}/${ogImage.replace(/^\.\//, '').replace(/^\/+/, '')}`)
   : undefined;
 ---
 <!DOCTYPE html>
