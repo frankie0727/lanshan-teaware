@@ -35,7 +35,7 @@ const bodyHtml = Array.isArray(article.sections) && article.sections.length > 0
   ogDescription={article.excerpt || article.title}
   ogImage={article.coverFallback}
 >
-  <article id="articleDetail" class="max-w-3xl mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
+  <article id="articleDetail" data-prerendered="true" class="max-w-3xl mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.18em] text-stoneLight">
         <a href={backUrl} class="arch-link text-ink hover:text-celadon py-1">← 返回{article.subCategory || article.category || '茶席誌'}</a>

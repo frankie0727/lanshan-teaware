@@ -1570,7 +1570,7 @@ function renderArticles() {
 
 function renderArticleDetailPage() {
   const container = document.getElementById('articleDetail');
-  if (!container) return;
+  if (!container || container.dataset.prerendered === 'true' || container.children.length > 0) return;
   const params = new URLSearchParams(location.search);
   const id = params.get('id');
   const idx = id ? ARTICLES.findIndex(x => x.id === id) : 0;
@@ -1629,13 +1629,13 @@ function renderArticleDetailPage() {
         <div>
           ${prev ? `
             <div class="text-stoneLight tracking-[0.16em] mb-2">上一篇</div>
-            <a href="article.html?id=${encodeURIComponent(prev.id)}" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${prev.title}</a>
+            <a href="${ROOT_PREFIX}articles/${encodeURIComponent(prev.id)}.html" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${prev.title}</a>
           ` : ''}
         </div>
         <div class="sm:text-right">
           ${next ? `
             <div class="text-stoneLight tracking-[0.16em] mb-2">下一篇</div>
-            <a href="article.html?id=${encodeURIComponent(next.id)}" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${next.title}</a>
+            <a href="${ROOT_PREFIX}articles/${encodeURIComponent(next.id)}.html" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${next.title}</a>
           ` : ''}
         </div>
       </nav>
