@@ -1336,7 +1336,7 @@ function getSubCategoriesFor(cat) {
     .filter(a => (cat === 'all' || a.category === cat) && a.subCategory && a.subCategory.trim())
     .map(a => a.subCategory.trim());
   const configuredSubs = (CATEGORY_CONFIG.articleSubCategories || []).map(c => c.name);
-  const base = cat === '探索六大茶系' ? (configuredSubs.length ? configuredSubs : DEFAULT_TEA_SUBS) : [];
+  const base = cat === '茶學工藝' ? (configuredSubs.length ? configuredSubs : DEFAULT_TEA_SUBS) : [];
   return Array.from(new Set([...base, ...dynamic]));
 }
 
@@ -1357,7 +1357,7 @@ function renderArticleSubTabs() {
   wrap.classList.remove('hidden');
   const allActive = articleState.subCategory === 'all';
   wrap.innerHTML = [
-    `<span class="text-stoneLight mr-1">${articleState.category === '探索六大茶系' ? '六大茶系：' : '小分類：'}</span>`,
+    `<span class="text-stoneLight mr-1">${articleState.category === '茶學工藝' ? '六大茶系：' : '小分類：'}</span>`,
     `<button type="button" data-art-sub="all" aria-pressed="${allActive}" class="art-sub-pill px-3 py-1.5 cursor-pointer transition-colors border ${allActive ? 'border-ink bg-ink text-plaster' : 'border-hairline text-stone hover:border-ink'}">全部</button>`,
     ...subs.map(sub => {
       const active = articleState.subCategory === sub;

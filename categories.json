@@ -6,17 +6,15 @@
     { "name": "茶盤", "label": "乾泡茶盤" }
   ],
   "articleCategories": [
-    { "name": "探索六大茶系" },
     { "name": "器物誌" },
-    { "name": "茶席手記" },
-    { "name": "泥料研究" },
-    { "name": "主理人專欄" }
+    { "name": "茶學工藝" },
+    { "name": "茶席手記" }
   ],
   "articleSubCategories": [
     { "name": "綠茶" },
     { "name": "白茶" },
     { "name": "黃茶" },
-    { "name": "青茶／烏龍茶" },
+    { "name": "烏龍茶" },
     { "name": "紅茶" },
     { "name": "黑茶" }
   ]
