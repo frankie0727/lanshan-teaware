@@ -64,6 +64,13 @@ const navItems = [
   { href: `${base}/exhibition.html`, label: '主理人', key: 'exhibition' },
 ];
 
+const teaBeautyTabs = [
+  { href: `${base}/teaset.html`, label: '布席品茗', key: 'teaset' },
+  { href: `${base}/events.html`, label: '活動茶席', key: 'events' },
+  { href: `${base}/wedding.html`, label: '婚禮茶席', key: 'wedding' },
+];
+const isTeaBeautyPage = page === 'philosophy' || teaBeautyTabs.some((t) => t.key === page);
+
 const resolvedOgImage = ogImage
   ? (/^https?:\/\//i.test(ogImage) || (base && ogImage.startsWith(`${base}/`))
       ? ogImage
@@ -119,16 +126,16 @@ const resolvedOgImage = ogImage
 
       <nav aria-label="主導覽" class="hidden md:flex items-center gap-10 text-xs tracking-[0.2em]">
         {navItems.map((item) => {
-          const isActive = page === item.key || (page === 'article' && item.key === 'journal');
+          const isActive = (item.key === 'philosophy' && isTeaBeautyPage) || page === item.key || (page === 'article' && item.key === 'journal');
           if (item.key === 'philosophy') {
             return (
               <div class="nav-dropdown relative">
                 <a href={item.href} class={`nav-link arch-link py-2 ${isActive ? 'is-active font-medium' : ''}`}>{item.label}</a>
                 <div class="nav-dropdown-menu absolute left-0 top-full pt-3 z-50">
                   <div class="nav-glass-panel py-1.5 text-xs tracking-[0.14em]">
-                    <a href={`${base}/teaset.html`} class="nav-glass-item block px-4 py-2.5 transition-colors">布席品茗</a>
-                    <a href={`${base}/philosophy.html`} class="nav-glass-item block px-4 py-2.5 transition-colors">活動茶席</a>
-                    <a href={`${base}/philosophy.html`} class="nav-glass-item block px-4 py-2.5 transition-colors">婚禮茶席</a>
+                    {teaBeautyTabs.map((sub) => (
+                      <a href={sub.href} class={`nav-glass-item block px-4 py-2.5 transition-colors ${page === sub.key ? 'font-medium text-celadon' : ''}`}>{sub.label}</a>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -164,7 +171,7 @@ const resolvedOgImage = ogImage
 
     <nav aria-label="行動版主導覽" class="md:hidden max-w-[1400px] mx-auto px-6 pb-3 flex items-center justify-between gap-2 text-xs tracking-[0.12em]">
       {navItems.map((item) => {
-        const isActive = page === item.key || (page === 'article' && item.key === 'journal');
+        const isActive = (item.key === 'philosophy' && isTeaBeautyPage) || page === item.key || (page === 'article' && item.key === 'journal');
         return (
           <a href={item.href} class={`py-1.5 ${isActive ? 'font-medium text-celadon' : ''}`}>{item.label}</a>
         );
@@ -181,7 +188,19 @@ const resolvedOgImage = ogImage
 
     <div id="mobileMenu" class="hidden md:hidden bg-plaster text-ink border-b border-hairline px-6 py-6 space-y-2 text-sm tracking-[0.18em]">
       {navItems.map((item) => {
-        const isActive = page === item.key || (page === 'article' && item.key === 'journal');
+        const isActive = (item.key === 'philosophy' && isTeaBeautyPage) || page === item.key || (page === 'article' && item.key === 'journal');
+        if (item.key === 'philosophy') {
+          return (
+            <div>
+              <a href={item.href} class={`block py-2.5 mobile-nav-link ${isActive ? 'font-medium text-celadon' : ''}`}>{item.label}</a>
+              <div class="pl-4 space-y-1 border-l border-hairline ml-1 mb-1">
+                {teaBeautyTabs.map((sub) => (
+                  <a href={sub.href} class={`block py-1.5 text-xs mobile-nav-link ${page === sub.key ? 'font-medium text-celadon' : 'text-stone'}`}>{sub.label}</a>
+                ))}
+              </div>
+            </div>
+          );
+        }
         return (
           <a href={item.href} class={`block py-2.5 mobile-nav-link ${isActive ? 'font-medium text-celadon' : ''}`}>{item.label}</a>
         );
