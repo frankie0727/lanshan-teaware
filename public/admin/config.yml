@@ -191,7 +191,7 @@ collections:
 
   - name: "pages"
     label: "頁面內容與全站設定"
-    description: "直接編輯首頁四境、主理人、空間哲學、泥料圖鑑與全站頁尾資訊"
+    description: "直接編輯首頁四境、主理人、茶席之美、泥料圖鑑與全站頁尾資訊"
     files:
       - name: "site"
         label: "全站標題與頁尾設定"
@@ -263,7 +263,7 @@ collections:
           - { label: "常用器規格", name: "featuredSub", widget: "string" }
 
       - name: "philosophy"
-        label: "空間哲學頁面"
+        label: "茶席之美頁面"
         file: "content/pages/philosophy.json"
         fields:
           - { label: "SEO 頁面標題", name: "seoTitle", widget: "string" }
