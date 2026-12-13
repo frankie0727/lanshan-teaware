@@ -1390,11 +1390,11 @@ function renderJournalNavMenus() {
       }
       return `
         <div class="nav-sub-item relative">
-          <a href="${url}" class="nav-glass-item flex items-center justify-between px-4 py-2.5 transition-colors">
+          <a href="${url}" class="nav-glass-item flex items-center justify-between gap-4 px-4 py-2.5 transition-colors">
             <span>${cat}</span>
             <span class="nav-glass-arrow text-[10px]">›</span>
           </a>
-          <div class="nav-sub-menu absolute left-full top-0 pl-1.5 w-44 z-50">
+          <div class="nav-sub-menu absolute left-full top-0 pl-1.5 z-50">
             <div class="nav-glass-panel py-1.5">
               ${subs.map(sub => `
                 <a href="${jBase}?cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(sub)}" class="nav-glass-item block px-4 py-2 transition-colors">${sub}</a>
