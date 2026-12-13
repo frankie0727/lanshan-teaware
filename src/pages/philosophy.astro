@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 <BaseLayout
   title="茶席之美｜嵐山器室 LANSHAN ATELIER"
@@ -13,7 +15,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </header>
 
     <ul class="divide-y divide-hairline border-b border-hairline mt-4 reveal-fade">
-      <li class="py-7 font-editorial text-lg sm:text-xl text-ink tracking-[0.06em]">布席品茗 — 認識茶與器，親手布置一席</li>
+      <li>
+        <a href={`${base}/teaset.html`} class="py-7 flex items-center justify-between gap-4 font-editorial text-lg sm:text-xl text-ink hover:text-celadon transition-colors tracking-[0.06em] group">
+          <span>布席品茗 — 認識茶與器，親手布置一席</span>
+          <span class="text-sm text-stoneLight group-hover:text-celadon group-hover:translate-x-1 transition-all" aria-hidden="true">→</span>
+        </a>
+      </li>
       <li class="py-7 font-editorial text-lg sm:text-xl text-ink tracking-[0.06em]">活動茶席 — 為會場安頓一席茶</li>
       <li class="py-7 font-editorial text-lg sm:text-xl text-ink tracking-[0.06em]">婚禮茶席 — 喜日奉茶，一席清香</li>
     </ul>
