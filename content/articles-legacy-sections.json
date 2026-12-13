@@ -883,26 +883,10 @@
                                      "text":  "器物之美，不在新，而在用久了之後，與人相處出的光澤。"
                                  },
                                  {
-                                     "type":  "magazineVisualSplit",
-                                     "title":  "茶席時間手札",
-                                     "items":  [
-                                                   {
-                                                       "label":  "盛岡",
-                                                       "detail":  "江戶初期南部氏延請鑄匠，四百年黑鐵"
-                                                   },
-                                                   {
-                                                       "label":  "燒型",
-                                                       "detail":  "河砂黏土砂模，一千五百度鐵水澆鑄"
-                                                   },
-                                                   {
-                                                       "label":  "霰紋",
-                                                       "detail":  "約三千凸點，增厚保溫如冬霜"
-                                                   },
-                                                   {
-                                                       "label":  "釜燒",
-                                                       "detail":  "炭火氧化膜，防鏽護壺靠耐心"
-                                                   }
-                                               ]
+                                     "type":  "figureWide",
+                                     "src":  "./images/a16_tetsubin_care_card.jpg",
+                                     "alt":  "茶席小卡：養鐵壺三件事——倒乾、開蓋、餘溫",
+                                     "caption":  "FIG. 03 — 養鐵壺，三件事"
                                  }
                              ]
             }
