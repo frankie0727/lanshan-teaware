@@ -121,8 +121,8 @@ export function renderEditorialSections(sections: any[]): string {
         const srcset = sec.optimizedSrcSet ? ` srcset="${escapeHtml(sec.optimizedSrcSet)}" sizes="(min-width: 768px) 800px, 94vw"` : '';
         return `
           <figure class="my-14 sm:-mx-10 space-y-3">
-            <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
-              <img src="${src}"${srcset} alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+            <div class="bg-plasterDeep overflow-hidden border border-hairline">
+              <img src="${src}"${srcset} alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-auto block" />
             </div>
             <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed px-1">${escapeHtml(sec.caption || '')}</figcaption>
           </figure>
