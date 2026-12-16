@@ -8,6 +8,21 @@ const categories = getCategoryConfig().articleCategories || [];
 const firstPage = articles.slice(0, 5);
 const firstArt = firstPage[0];
 const totalPages = Math.max(1, Math.ceil(articles.length / 5));
+const siteRootUrl = Astro.site ? new URL(`${base}/`, Astro.site).toString() : `${base}/`;
+const journalJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '嵐山器室 LANSHAN ATELIER',
+    url: siteRootUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '嵐山器室 LANSHAN ATELIER',
+    url: siteRootUrl,
+  },
+];
 ---
 <BaseLayout
   title="茶席誌｜嵐山器室 LANSHAN ATELIER"
@@ -17,7 +32,9 @@ const totalPages = Math.max(1, Math.ceil(articles.length / 5));
   ogTitle="茶席誌｜嵐山器室 LANSHAN ATELIER"
   ogDescription="茶席手記、六大茶系探索與器物選配專欄。"
   ogImage="images/tea_01.jpg"
+  jsonLd={journalJsonLd}
 >
+  <link slot="head-extra" rel="alternate" type="application/rss+xml" title="嵐山器室茶席誌 RSS" href={`${base}/rss.xml`} />
   <section id="journal" class="max-w-[1400px] mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
     <div class="pb-10 mb-8 border-b border-hairline flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal-fade">
       <div>

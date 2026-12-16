@@ -29,3 +29,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow
+        if: success()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = fs.readFileSync("astro.config.mjs", "utf8");
+            const siteMatch = cfg.match(/site:\s*[\x27"]([^\x27"]+)[\x27"]/);
+            const baseMatch = cfg.match(/base:\s*[\x27"]([^\x27"]+)[\x27"]/);
+            const origin = (siteMatch ? siteMatch[1] : "https://frankie0727.github.io").replace(/\/+$/, "");
+            const base = (baseMatch ? baseMatch[1] : "/lanshan-teaware").replace(/\/+$/, "");
+            const host = new URL(origin).host;
+            const key = "8f3c9a1e4b7d2056a1c8e3f9b2d40715";
+            const keyLocation = `${origin}${base}/${key}.txt`;
+            const articlesDir = "content/articles";
+            const files = fs.existsSync(articlesDir) ? fs.readdirSync(articlesDir).filter(f => f.endsWith(".md") || f.endsWith(".json")) : [];
+            const ids = files.map(f => f.replace(/\.(md|json)$/, ""));
+            const urlList = ids.map(id => `${origin}${base}/articles/${encodeURIComponent(id)}.html`);
+            if (urlList.length === 0) process.exit(0);
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify({ host, key, keyLocation, urlList })
+            }).then(async r => {
+              console.log("IndexNow status:", r.status, await r.text());
+            }).catch(err => console.error("IndexNow error:", err));
+          '

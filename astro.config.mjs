@@ -16,12 +16,14 @@ export default defineConfig({
       filter: (page) =>
         !page.endsWith('/article') && !page.endsWith('/article.html'),
       serialize(item) {
+        const lastmod = item.lastmod || new Date().toISOString();
         if (item.url.endsWith('/lanshan-teaware/') || item.url.endsWith('.html')) {
-          return item;
+          return { ...item, lastmod };
         }
         return {
           ...item,
           url: `${item.url.replace(/\/+$/, '')}.html`,
+          lastmod,
         };
       },
     }),

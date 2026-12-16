@@ -5,17 +5,24 @@ import { renderEditorialSections, renderMdBody } from '../../lib/articlesRender'
 
 export async function getStaticPaths() {
   const articles = await getAllArticles();
-  return articles.map((article, idx) => ({
-    params: { id: article.id },
-    props: {
-      article,
-      prev: idx > 0 ? articles[idx - 1] : null,
-      next: idx < articles.length - 1 ? articles[idx + 1] : null,
-    },
-  }));
+  return articles.map((article, idx) => {
+    const others = articles.filter((a) => a.id !== article.id);
+    const sameCat = others.filter((a) => a.category && a.category === article.category);
+    const diffCat = others.filter((a) => !a.category || a.category !== article.category);
+    const related = [...sameCat, ...diffCat].slice(0, 3);
+    return {
+      params: { id: article.id },
+      props: {
+        article,
+        prev: idx > 0 ? articles[idx - 1] : null,
+        next: idx < articles.length - 1 ? articles[idx + 1] : null,
+        related,
+      },
+    };
+  });
 }
 
-const { article, prev, next } = Astro.props;
+const { article, prev, next, related } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const catLabel = article.subCategory ? `${article.category} / ${article.subCategory}` : article.category;
 const backUrl = article.category
@@ -25,6 +32,39 @@ const backUrl = article.category
 const bodyHtml = Array.isArray(article.sections) && article.sections.length > 0
   ? renderEditorialSections(article.sections)
   : `<div class="space-y-6">${await renderMdBody(article.body || '')}</div>`;
+
+const pageUrl = Astro.site
+  ? new URL(`${base}/articles/${encodeURIComponent(article.id)}.html`, Astro.site).toString()
+  : `${base}/articles/${encodeURIComponent(article.id)}.html`;
+const rawCover = article.coverFallback || article.cover || '';
+const absCover = rawCover
+  ? (/^https?:\/\//i.test(rawCover)
+      ? rawCover
+      : (Astro.site
+          ? new URL(rawCover.startsWith(`${base}/`) ? rawCover : `${base}/${rawCover.replace(/^\.\//, '').replace(/^\/+/, '')}`, Astro.site).toString()
+          : rawCover))
+  : undefined;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.excerpt || article.title,
+  ...(absCover ? { image: absCover } : {}),
+  datePublished: article.date,
+  author: {
+    '@type': 'Organization',
+    name: '嵐山器室',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: '嵐山器室 LANSHAN ATELIER',
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
+  },
+};
 ---
 <BaseLayout
   title={`${article.title}｜茶席誌｜嵐山器室 LANSHAN ATELIER`}
@@ -34,6 +74,8 @@ const bodyHtml = Array.isArray(article.sections) && article.sections.length > 0
   ogTitle={`${article.title}｜嵐山器室 LANSHAN ATELIER`}
   ogDescription={article.excerpt || article.title}
   ogImage={article.coverFallback}
+  publishedTime={article.date}
+  jsonLd={articleJsonLd}
 >
   <article id="articleDetail" data-prerendered="true" class="max-w-3xl mx-auto px-6 md:px-12 pt-36 pb-28 md:pb-36">
     <div class="space-y-6">
@@ -81,6 +123,24 @@ const bodyHtml = Array.isArray(article.sections) && article.sections.length > 0
           )}
         </div>
       </nav>
+
+      {related && related.length > 0 && (
+        <section aria-label="相關文章" class="mt-14 pt-10 border-t border-hairline">
+          <div class="text-xs tracking-[0.18em] text-stoneLight mb-6">相關文章</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {related.map((rel) => (
+              <a href={`${base}/articles/${encodeURIComponent(rel.id)}.html`} class="group block space-y-2">
+                <div class="text-[11px] tracking-[0.14em] text-stoneLight tabular-nums">
+                  {rel.date}{rel.category ? `・${rel.category}` : ''}
+                </div>
+                <div class="font-editorial text-base text-ink group-hover:text-celadon transition-colors leading-snug">
+                  {rel.title}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </article>
 </BaseLayout>
