@@ -11,7 +11,20 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 >
   <section class="always-dark-section buxi-hero" aria-label="布席品茗">
     <video
-      class="buxi-hero-video buxi-hero-video--desktop"
+      id="buxiIdleDesktop"
+      class="buxi-hero-video buxi-hero-video--desktop buxi-hero-video--idle"
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src={`${base}/videos/buxi-hero-idle.mp4`} type="video/mp4" />
+    </video>
+
+    <video
+      id="buxiIntroDesktop"
+      class="buxi-hero-video buxi-hero-video--desktop buxi-hero-video--intro"
       autoplay
       muted
       playsinline
@@ -23,7 +36,20 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     </video>
 
     <video
-      class="buxi-hero-video buxi-hero-video--mobile"
+      id="buxiIdleMobile"
+      class="buxi-hero-video buxi-hero-video--mobile buxi-hero-video--idle"
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src={`${base}/videos/buxi-hero-mobile-idle.mp4`} type="video/mp4" />
+    </video>
+
+    <video
+      id="buxiIntroMobile"
+      class="buxi-hero-video buxi-hero-video--mobile buxi-hero-video--intro"
       autoplay
       muted
       playsinline
@@ -44,6 +70,50 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   </section>
 </BaseLayout>
 
+<script>
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const intro = document.getElementById(
+    isMobile ? 'buxiIntroMobile' : 'buxiIntroDesktop'
+  ) as HTMLVideoElement | null;
+  const idle = document.getElementById(
+    isMobile ? 'buxiIdleMobile' : 'buxiIdleDesktop'
+  ) as HTMLVideoElement | null;
+
+  if (intro && idle) {
+    let idleStarted = false;
+    let switched = false;
+
+    const startIdle = () => {
+      if (idleStarted) return;
+      idleStarted = true;
+      idle.play().catch(() => {});
+    };
+
+    const crossfadeToIdle = () => {
+      if (switched) return;
+      switched = true;
+      startIdle();
+      intro.classList.add('is-faded-out');
+    };
+
+    intro.addEventListener('timeupdate', () => {
+      if (!intro.duration || !Number.isFinite(intro.duration)) return;
+      const remaining = intro.duration - intro.currentTime;
+      if (remaining <= 0.6) startIdle();
+      if (remaining <= 0.25 && idle.readyState >= 2) crossfadeToIdle();
+    });
+
+    intro.addEventListener('ended', () => {
+      if (idle.readyState >= 2) {
+        crossfadeToIdle();
+      } else {
+        startIdle();
+        idle.addEventListener('canplay', crossfadeToIdle, { once: true });
+      }
+    });
+  }
+</script>
+
 <style>
   .buxi-hero {
     position: relative;
@@ -63,6 +133,17 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   }
   .buxi-hero-video--mobile {
     display: none;
+  }
+  .buxi-hero-video--idle {
+    z-index: 0;
+  }
+  .buxi-hero-video--intro {
+    z-index: 1;
+    opacity: 1;
+    transition: opacity 0.28s ease-out;
+  }
+  .buxi-hero-video--intro.is-faded-out {
+    opacity: 0;
   }
   /* 左上暗部柔和漸層確保字可讀，不壓暗整個畫面 */
   .buxi-hero::after {
