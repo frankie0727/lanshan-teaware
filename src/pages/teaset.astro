@@ -9,26 +9,142 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   page="teaset"
   solidHeader={false}
 >
-  <section class="always-dark-section relative w-full h-[100svh] overflow-hidden bg-[#141311] text-[#F4F1EA]">
+  <section class="always-dark-section buxi-hero" aria-label="布席品茗">
     <video
+      class="buxi-hero-video buxi-hero-video--desktop"
       autoplay
       muted
       loop
       playsinline
       preload="auto"
+      poster={`${base}/images/anchor-clean.webp`}
       aria-hidden="true"
-      class="absolute inset-0 w-full h-full object-cover brightness-[0.82] pointer-events-none"
     >
-      <source src={`${base}/videos/teaset.mp4`} type="video/mp4" />
+      <source src={`${base}/videos/buxi-hero-clean.mp4`} type="video/mp4" />
     </video>
 
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#141311]/55 via-transparent to-[#141311]/80"></div>
+    <video
+      class="buxi-hero-video buxi-hero-video--mobile"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster={`${base}/images/anchor-mobile-clean.webp`}
+      aria-hidden="true"
+    >
+      <source src={`${base}/videos/buxi-hero-mobile-clean.mp4`} type="video/mp4" />
+    </video>
 
-    <div class="relative z-10 max-w-[1400px] mx-auto h-full px-6 md:px-14 pt-24 pb-12 md:pt-28 md:pb-16 flex flex-col justify-end">
-      <div class="max-w-xl space-y-4">
-        <h1 class="font-editorial text-4xl sm:text-6xl font-normal text-[#F4F1EA] leading-[1.25] tracking-[0.06em]">布席品茗</h1>
-        <p class="font-editorial text-sm sm:text-base tracking-[0.2em] text-[#F4F1EA]/85">認識茶與器，親手布置一席</p>
-      </div>
+    <h1 class="buxi-visually-hidden">席布展開，茶與器各就其位。認識茶席，親自布置一席。</h1>
+
+    <div class="buxi-lettering" aria-hidden="true">
+      <img class="buxi-line buxi-line-1" src={`${base}/images/buxi-calligraphy-lettering-v2.png`} alt="" />
+      <img class="buxi-line buxi-line-2" src={`${base}/images/buxi-calligraphy-lettering-v2.png`} alt="" />
+      <img class="buxi-line buxi-line-3" src={`${base}/images/buxi-calligraphy-lettering-v2.png`} alt="" />
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .buxi-hero {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: #101312;
+  }
+  .buxi-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .buxi-hero-video--mobile {
+    display: none;
+  }
+  /* 左上暗部柔和漸層確保字可讀，不壓暗整個畫面 */
+  .buxi-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 62% 58% at 18% 30%,
+      rgba(5, 8, 8, 0.42),
+      rgba(5, 8, 8, 0) 70%
+    );
+  }
+  .buxi-lettering {
+    position: absolute;
+    z-index: 2;
+    left: clamp(20px, 6vw, 115px);
+    top: clamp(110px, 15svh, 160px);
+    width: min(42vw, 800px);
+    aspect-ratio: 1533 / 1114;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+  }
+  .buxi-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: buxi-ink 1.6s ease-out forwards;
+  }
+  .buxi-line-1 {
+    clip-path: inset(0 0 42% 0);
+    animation-delay: 0.35s;
+  }
+  .buxi-line-2 {
+    clip-path: inset(50% 0 14% 0);
+    animation-delay: 1.15s;
+  }
+  .buxi-line-3 {
+    clip-path: inset(84% 0 0 0);
+    animation-delay: 2s;
+  }
+  @keyframes buxi-ink {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+  .buxi-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 768px) {
+    .buxi-hero-video--desktop {
+      display: none;
+    }
+    .buxi-hero-video--mobile {
+      display: block;
+    }
+    .buxi-lettering {
+      left: 6vw;
+      top: clamp(96px, 14svh, 130px);
+      width: 74vw;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .buxi-line {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
