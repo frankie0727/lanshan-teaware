@@ -855,26 +855,6 @@ function normalizeMediaPath(src) {
   return src;
 }
 
-async function loadRemoteCatalog() {
-  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && Array.isArray(window.__LANSHAN_DATA__.products)) return;
-  if (location.protocol === 'file:') return;
-  try {
-    const res = await fetch(ROOT_PREFIX + 'products.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
-    if (list.length > 0) {
-      PRODUCTS = list.map(p => ({
-        ...p,
-        img: normalizeMediaPath(p.img),
-        img2: normalizeMediaPath(p.img2)
-      }));
-      renderProducts();
-      renderCart();
-    }
-  } catch (e) {}
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   const curtain = document.getElementById('introCurtain');
   if (curtain) {
@@ -915,7 +895,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGuide('celadon', false);
   updateFilterUI();
   observeScrollAnimations();
-  loadRemoteCatalog();
   loadRemoteCategories();
 
   document.querySelectorAll('.cat-pill').forEach(btn => {
@@ -1114,8 +1093,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderJournalNavMenus();
   renderArticleSubTabs();
   renderArticles();
-  renderArticleDetailPage();
-  loadRemoteArticles();
   initThemeToggle();
   initLenisAndGSAP();
   initHorizontalShowcase();
@@ -1413,24 +1390,6 @@ function renderJournalNavMenus() {
   `;
 }
 
-async function loadRemoteArticles() {
-  if (typeof window !== 'undefined' && window.__LANSHAN_DATA__ && Array.isArray(window.__LANSHAN_DATA__.articles)) return;
-  if (location.protocol === 'file:') return;
-  try {
-    const res = await fetch(ROOT_PREFIX + 'articles.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
-    if (list.length > 0) {
-      ARTICLES = list.map(a => ({ ...a, cover: normalizeMediaPath(a.cover) }));
-      renderJournalNavMenus();
-      renderArticleSubTabs();
-      renderArticles();
-      renderArticleDetailPage();
-    }
-  } catch (e) {}
-}
-
 let activeJournalPreviewId = null;
 
 function renderJournalPreview(a) {
@@ -1568,295 +1527,12 @@ function renderArticles() {
   observeScrollAnimations();
 }
 
-function renderArticleDetailPage() {
-  const container = document.getElementById('articleDetail');
-  if (!container || container.dataset.prerendered === 'true' || container.children.length > 0) return;
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id');
-  const idx = id ? ARTICLES.findIndex(x => x.id === id) : 0;
-  const a = idx >= 0 ? ARTICLES[idx] : null;
-
-  if (!a) {
-    container.innerHTML = `
-      <div class="py-20 text-center space-y-6 border-y border-hairline">
-        <p class="font-editorial text-2xl text-ink">未尋得此篇文章</p>
-        <a href="${ROOT_PREFIX}journal.html" class="arch-link text-xs tracking-[0.2em] text-celadon py-2">返回茶席誌</a>
-      </div>
-    `;
-    return;
-  }
-
-  document.title = `${a.title}｜茶席誌｜嵐山器室 LANSHAN ATELIER`;
-  const catLabel = a.subCategory ? `${a.category} / ${a.subCategory}` : (a.category || '');
-  const backUrl = a.category
-    ? `${ROOT_PREFIX}journal.html?cat=${encodeURIComponent(a.category)}${a.subCategory ? `&sub=${encodeURIComponent(a.subCategory)}` : ''}`
-    : `${ROOT_PREFIX}journal.html`;
-
-  const bodyHtml = Array.isArray(a.sections) && a.sections.length > 0
-    ? renderEditorialSections(a.sections)
-    : `<div class="space-y-6">${renderMarkdownBody(a.body || '')}</div>`;
-
-  const prev = idx > 0 ? ARTICLES[idx - 1] : null;
-  const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
-
-  container.innerHTML = `
-    <div class="space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.18em] text-stoneLight">
-        <a href="${backUrl}" class="arch-link text-ink hover:text-celadon py-1">← 返回${a.subCategory || a.category || '茶席誌'}</a>
-        <div class="flex flex-wrap items-center gap-3">
-          ${a.readTime ? `<span class="text-stone">${a.readTime}</span>` : ''}
-          <span class="tabular-nums">${a.date || ''}・${catLabel}・${a.author || '嵐山器室'}</span>
-        </div>
-      </div>
-
-      <h1 class="font-editorial text-3xl sm:text-[42px] font-normal text-ink leading-[1.32] pt-2">
-        ${a.title}
-      </h1>
-
-      ${a.excerpt ? `<p class="text-sm sm:text-base text-stone leading-[1.95] border-l-2 border-celadon pl-5 py-1">${a.excerpt}</p>` : ''}
-
-      ${a.cover ? `
-        <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline my-10">
-          <img src="${a.cover}" alt="${a.title}" class="w-full h-full object-cover" />
-        </div>
-      ` : ''}
-
-      <div class="pt-2">
-        ${bodyHtml}
-      </div>
-
-      <nav aria-label="文章上下篇切換" class="mt-16 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs">
-        <div>
-          ${prev ? `
-            <div class="text-stoneLight tracking-[0.16em] mb-2">上一篇</div>
-            <a href="${ROOT_PREFIX}articles/${encodeURIComponent(prev.id)}.html" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${prev.title}</a>
-          ` : ''}
-        </div>
-        <div class="sm:text-right">
-          ${next ? `
-            <div class="text-stoneLight tracking-[0.16em] mb-2">下一篇</div>
-            <a href="${ROOT_PREFIX}articles/${encodeURIComponent(next.id)}.html" class="font-editorial text-base text-ink hover:text-celadon transition-colors block">${next.title}</a>
-          ` : ''}
-        </div>
-      </nav>
-    </div>
-  `;
-}
-
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function formatInlineMarkdown(text) {
-  let out = escapeHtml(text);
-  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => {
-    const safeSrc = normalizeMediaPath(src);
-    const caption = title || alt;
-    return `<figure class="my-6 space-y-2"><img src="${safeSrc}" alt="${alt}" loading="lazy" class="w-full h-auto border border-hairline bg-plasterDeep" />${caption ? `<figcaption class="text-xs text-stoneLight tracking-wider">${caption}</figcaption>` : ''}</figure>`;
-  });
-  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[^)\s]+\.html[^)\s]*)\)/g, '<a href="$2" class="underline underline-offset-4 text-celadon hover:text-ink" target="_blank" rel="noopener noreferrer">$1</a>');
-  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-medium text-ink">$1</strong>');
-  out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  return out;
-}
-
-function renderEditorialSections(sections) {
-  return sections.map(sec => {
-    if (!sec || !sec.type) return '';
-    if (sec.type === 'prose') {
-      const list = Array.isArray(sec.paragraphs)
-        ? sec.paragraphs
-        : String(sec.content || '').split(/\n\s*\n/).filter(Boolean);
-      return `
-        <div class="article-prose space-y-6">
-          ${list.map((p, idx) => `<p class="${sec.dropCap && idx === 0 ? 'lead-drop' : ''}">${p}</p>`).join('')}
-        </div>
-      `;
-    }
-    if (sec.type === 'sectionHeading') {
-      return `
-        <div class="mt-14 mb-7 pt-8 border-t border-hairline">
-          <div class="flex items-center gap-3 text-[11px] tracking-[0.24em] text-celadon uppercase">
-            <span class="font-cormorant italic text-sm font-medium">${escapeHtml(sec.num || '')}</span>
-            <span class="w-6 h-px bg-celadon/40"></span>
-            <span>${escapeHtml(sec.en || '')}</span>
-          </div>
-          <div class="mt-2.5 inline-block">
-            <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.45] font-normal tracking-wide">
-              ${escapeHtml(sec.title || '')}
-            </h3>
-            <svg class="w-56 sm:w-64 h-3 mt-1.5 text-clay/75" viewBox="0 0 260 12" fill="none" aria-hidden="true">
-              <path d="M1 7.2C24 6.1 58 4.8 96 5.1C138 5.4 182 6.9 224 5.8C239 5.4 251 4.9 259 4.5C251 5.3 238 6.1 223 6.6C180 7.9 136 6.6 95 6.3C57 6.0 24 7.0 1 7.6Z" fill="currentColor" />
-              <path d="M18 9.6C68 8.3 128 8.6 196 9.3" stroke="rgb(var(--rgb-celadon))" stroke-opacity="0.4" stroke-width="0.6" stroke-linecap="round" />
-            </svg>
-          </div>
-        </div>
-      `;
-    }
-    if (sec.type === 'quote') {
-      const quoteText = sec.text || sec.content || '';
-      return `<div class="article-prose"><blockquote>${quoteText}</blockquote></div>`;
-    }
-    if (sec.type === 'figure') {
-      const safeSrc = normalizeMediaPath(sec.src);
-      return `
-        <figure class="my-12 space-y-3">
-          <div class="aspect-[16/9] bg-plasterDeep overflow-hidden border border-hairline">
-            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || sec.caption || '')}" loading="lazy" class="w-full h-full object-cover" />
-          </div>
-          <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.caption || '')}</figcaption>
-        </figure>
-      `;
-    }
-    if (sec.type === 'figureWide') {
-      const safeSrc = normalizeMediaPath(sec.src);
-      return `
-        <figure class="my-14 sm:-mx-10 space-y-3">
-          <div class="bg-plasterDeep overflow-hidden border border-hairline">
-            <img src="${safeSrc}" alt="${escapeHtml(sec.alt || '')}" loading="lazy" class="w-full h-auto block" />
-          </div>
-          <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed px-1">${escapeHtml(sec.caption || '')}</figcaption>
-        </figure>
-      `;
-    }
-    if (sec.type === 'diptych') {
-      const leftSrc = normalizeMediaPath(sec.left?.src || '');
-      const rightSrc = normalizeMediaPath(sec.right?.src || '');
-      return `
-        <div class="my-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          <figure class="space-y-2.5">
-            <div class="aspect-[4/3] bg-plasterDeep overflow-hidden border border-hairline">
-              <img src="${leftSrc}" alt="${escapeHtml(sec.left?.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
-            </div>
-            <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.left?.caption || '')}</figcaption>
-          </figure>
-          <figure class="space-y-2.5">
-            <div class="aspect-[4/3] bg-plasterDeep overflow-hidden border border-hairline">
-              <img src="${rightSrc}" alt="${escapeHtml(sec.right?.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
-            </div>
-            <figcaption class="text-xs text-stoneLight tracking-[0.08em] leading-relaxed">${escapeHtml(sec.right?.caption || '')}</figcaption>
-          </figure>
-        </div>
-      `;
-    }
-    if (sec.type === 'timelineNotes') {
-      return `
-        <aside class="my-14 space-y-8">
-          <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">${escapeHtml(sec.eyebrow || 'CHRONICLE')}</div>
-          <div class="relative pl-7 sm:pl-9 border-l border-hairline space-y-8">
-            ${(sec.milestones || []).map(m => `
-              <div class="relative space-y-1.5">
-                <span class="absolute -left-[33px] sm:-left-[41px] top-2 w-2 h-2 rounded-full bg-celadon ring-4 ring-plaster"></span>
-                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span class="font-editorial text-lg text-ink font-medium">${escapeHtml(m.stage || '')}</span>
-                  <span class="font-editorial text-xs text-clay tracking-[0.1em]">${escapeHtml(m.subtitle || '')}</span>
-                </div>
-                <p class="text-sm text-stone leading-[1.95]">${escapeHtml(m.desc || '')}</p>
-              </div>
-            `).join('')}
-          </div>
-        </aside>
-      `;
-    }
-    if (sec.type === 'magazineVisualSplit') {
-      const leafSketch = `
-        <svg class="w-12 h-12 text-celadon/80 shrink-0" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 36C12 22 22 12 36 10C34 24 26 34 12 36Z" />
-          <path d="M12 36C19 29 26 22 35 11" />
-          <path d="M21 27C22 23 23 20 26 18" stroke-opacity="0.6" />
-          <path d="M18 30C22 29 25 28 28 25" stroke-opacity="0.6" />
-        </svg>
-      `;
-      if (Array.isArray(sec.items) && sec.items.length > 0) {
-        const itemsHtml = sec.items.map((item, idx) => `
-          ${idx > 0 ? '<div class="w-16 h-px bg-hairline"></div>' : ''}
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span class="font-editorial text-lg ${idx % 2 === 0 ? 'text-clay' : 'text-celadon'} font-medium">${escapeHtml(item.label || '')}</span>
-            </div>
-            <p class="text-sm text-stone leading-[2]">${escapeHtml(item.detail || '')}</p>
-          </div>
-        `).join('');
-        return `
-          <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
-            <div class="flex items-center gap-4">
-              ${leafSketch}
-              <div>
-                <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">RITUAL NOTES・${escapeHtml(sec.title || '茶席時間手札')}</div>
-                <div class="font-editorial text-lg text-ink mt-0.5">${escapeHtml(sec.title || '茶席時間手札')}</div>
-              </div>
-            </div>
-            <div class="space-y-7">${itemsHtml}</div>
-          </aside>
-        `;
-      }
-      return `
-        <aside class="my-14 relative pl-6 sm:pl-9 border-l border-celadon/40 space-y-8">
-          <div class="flex items-center gap-4">
-            ${leafSketch}
-            <div>
-              <div class="text-[10px] tracking-[0.24em] text-celadon uppercase">RITUAL NOTES・茶席時間手札</div>
-              <div class="font-editorial text-lg text-ink mt-0.5">兩種溫度，各自盛開的碧螺春</div>
-            </div>
-          </div>
-
-          <div class="space-y-7">
-            <div class="space-y-2">
-              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span class="font-editorial text-lg text-clay font-medium">其一・${escapeHtml(sec.hot?.title || '溫潤熱沖')}</span>
-                <span class="font-editorial text-sm text-ink tracking-[0.08em]">水溫 ${escapeHtml(sec.hot?.temp || '75–80°C')} ・ 置茶 ${escapeHtml(sec.hot?.ratio || '5g / 150ml')} ・ ${escapeHtml(sec.hot?.time || '首泡 45 秒')}</span>
-              </div>
-              <p class="text-sm text-stone leading-[2]">${sec.hot?.desc || ''}</p>
-            </div>
-
-            <div class="w-16 h-px bg-hairline"></div>
-
-            <div class="space-y-2">
-              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span class="font-editorial text-lg text-celadon font-medium">其二・${escapeHtml(sec.cold?.title || '低溫冷萃')}</span>
-                <span class="font-editorial text-sm text-ink tracking-[0.08em]">${escapeHtml(sec.cold?.temp || '4°C 冷藏')} ・ 置茶 ${escapeHtml(sec.cold?.ratio || '2g / 200ml')} ・ ${escapeHtml(sec.cold?.time || '靜置 6–8 小時')}</span>
-              </div>
-              <p class="text-sm text-stone leading-[2]">${sec.cold?.desc || ''}</p>
-            </div>
-          </div>
-        </aside>
-      `;
-    }
-    return '';
-  }).join('');
-}
-
-function renderMarkdownBody(md) {
-  const blocks = String(md || '').replace(/\r\n/g, '\n').split(/\n\s*\n/).filter(b => b.trim());
-  return blocks.map(block => {
-    const trimmed = block.trim();
-    const imgOnly = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
-    if (imgOnly) {
-      const alt = escapeHtml(imgOnly[1]);
-      const safeSrc = escapeHtml(normalizeMediaPath(imgOnly[2]));
-      const caption = escapeHtml(imgOnly[3] || imgOnly[1]);
-      return `<figure class="my-8 space-y-2"><img src="${safeSrc}" alt="${alt}" loading="lazy" class="w-full h-auto border border-hairline bg-plasterDeep" />${caption ? `<figcaption class="text-xs text-stoneLight tracking-wider">${caption}</figcaption>` : ''}</figure>`;
-    }
-    if (trimmed.startsWith('### ')) {
-      return `<h3 class="font-editorial text-xl sm:text-2xl text-ink pt-4">${formatInlineMarkdown(trimmed.slice(4))}</h3>`;
-    }
-    if (trimmed.startsWith('## ')) {
-      return `<h2 class="font-editorial text-2xl sm:text-3xl text-ink pt-6">${formatInlineMarkdown(trimmed.slice(3))}</h2>`;
-    }
-    if (trimmed.startsWith('> ')) {
-      const quoteText = trimmed.split('\n').map(l => l.replace(/^>\s?/, '')).join('<br />');
-      return `<blockquote class="border-l-2 border-celadon pl-5 py-1 text-sm sm:text-base text-stone italic leading-[1.9]">${formatInlineMarkdown(quoteText).replace(/&lt;br \/&gt;/g, '<br />')}</blockquote>`;
-    }
-    if (trimmed.split('\n').every(l => /^[-*]\s+/.test(l.trim()))) {
-      const items = trimmed.split('\n').map(l => `<li>${formatInlineMarkdown(l.trim().replace(/^[-*]\s+/, ''))}</li>`).join('');
-      return `<ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-stone leading-[1.9]">${items}</ul>`;
-    }
-    return `<p class="text-sm sm:text-base text-stone leading-[2]">${formatInlineMarkdown(trimmed).replace(/\n/g, '<br />')}</p>`;
-  }).join('');
 }
 
 function initThemeToggle() {
