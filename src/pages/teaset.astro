@@ -16,24 +16,21 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
+      data-video-url={`${base}/videos/buxi-hero-idle.mp4`}
       aria-hidden="true"
-    >
-      <source src={`${base}/videos/buxi-hero-idle.mp4`} type="video/mp4" />
-    </video>
+    ></video>
 
     <video
       id="buxiIntroDesktop"
       class="buxi-hero-video buxi-hero-video--desktop buxi-hero-video--intro"
-      autoplay
       muted
       playsinline
-      preload="auto"
+      preload="none"
       poster={`${base}/images/anchor-clean.webp`}
+      data-video-url={`${base}/videos/buxi-hero-clean.mp4`}
       aria-hidden="true"
-    >
-      <source src={`${base}/videos/buxi-hero-clean.mp4`} type="video/mp4" />
-    </video>
+    ></video>
 
     <video
       id="buxiIdleMobile"
@@ -41,24 +38,21 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
+      data-video-url={`${base}/videos/buxi-hero-mobile-idle.mp4`}
       aria-hidden="true"
-    >
-      <source src={`${base}/videos/buxi-hero-mobile-idle.mp4`} type="video/mp4" />
-    </video>
+    ></video>
 
     <video
       id="buxiIntroMobile"
       class="buxi-hero-video buxi-hero-video--mobile buxi-hero-video--intro"
-      autoplay
       muted
       playsinline
-      preload="auto"
+      preload="none"
       poster={`${base}/images/anchor-mobile-clean.webp`}
+      data-video-url={`${base}/videos/buxi-hero-mobile-clean.mp4`}
       aria-hidden="true"
-    >
-      <source src={`${base}/videos/buxi-hero-mobile-clean.mp4`} type="video/mp4" />
-    </video>
+    ></video>
 
     <h1 class="buxi-visually-hidden">席布展開，茶與器各就其位。認識茶席，親自布置一席。</h1>
 
@@ -80,6 +74,17 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   ) as HTMLVideoElement | null;
 
   if (intro && idle) {
+    const attachVideo = (el: HTMLVideoElement) => {
+      const url = el.dataset.videoUrl;
+      if (!url) return;
+      el.preload = 'auto';
+      el.src = url;
+      el.load();
+    };
+    attachVideo(intro);
+    attachVideo(idle);
+    intro.play().catch(() => {});
+
     let idleStarted = false;
     let switched = false;
 
