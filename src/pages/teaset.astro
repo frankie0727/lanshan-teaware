@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   page="teaset"
   solidHeader={false}
 >
-  <section class="always-dark-section buxi-hero" aria-label="布席品茗">
+  <section id="buxiHero" class="buxi-hero" aria-label="布席品茗">
     <video
       id="buxiIdleDesktop"
       class="buxi-hero-video buxi-hero-video--desktop buxi-hero-video--idle"
@@ -17,7 +17,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       loop
       playsinline
       preload="none"
-      data-video-url={`${base}/videos/buxi-hero-idle.mp4`}
+      data-video-dark={`${base}/videos/buxi-hero-idle.mp4`}
+      data-video-light={`${base}/videos/buxi-hero-day-idle.mp4`}
       aria-hidden="true"
     ></video>
 
@@ -27,8 +28,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       muted
       playsinline
       preload="none"
-      poster={`${base}/images/anchor-clean.webp`}
-      data-video-url={`${base}/videos/buxi-hero-clean.mp4`}
+      data-poster-dark={`${base}/images/anchor-clean.webp`}
+      data-poster-light={`${base}/images/anchor-day-clean.webp`}
+      data-video-dark={`${base}/videos/buxi-hero-clean.mp4`}
+      data-video-light={`${base}/videos/buxi-hero-day-clean.mp4`}
       aria-hidden="true"
     ></video>
 
@@ -39,7 +42,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       loop
       playsinline
       preload="none"
-      data-video-url={`${base}/videos/buxi-hero-mobile-idle.mp4`}
+      data-video-dark={`${base}/videos/buxi-hero-mobile-idle.mp4`}
+      data-video-light={`${base}/videos/buxi-hero-day-mobile-idle.mp4`}
       aria-hidden="true"
     ></video>
 
@@ -49,8 +53,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       muted
       playsinline
       preload="none"
-      poster={`${base}/images/anchor-mobile-clean.webp`}
-      data-video-url={`${base}/videos/buxi-hero-mobile-clean.mp4`}
+      data-poster-dark={`${base}/images/anchor-mobile-clean.webp`}
+      data-poster-light={`${base}/images/anchor-day-mobile-clean.webp`}
+      data-video-dark={`${base}/videos/buxi-hero-mobile-clean.mp4`}
+      data-video-light={`${base}/videos/buxi-hero-day-mobile-clean.mp4`}
       aria-hidden="true"
     ></video>
 
@@ -74,19 +80,17 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   ) as HTMLVideoElement | null;
 
   if (intro && idle) {
-    const attachVideo = (el: HTMLVideoElement) => {
-      const url = el.dataset.videoUrl;
+    let activeTheme: 'dark' | 'light' | null = null;
+    let idleStarted = false;
+    let switched = false;
+
+    const attachVideo = (el: HTMLVideoElement, url?: string) => {
       if (!url) return;
+      el.pause();
       el.preload = 'auto';
       el.src = url;
       el.load();
     };
-    attachVideo(intro);
-    attachVideo(idle);
-    intro.play().catch(() => {});
-
-    let idleStarted = false;
-    let switched = false;
 
     const startIdle = () => {
       if (idleStarted) return;
@@ -99,6 +103,26 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       switched = true;
       startIdle();
       intro.classList.add('is-faded-out');
+    };
+
+    const applyTheme = () => {
+      const theme: 'dark' | 'light' = document.documentElement.classList.contains('theme-dark')
+        ? 'dark'
+        : 'light';
+      if (theme === activeTheme) return;
+      activeTheme = theme;
+      idleStarted = false;
+      switched = false;
+
+      const posterUrl = theme === 'dark' ? intro.dataset.posterDark : intro.dataset.posterLight;
+      const introUrl = theme === 'dark' ? intro.dataset.videoDark : intro.dataset.videoLight;
+      const idleUrl = theme === 'dark' ? idle.dataset.videoDark : idle.dataset.videoLight;
+
+      intro.classList.remove('is-faded-out');
+      if (posterUrl) intro.poster = posterUrl;
+      attachVideo(idle, idleUrl);
+      attachVideo(intro, introUrl);
+      intro.play().catch(() => {});
     };
 
     intro.addEventListener('timeupdate', () => {
@@ -116,6 +140,14 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
         idle.addEventListener('canplay', crossfadeToIdle, { once: true });
       }
     });
+
+    applyTheme();
+
+    const observer = new MutationObserver(applyTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
   }
 </script>
 
@@ -126,6 +158,9 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     height: 100svh;
     min-height: 560px;
     overflow: hidden;
+    background: #ebe6dc;
+  }
+  :global(html.theme-dark) .buxi-hero {
     background: #101312;
   }
   .buxi-hero-video {
@@ -150,13 +185,20 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   .buxi-hero-video--intro.is-faded-out {
     opacity: 0;
   }
-  /* 左上暗部柔和漸層確保字可讀，不壓暗整個畫面 */
+  /* 淺色日間柔和淺暖漸層確保墨字可讀；深色模式維持暗部漸層 */
   .buxi-hero::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
+    background: radial-gradient(
+      ellipse 62% 58% at 18% 30%,
+      rgba(244, 240, 232, 0.46),
+      rgba(244, 240, 232, 0) 70%
+    );
+  }
+  :global(html.theme-dark) .buxi-hero::after {
     background: radial-gradient(
       ellipse 62% 58% at 18% 30%,
       rgba(5, 8, 8, 0.42),
@@ -171,6 +213,9 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     width: min(42vw, 800px);
     aspect-ratio: 1533 / 1114;
     pointer-events: none;
+    filter: brightness(0) opacity(0.9) drop-shadow(0 1px 4px rgba(255, 252, 245, 0.45));
+  }
+  :global(html.theme-dark) .buxi-lettering {
     filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
   }
   .buxi-line {
